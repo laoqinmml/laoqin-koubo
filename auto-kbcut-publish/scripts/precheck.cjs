@@ -384,9 +384,9 @@ function checkProject(project) {
   // 2026-09-21 用户确认：不再产出「与成片同比例」的封面（蚁小二没有对应平台字段，无平台会用它）。
   // 只保留平台真正会用的两版，并按平台对照表校验尺寸：
   //   3:4  → 抖音 / 小红书 / 视频号
-  //   16:9 → 快手 / 大号组 B站
-  add(scope, '封面 3:4 = 1080x1440（抖音/小红书/视频号）', dim(c34) === '1080,1440', dim(c34));
-  add(scope, '封面 16:9 = 1920x1080（快手/大号组B站）', dim(c16) === '1920,1080', dim(c16));
+  //   16:9 → 大号组 B站 / YouTube（快手 2026-09-30 起改用 3:4）
+  add(scope, '封面 3:4 = 1080x1440（抖音/小红书/视频号/快手）', dim(c34) === '1080,1440', dim(c34));
+  add(scope, '封面 16:9 = 1920x1080（大号组B站/YouTube）', dim(c16) === '1920,1080', dim(c16));
   const legacyNativePath = path.join(deliv, `${stem}_9-16_封面.png`);
   add(scope, '无多余的 9-16 封面（无平台使用）', !fs.existsSync(legacyNativePath),
     fs.existsSync(legacyNativePath) ? '存在，应删除' : '仅 3:4 与 16:9');
