@@ -344,6 +344,40 @@ function checkProject(project) {
     }
   } // 没有 生图提示词.txt ＝ 这条走了模板封面（spec 里 cover3x4=template），不算问题
 
+  // 回归门（2026-09-30 用户规则）：**大号不加背景音乐；其他组必须加对应分组的 BGM，−24 dB**。
+  // 依据 `工作文件/_bgm.json`（stage_bgm 写的），并交叉核对「成品 − 无BGM备份」的残差不为零。
+  const bgmMarker = path.join(work, '_bgm.json');
+  const isDahaoAcct = /大号/.test(scope);
+  if (fs.existsSync(bgmMarker)) {
+    try {
+      const b = JSON.parse(fs.readFileSync(bgmMarker, 'utf8').replace(/^\uFEFF/, ''));
+      if (isDahaoAcct) {
+        add(scope, '大号不加背景音乐（2026-09-30 用户规则）', b.applied !== true,
+          b.applied ? '标记显示加了 BGM，大号不该加' : `未加：${b.reason || '大号不加 BGM'}`);
+      } else {
+        const ok = b.applied === true && Number(b.level_db) === -24;
+        add(scope, '非大号必须加对应分组 BGM −24dB（2026-09-30 用户规则）', ok,
+          ok ? `${b.bgm_name} ${b.level_db}dB（成品 ${b.lufs_after} LUFS）`
+             : `applied=${b.applied} level=${b.level_db}，应为 true / -24`);
+        const bak = b.no_bgm_backup;
+        const fin = path.join(deliv, `${stem}_16-9_包装版.mp4`);
+        const fin2 = path.join(deliv, `${stem}_9-16_包装版.mp4`);
+        const useFin = fs.existsSync(fin) ? fin : (fs.existsSync(fin2) ? fin2 : null);
+        if (ok && bak && fs.existsSync(bak) && useFin) {
+          const out = run('ffmpeg', ['-hide_banner', '-nostats', '-i', bak, '-i', useFin,
+            '-filter_complex', '[1:a]volume=-1.0[inv];[0:a][inv]amix=inputs=2:normalize=0[d];[d]volumedetect',
+            '-f', 'null', '-']);
+          const mv = (out.match(/mean_volume:\s*(-?[\d.]+)/) || [])[1];
+          add(scope, 'BGM 残差检验（成品 − 无BGM备份）', mv !== undefined && Number(mv) > -60,
+            mv === undefined ? '取不到 mean_volume' : `残差 mean_volume = ${mv} dB`);
+        }
+      }
+    } catch (e) { warn(scope, 'BGM 门 可读 _bgm.json', false, String(e.message)); }
+  } else if (!isDahaoAcct) {
+    add(scope, '非大号必须加对应分组 BGM −24dB（2026-09-30 用户规则）', false,
+      '工作文件里没有 _bgm.json —— 先跑 `--stage bgm`（大号不需要加）');
+  }
+
   const c16 = path.join(deliv, `${stem}_16-9_封面.png`);
   const c34 = path.join(deliv, `${stem}_3-4_封面.png`);
   const dim = (p) => (fs.existsSync(p) ? ffprobe(['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', p]).replace(/[,\r\n]+$/, '') : '缺失');
