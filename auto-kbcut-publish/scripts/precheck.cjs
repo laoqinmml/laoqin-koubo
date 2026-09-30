@@ -103,6 +103,29 @@ function checkProject(project) {
   const work = path.join(project, '工作文件');
   const choicesPath = path.join(work, 'input_choices.json');
 
+  // ★ 2026-09-30 用户规则：「一旦成功发布后，删除 工作文件 整个文件夹」。
+  // 这里当**防回归门**用：processed.json 里这条已标 published → 工作文件必须已经不在了。
+  // 反过来，已发布且工作文件已删是**正常终态**，不能再把「缺 input_choices.json」当 FAIL。
+  let pub = null;
+  try {
+    const procPath = 'C:\\Users\\NBAMA\\Documents\\自动剪辑\\processed.json';
+    if (fs.existsSync(procPath)) {
+      const proc = JSON.parse(fs.readFileSync(procPath, 'utf8').replace(/^\uFEFF/, ''));
+      const key = Object.keys(proc.videos || {}).find(
+        (k) => path.resolve(String((proc.videos[k] || {}).project || '\\'))
+          .toLowerCase() === path.resolve(project).toLowerCase());
+      if (key) pub = proc.videos[key];
+    }
+  } catch (e) { /* processed.json 读不到就不做这一门 */ }
+  const isPublished = pub && String(pub.status || '').startsWith('published');
+  const hasWork = fs.existsSync(work);
+  if (isPublished) {
+    add(scope, '已发布 → 工作文件整个文件夹已删（2026-09-30 用户规则）', !hasWork,
+      hasWork ? `processed.json 状态 ${pub.status}，但 工作文件/ 还在 —— 必须整个删掉`
+              : `processed.json 状态 ${pub.status}，工作文件已删`);
+  }
+  if (!hasWork && isPublished) return;      // 已清理的终态：工作文件相关的检查项不再适用
+
   if (!fs.existsSync(choicesPath)) { add(scope, 'input_choices.json 存在', false, choicesPath); return; }
   const ch = JSON.parse(fs.readFileSync(choicesPath, 'utf8'));
   // stem 解析（2026-09-18 加固）：优先用交付物料，其次用成片/SRT 文件名，
@@ -166,6 +189,14 @@ function checkProject(project) {
     const over = [...spans(pc.topic_line_1, 10, '线1'), ...spans(pc.topic_line_2, 15, '线2')];
     add(scope, '话题锁每个语义段放得下（线1 ≤10 字 / 线2 ≤15 字）', over.length === 0,
       over.length ? over.join(' ') : '超长会在语义段之间换行，不会顶到人脸');
+    // 2026-09-23 用户要求：「横屏的标题，不要加分隔符」——片内左上角话题锁的语义段里
+    // 不许出现 · • ‧ ・ | 这类分隔符（旧写法一直是「口语太好 · 老外反而怕」）。
+    // 只管片内话题锁；封面标题的两段并排空隙是 2026-09-21 定版口径，用户确认过没问题。
+    const SEP = /[·•‧・|｜]/;
+    const sep = [...(pc.topic_line_1 || []), ...(pc.topic_line_2 || [])]
+      .map((x) => (x && x.text) || '').filter((t) => SEP.test(t));
+    add(scope, '话题锁不带分隔符（2026-09-23 用户要求）', sep.length === 0,
+      sep.length ? sep.join(' ') : '两段直接相接，靠 weight 区分层级');
   }
   add(scope, '关闭关键词高亮 ["__none__"]', JSON.stringify((ch.package_content || {}).caption_emphasis) === '["__none__"]', JSON.stringify((ch.package_content || {}).caption_emphasis));
 
@@ -262,6 +293,56 @@ function checkProject(project) {
       }
     } catch (e) { warn(scope, 'edit_plan 可读', false, String(e.message)); }
   }
+
+  // 回归门（2026-09-30 用户要求「小号 都要金句提前」）：小号项目的 edit_plan.json
+  // 第一条 segment 必须是「前置金句」，且头一条的来源时间不能等于素材开头
+  // （等于开头说明根本没前置，只是照原顺序剪）。大号不受此门约束。
+  const isXiao = /小号/.test(scope);
+  const isDahao = /大号/.test(scope);
+  if (fs.existsSync(planFileForDrops)) {
+    try {
+      const pl = JSON.parse(fs.readFileSync(planFileForDrops, 'utf8').replace(/^\uFEFF/, ''));
+      const seg0 = (pl.segments || [])[0] || {};
+      if (isXiao) {
+        const hooked = String(seg0.note || '').includes('前置金句');
+        add(scope, '小号＝金句提前（2026-09-30 用户要求）', hooked,
+          hooked ? `片头 ${seg0.start}s-${seg0.end}s「前置金句」`
+                 : `第一条 segment note=「${seg0.note || ''}」start=${seg0.start}，没有前置金句`);
+      } else {
+        add(scope, '大号＝保留原始开头顺序', !String(seg0.note || '').includes('前置金句'),
+          `第一条 segment note=「${seg0.note || ''}」`);
+      }
+    } catch (e) { warn(scope, '金句提前门 可读 edit_plan', false, String(e.message)); }
+  } else if (isXiao) {
+    warn(scope, '金句提前门（工作文件已清理）', false,
+      'edit_plan.json 已随工作文件删除，无法回查；如需复核请在有工作文件时跑');
+  }
+
+  // 回归门（2026-09-30 用户要求「后面大号的封面生图指令里面人物的动作可以换一换」）：
+  // 大号 3:4 生图封面落下来的提示词必须 ① 没有没替换的 {{占位符}}；
+  // ② 【人物动作】那一行用的是「动作库」里的条目（不是随手现写的）。
+  const poseFile = path.join(work, '生图提示词.txt');
+  if (fs.existsSync(poseFile)) {
+    const ptxt = fs.readFileSync(poseFile, 'utf8').replace(/^\uFEFF/, '');
+    const leftover = ptxt.match(/\{\{[^}]+\}\}/g) || [];
+    add(scope, '生图提示词无未替换占位符', leftover.length === 0,
+      leftover.length ? leftover.join(' ') : '全部 {{...}} 都已替换');
+    const libPath = path.join(__dirname, '..', 'references', 'cover-prompt-photography.md');
+    let poses = [];
+    try {
+      const lib = fs.readFileSync(libPath, 'utf8');
+      const tail = lib.split('## 动作库').pop() || '';   // 取最后一次出现
+      poses = (tail.match(/^\s*\d+\.[ \t]*(.+?)[ \t]*\r?$/gm) || [])
+        .map((l) => l.replace(/^\s*\d+\.[ \t]*/, '').trim());
+    } catch (e) { /* 动作库读不到就只查占位符 */ }
+    const m = ptxt.match(/【人物动作】(.+)/);
+    if (poses.length && m) {
+      const used = poses.find((p) => m[1].startsWith(p));
+      add(scope, '3:4 生图人物动作来自动作库', Boolean(used),
+        used ? `#${poses.indexOf(used) + 1} ${used.slice(0, 20)}…`
+             : `提示词里的动作不在动作库：${m[1].slice(0, 30)}…`);
+    }
+  } // 没有 生图提示词.txt ＝ 这条走了模板封面（spec 里 cover3x4=template），不算问题
 
   const c16 = path.join(deliv, `${stem}_16-9_封面.png`);
   const c34 = path.join(deliv, `${stem}_3-4_封面.png`);
