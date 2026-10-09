@@ -89,7 +89,19 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
 - `scheduledTime` 不得用整点（X:00），按 config.md 的非整点排期表。
 - 半自动的两个暂停点：①封面 + 截图检查（渲染前）；②成品 + 文案检查（提交发布前）。**除这两处外不再打断用户**。
 - 整片渲染前必须先出齐**批次级**预览（每条 2 封面 + 4 截图，按成片时长取点）。半自动在此等待用户一次确认后才批量 `hyperframes render`；全自动直接继续，不等待。
-- 渲染与压缩走 GPU：整片 `hyperframes render` 必须带 `--gpu`；成片压缩用 `h264_nvenc -preset p5 -tune hq -rc vbr -cq 19 -b:v 8M -maxrate 8M -bufsize 12M`，无 NVENC 时回退 `libx264 -crf 20 -preset medium`。中间文件（口播优化版）用 `h264_nvenc`/`hevc_nvenc -rc vbr -cq 26 -b:v 0`——实测该档与旧默认 `libx264 crf20` 码率持平（2.46 vs 2.41 Mbps）且 SSIM 略优（0.9829 vs 0.9818）；NVENC 的 cq 比 x264 的 crf 松，不要照搬 crf 数值。实测 60 秒 1080p 素材：`libx264` 压缩耗 CPU 105.6s，`h264_nvenc` 仅 2s；3 并发时差距更大。GPU 不可用时自动回退 CPU，画质参数不变。
+- **整片渲染必须走后台 + 2 路并发**（2026-10-10 实测重标定，规则由用户「每次都要这么久」触发）：
+  - 渲染一条 220 秒片子要 **9~13 分钟**（其中 `compile` 是固定约 100~160 秒的死开销，与片长无关），
+    把渲染串在「写完一条文案再渲染下一条」的队尾，整批就被拖成小时级。
+  - 用 `python _0923_batch.py --stage render --batch` 批量渲染（等价 `--jobs 2`，或环境变量 `DSH_STAGE_JOBS`）；
+    `_render_broker.py` 现在默认 **2 个槽位**（`RENDER_SLOTS=1` 可回退串行）。
+  - 实测：老串行 536s/条；2 路并发 493s 跑完 2 条（每条均摊 246s，吞吐 **1.9×**）；
+    7 条批次 63 分钟 → 29 分钟。
+  - **渲染要当后台任务跑，和写文案 / 核对 / 出封面并行**，不要等它跑完才做下一条的工作。
+  - 每条渲染的完成情况与阶段耗时写在 `<输出>.render.json` 和 `E:\DSH\自动剪辑DS\_render_times.jsonl`；
+    出现 `chrome_abort` 才需要回退 `RENDER_SLOTS=1` 重跑。基准数据见
+    [references/config.md](references/config.md) 的「渲染耗时基准与并发度」。
+- 渲染与压缩走 GPU：整片 `hyperframes render` 必须带 `--gpu`（**掉了 `--gpu` 编码慢 7 倍**，
+  实测 60 秒片 9.5s → 70.9s；broker 会自动补上）；成片压缩用 `h264_nvenc -preset p5 -tune hq -rc vbr -cq 19 -b:v 4M -maxrate 4M -bufsize 12M`（**4 Mbps 是 2026-10-10 用户看样片后的定档**，原为 8M；依据：4.17 Mbps 实测 SSIM 0.9952 / PSNR 47.7dB，远超肉眼无损线，而文件从 215.7MB 降到 109.7MB，发布端 25 任务数据量减半、约 41 分钟 → 22 分钟；`precheck.cjs` 有「成片码率 ≈ 4 Mbps」门防止退回 8M），无 NVENC 时回退 `libx264 -crf 20 -preset medium`。中间文件（口播优化版）用 `h264_nvenc`/`hevc_nvenc -rc vbr -cq 26 -b:v 0`——实测该档与旧默认 `libx264 crf20` 码率持平（2.46 vs 2.41 Mbps）且 SSIM 略优（0.9829 vs 0.9818）；NVENC 的 cq 比 x264 的 crf 松，不要照搬 crf 数值。实测 60 秒 1080p 素材：`libx264` 压缩耗 CPU 105.6s，`h264_nvenc` 仅 2s；3 并发时差距更大。GPU 不可用时自动回退 CPU，画质参数不变。
 - 字幕行 ≤16 字、一句一段、AI 语义断行，不做关键词黄色高亮（`caption_emphasis` 用 `["__none__"]` 关闭自动提取）。
 - **片内话题锁不写分隔符**（2026-09-23 用户要求：「横屏的标题，不要加分隔符」）：`topic_line_1/2` 的语义段里不要 `·` `•` `‧` `・` `|`，第二段直接相接、靠 `weight` 区分层级（第一段以拉丁字母/数字结尾时补一个半角空格）。只管片内话题锁，**封面标题不受影响**（16:9 封面两段并排留空隙是已确认口径）。precheck 有同名检查项。
 - IP 介绍：横屏整段常驻；竖屏只在 2–6 秒显示。

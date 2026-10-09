@@ -162,6 +162,22 @@ function checkProject(project) {
     add(scope, `成片画幅 ${ch.width}x${ch.height}`, wh === `${ch.width},${ch.height}`, wh);
     const streams = ffprobe(['-v', 'error', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0', final]).split(/\r?\n/).map((s) => s.replace(/[+,]/g, '').trim()).filter(Boolean);
     add(scope, '成片含 video + audio', streams.includes('video') && streams.includes('audio'), streams.join('+'));
+    // 2026-10-10 用户定档：交付成片 **4 Mbps**（原 8M，用户看样片后改）。
+    // 目的有二：① 发布端 25 个任务的数据量减半（41 分钟 → ~22 分钟）；
+    // ② 防止改参数时悄悄退回 8M（当年 8M 就是默认值）。
+    // 判据用「总码率含音频」，4 Mbps 视频 + 192k 音频 ≈ 4.2 Mbps，所以上限放到 4.6。
+    try {
+      // 注意：ffprobe 的 csv 输出**不保证按请求字段的顺序**（实测 `format=bit_rate,duration,size`
+      // 返回的是 duration,size,bit_rate），所以不能按下标硬取 —— 只认 duration/size 自己算总码率。
+      const fmt = ffprobe(['-v', 'error', '-show_entries', 'format=duration,size', '-of', 'csv=p=0', final]).split(',');
+      const durS = parseFloat(fmt[0]) || 0;
+      const sizeB = parseFloat(fmt[1]) || 0;
+      const mbps = durS > 0 && sizeB > 0 ? (sizeB * 8) / durS / 1e6 : 0;
+      add(scope, '成片码率 ≈ 4 Mbps（2026-10-10 定档）', mbps > 0 && mbps <= 4.6,
+        `${mbps.toFixed(2)} Mbps（上限 4.6，含 192k 音频；超了说明用了旧的 8M 档）`);
+    } catch (e) {
+      add(scope, '成片码率 ≈ 4 Mbps（2026-10-10 定档）', false, `ffprobe 失败：${String(e.message).slice(0, 80)}`);
+    }
     let ln = '';
     try { ln = run('ffmpeg', ['-hide_banner', '-nostats', '-i', final, '-af', 'loudnorm=I=-23:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-']); } catch (e) { ln = String((e.stderr && e.stderr.toString()) || e.stdout || e.message); }
     const m = ln.match(/\{[^{}]*"input_i"[^{}]*\}/s);

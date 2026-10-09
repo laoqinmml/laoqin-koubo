@@ -14,7 +14,7 @@ description: 使用 FFmpeg、火山引擎语音识别、HyperFrames 完成 KB Cu
 - 使用火山引擎大模型语音识别（Seed ASR 标准版）转写，中文、词级时间戳。
 - KB Cut 项目统一归档在项目根目录 `E:\自动剪辑`；源素材目录只作读取，不把项目建在素材目录里。
 - 成片音频默认统一响度到约 `-23 LUFS`（两遍 loudnorm 线性增益：`I=-23:TP=-1.5:LRA=11`），不压缩动态，避免成片偏响或偏轻。响度统一必须在 HyperFrames 渲染之前完成，渲染后不再做二次响度处理，并删除未统一响度的旧版中间文件。
-- 成片默认只保留压缩版：HyperFrames 渲染完成后，用 FFmpeg 压缩到约 8 Mbps，**优先走 GPU**（`h264_nvenc -preset p5 -tune hq -rc vbr -cq 19 -b:v 8M -maxrate 8M -bufsize 12M`），无 NVENC 时回退 `libx264 -crf 20 -preset medium -maxrate 8M -bufsize 12M`；两者都加 `-pix_fmt yuv420p -c:a copy`，删除未压缩的高码率原版，最终交付只保留压缩版。
+- 成片默认只保留压缩版：HyperFrames 渲染完成后，用 FFmpeg 压缩到约 **4 Mbps**（2026-10-10 用户看样片后定档，原为 8 Mbps；4.17 Mbps 实测 SSIM 0.9952 / PSNR 47.7dB，远超肉眼无损线），**优先走 GPU**（`h264_nvenc -preset p5 -tune hq -rc vbr -cq 19 -b:v 4M -maxrate 4M -bufsize 12M`），无 NVENC 时回退 `libx264 -crf 20 -preset medium -maxrate 4M -bufsize 12M`；两者都加 `-pix_fmt yuv420p -c:a copy`，删除未压缩的高码率原版，最终交付只保留压缩版。
 - 在任何耗时环境检测、转写、剪辑或创意包装前，先完成 `$kbcut-style` 风格解析门：确定风格 ID、`frame.md` 来源、工作目录副本路径，并把该 `frame.md` 作为包装与封面设计规则来源。用户未提供风格时，也要记录使用默认 `assets/frame.md`。
 - 中文动态字幕和封面内容优先使用所选 `frame.md` 定义的字体角色；若风格未声明字体角色，再回退到 `字由简宋`，本地缺失时回退到 `Songti SC Bold` / `Songti SC Black`，主要字重为 700-900，禁止使用宋体 Light 或细 Regular 作为动态字幕。
 - 画幅不能静默默认：用户未明确选择时，必须在启动前展示画幅列表并等待确认。
@@ -673,7 +673,7 @@ ffprobe -v error -show_entries stream=codec_type -of csv=p=0 <成片.mp4>
 交付：
 
 - 口播优化版只保留在 `工作文件/`，不放入交付文件
-- `{stem}_{aspect_ratio}_包装版.mp4`（默认压缩到约 8 Mbps 后交付，只保留压缩版）
+- `{stem}_{aspect_ratio}_包装版.mp4`（默认压缩到约 4 Mbps 后交付，只保留压缩版；2026-10-10 定档，原 8 Mbps）
 - `{stem}_16-9_封面.png` 与 `{stem}_3-4_封面.png`（默认输出横竖两版封面，排版见所选 frame.md 封面变体）
 - `{stem}_发布物料.md` + `{stem}_发布物料.json`
 - `{stem}_dbs-文稿底稿.md`（供本机 dbs 打分；未打分时也要生成）
@@ -793,6 +793,8 @@ node $KBCUT/scripts/make-publish.cjs \
 
 - 2026-09-08：响度统一改为「渲染前」完成：先对包装用素材做两遍 loudnorm（`I=-23:TP=-1.5:LRA=11`，线性增益），再用统一响度后的素材进入 HyperFrames 渲染；渲染后不再二次处理，并删除未统一响度的旧版中间文件。
 - 2026-09-08：成片交付默认只保留压缩版（约 8 Mbps），删除未压缩的高码率原版。
+  **2026-10-10 更新：该默认档位改为 4 Mbps**（用户看 8M/4M/2.5M 三版样片后定档；
+  4.17 Mbps 实测 SSIM 0.9952 / PSNR 47.7dB，文件 215.7MB → 109.7MB，发布端数据量减半）。
 - 2026-09-09：082610 实测 iPhone HLG MOV（HEVC 10-bit / arib-std-b67 / BT.2020）直接渲染会发灰发白或过饱和。已用 `$ffmpeg-hdr-color` 的 `hdrcolor.py hlg-to-sdr`（`tin=arib-std-b67` + `hable desat=0`）转 BT.709 SDR 后包装，肤色与曝光正常。新增 5.3：苹果 MOV/HLG 源必须在包装前转 SDR 并通过 ffprobe 校验色域标记；「保持人物原始色彩」规则相应加注 HDR→SDR 为空间转换例外，不是创意调色。
 ## 作者联系
 
