@@ -1,0 +1,7 @@
+# 运行期产物不镜像（engine/README.md 的清单里也没列它们）
+__pycache__/
+*.pyc
+_render.*.lock
+*.render.json
+_pub_*/
+_up/
