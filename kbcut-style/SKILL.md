@@ -89,3 +89,20 @@ templates:
 `make-package.cjs` 和 `make-cover.cjs` 会在生成前双向校验：模板用了未声明的占位符直接报错，声明了模板不用的占位符给出警告。技术类占位符（`COMPOSITION_*`、`LAYOUT_VARS`、`FONT_*`、`VIDEO_SRC`、`COVER_BACKGROUND_SRC`、`DURATION_SECONDS`）由脚本提供，不需要声明。
 
 新增风格时，两个模板都要写。只做包装不做封面的风格是不完整的——用户拿不到能发布的成品。
+
+### 封面模板必须自带 `.title-yellow` 样式（2026-10-10 实测踩到）
+
+`make-cover.cjs` 把 `package_content.cover_emphasis` 命中的词包成
+`<span class="title-yellow">…</span>`，**但样式定义在模板里**。模板漏了这条 CSS，
+强调词就会和正文一样是白色 —— 生成过程零报错、precheck 也查不出来，
+只有去数像素才发现（1010 实拍：封面 0 个黄色像素）。
+
+```css
+.title-yellow { color: #ffd21f; }
+```
+
+- `founder-interview-dark/cover.html` 一直缺这条（`founder-interview` 和
+  `knowledge-sharing` 都有），2026-10-10 已补，色值 (`#ffd21f`) 与浅色版对齐；
+- **新增或改动封面模板后必须验证**：生成一张封面，统计黄色像素 > 0，
+  例如 `python -c "from PIL import Image; im=Image.open('x.png').convert('RGB'); …"`；
+- 这条不能靠 precheck 兜（脚本只校验占位符与几何，不解析 CSS 类有没有被定义）。

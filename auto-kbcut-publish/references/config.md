@@ -661,6 +661,43 @@ founder-interview / founder-interview-dark）。0922 批三条的做法可复用
 
 重建命令仍是同一套本机通道：`yxer validate <平台> video <payload> --publish-channel local --client-id <id>` → `yxer publish video <平台> <payload> --dry-run ...` → `yxer publish video <平台> <payload> ...`。
 
+## 「立刻发布」怎么写（2026-10-10 实测，单条素材即发即用）
+
+用户说「立刻发布」时，payload 里到底带不带 `scheduledTime` **按平台分**，不能一刀切：
+
+| 平台 | 立刻发布怎么写 | 实测 |
+|---|---|---|
+| 快手 / 哔哩哔哩 | payload **不带** `scheduledTime`（本机提交即发布） | validate/dry-run 通过，提交后立刻出 publishId |
+| **小红书 / 视频号** | **必须带 `scheduledTime`，且必须是数字** | 不带直接 `Schema validation failed: /scheduledTime: expected number` |
+
+所以「立刻发布」在小红书/视频号上只能表达为**最近的未来时点**。引擎已实现：
+`DSH_SCHEDULE_NOW=1` → 用「当前时间 + 8 分钟」向上取整到 5 分钟刻度，
+再按平台错位（小红书 +3 分钟、视频号 +7 分钟）以避开整点。
+
+```bash
+set DSH_SCHEDULE_NOW=1
+set DSH_BATCH=1010
+python _0923_publish.py build     # 小红书 21:03 / 视频号 21:07 / B站·快手 提交即发布
+python _0923_publish.py dry       # validate + dry-run（预检并行跑完）
+python _0923_publish.py publish   # 串行提交
+python _0923_publish.py records   # 按 publishId 回查 + 自动清理工作文件
+```
+
+- `DSH_NO_SCHEDULE=1` 只在「本批只发快手/B站」时才用；对着小红书/视频号用会直接 schema 报错。
+- 老的排期表现在是 `_0923_publish.py` 顶部的 `DSH_SLOT_DATE` / `DSH_SLOT_TIMES` 默认值
+  （还写着 2026-09-24）——**不要直接 `build` 就用默认值**，否则会排出已过期的时间点。
+
+## 已发布作品换封面：本地重出 ≠ 平台换图（2026-10-10）
+
+封面在上传那一刻就交给平台了（payload 里的 `coverKey`）。发布之后再重出封面，
+**只改本地 `交付文件/`，平台上那条不会变**。要给已发布作品换封面，只有两条路：
+
+1. 在各平台创作后台手动换图（推荐，不产生重复作品）；
+2. 重发一条（**会产生重复作品**，除非先在平台删掉旧的）。
+
+所以封面相关的问题**必须在 `publish` 之前发现**。`precheck.cjs` 的封面检查项跑在
+提交之前，就是为了这个。
+
 ## 批量提交必须串行限流（2026-09-15 实测）
 
 > **2026-10-10 补充：串行链里只剩「提交 → 轮询」了。**

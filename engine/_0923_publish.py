@@ -67,9 +67,34 @@ def epoch_ms(s):
 
 
 def sched_of(j, pk):
+    """给这条 (素材, 平台) 算 scheduledTime。
+
+    2026-10-10 实测（用户「立刻发布」那条）：
+    - 快手 / 哔哩哔哩不吃平台侧定时，payload 必须**不带** scheduledTime；
+    - **小红书 / 视频号 的 schema 强制要求 scheduledTime 是数字**，不带就
+      `Schema validation failed: /scheduledTime: expected number`（源片 1010 实测）；
+      所以「立刻发布」在这两个平台上只能表达为「最近的未来时点」。
+    - `DSH_SCHEDULE_NOW=1` → 用「当前时间 + 8 分钟」向上取整到 5 分钟刻度（保持非整点），
+      这是能通过 schema、又最接近「立刻」的写法。
+    """
     if pk in NO_SCHEDULE:
         return None
     import datetime
+    if os.environ.get('DSH_SCHEDULE_NOW') == '1':
+        import math
+        t = datetime.datetime.now() + datetime.timedelta(minutes=8)
+        # 向上取整到下一个 5 分钟刻度，并处理跨小时（minute=60 会 ValueError）
+        step = math.ceil(t.minute / 5)
+        if step >= 12:
+            t = (t + datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+        else:
+            t = t.replace(minute=step * 5, second=0, microsecond=0)
+        # `scheduledTime` 不得用整点（X:00）——加平台错位分钟，顺带把各平台岔开
+        t += datetime.timedelta(minutes={'xhs': 3, 'sph': 7}.get(pk, 0))
+        return t.strftime('%Y-%m-%d %H:%M')
+    if os.environ.get('DSH_NO_SCHEDULE') == '1':
+        # 仅适用于「平台允许不带 scheduledTime」的批（如只要快手/B站）
+        return None
     t = datetime.datetime.strptime(SLOTS[int(j['topic'][1]) - 1], '%Y-%m-%d %H:%M')
     t += datetime.timedelta(minutes=PLAT_OFFSET.get(pk, 0))
     return t.strftime('%Y-%m-%d %H:%M')

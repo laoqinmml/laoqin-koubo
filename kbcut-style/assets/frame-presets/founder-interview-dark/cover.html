@@ -100,6 +100,16 @@
         text-align: center;
       }
 
+      /* 封面标题强调色（2026-10-10 补）：
+         `make-cover.cjs` 会把 `cover_emphasis` 命中的词包成
+         `<span class="title-yellow">`，但暗色版模板一直**没有这条样式**，
+         于是强调词和其它字一样是白色 —— 用户规则「cover_emphasis 填标题里真实存在的
+         2-4 字」实际上从来没生效过（1010 实拍：封面全白、0 个黄色像素）。
+         色值与 `founder-interview/cover.html` 保持一致，避免两版封面观感分叉。 */
+      .title-yellow {
+        color: #ffd21f;
+      }
+
       /* Portrait (3:4): the two lines form ONE block, vertically centred in the
          frame. Each line is sized by its own character count so that it spans
          ~80% of the frame width through GLYPH SIZE — letter-spacing stays 0.
