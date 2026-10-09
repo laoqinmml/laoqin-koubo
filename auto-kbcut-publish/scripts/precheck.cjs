@@ -318,6 +318,44 @@ function checkProject(project) {
       'edit_plan.json 已随工作文件删除，无法回查；如需复核请在有工作文件时跑');
   }
 
+  // 回归门（2026-10-09 实拍发现）：**金句接缝处的字幕必须换行**。
+  // 金句被搬到片头后，金句尾与正文头之间没有停顿（gap≈0.1s，低于断行阈值 0.55s），
+  // 断行器会把两句话粘成一行（实测「…沟通效率是非常低的做外贸啊」）。
+  // 做法：接缝秒 = 片头那几个「前置金句」段的时长之和；再取金句的最后 4 个词做尾巴，
+  // 要求 SRT 里**含这段尾巴的那一行以它结尾**（粘贴成一句时尾巴会落在行中间）。
+  if (fs.existsSync(planFileForDrops)) {
+    try {
+      const pl = JSON.parse(fs.readFileSync(planFileForDrops, 'utf8').replace(/^\uFEFF/, ''));
+      let seam = 0;
+      for (const s of (pl.segments || [])) {
+        if (!String(s.note || '').startsWith('前置金句')) break;
+        seam += Math.max(0, Number(s.end) - Number(s.start));
+      }
+      const wfFile = path.join(work, '_wordfix', 'fix.words.tsv');
+      const srtFile = (fs.existsSync(path.join(work, '复核转写'))
+        ? fs.readdirSync(path.join(work, '复核转写')).find((f) => f.endsWith('.srt')) : null);
+      if (seam > 0 && fs.existsSync(wfFile) && srtFile) {
+        const wrows = fs.readFileSync(wfFile, 'utf8').replace(/^\uFEFF/, '')
+          .split('\n').slice(1).map((l) => l.split('\t'))
+          .filter((c) => c.length >= 4 && !Number.isNaN(Number(c[0])))
+          .map((c) => ({ s: Number(c[0]), t: c[3] }));
+        const tail = wrows.filter((r) => r.s < seam - 0.05).slice(-4)
+          .map((r) => r.t.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '')).join('');
+        const srtTxt = fs.readFileSync(path.join(work, '复核转写', srtFile), 'utf8');
+        const lineTxts = srtTxt.split(/\r?\n/)
+          .filter((l) => l.trim() && !/^\d+$/.test(l.trim()) && !l.includes('-->'))
+          .map((l) => l.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, ''));
+        const hit = tail ? lineTxts.find((l) => l.includes(tail)) : null;
+        const ok = !!hit && hit.endsWith(tail);
+        add(scope, '金句接缝处字幕换行（2026-10-09）',
+          seam === 0 ? true : ok,
+          seam === 0 ? '本条没有前置金句，跳过'
+            : (ok ? `接缝 ${seam.toFixed(2)}s，末行「…${tail}」独立成行`
+                  : `接缝 ${seam.toFixed(2)}s 处字幕与正文粘成一句（尾巴「${tail}」落在行中间）`));
+      }
+    } catch (e) { warn(scope, '金句接缝断行门 可读 edit_plan', false, String(e.message)); }
+  }
+
   // 回归门（2026-09-30 用户要求「后面大号的封面生图指令里面人物的动作可以换一换」）：
   // 大号 3:4 生图封面落下来的提示词必须 ① 没有没替换的 {{占位符}}；
   // ② 【人物动作】那一行用的是「动作库」里的条目（不是随手现写的）。
