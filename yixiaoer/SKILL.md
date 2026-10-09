@@ -95,6 +95,16 @@ yxer schema get <platform> <type>
 - 图片、视频、封面等资源必须先上传，且只能复用 `yxer upload` 返回的真实字段。
 - `category`、`location`、`music`、`collection`、`challenge`、`goods`、`drama` 等动态字段必须先通过 `yxer query ...` 查询，不能手写对象；视频号 `drama` 只保留查询结果中的 `yixiaoerId`、`yixiaoerImageUrl`、`yixiaoerName`，不添加 `raw`。多多视频例外：`shopping_cart.goods_id` 是用户手工提供的业务商品 ID，CLI 固定补充 `source=pdd`，不得从 `yxer query goods` 的 `yixiaoerId` 映射。
 - CRITICAL: `validate`、`publish --dry-run`、正式 `publish` 必须使用同一套发布通道参数。
+- **判断「到底发出去没有」只认 `publishId`**（`yxer query records` / `query details`）：
+  - `publish.ok=True` 只代表 **CLI 提交成功**，平台侧还可能失败 —— 实测 2026-10-09 大号抖音返回
+    `视频投稿功能已封禁，详情见【消息-系统通知】`、**`publishId` 为空**，这是**真失败**，
+    必须人工去平台申诉/解封，脚本重试无用。
+  - 反过来，快手常见的「很抱歉，系统未找到此作品」**带 publishId**，属**假失败**，不要重发
+    （重发会产生重复作品）。
+  - 因此「发布后清理工作文件」「统计成功率」一律以 `publishId` 为准，别用 `publish.ok`。
+- **发布前先核对账号 ID 是否还在实时列表里**：`yxer accounts list <平台> --json`，
+  要求目标 `id` 存在且 `status=1`。账号**重新授权后会换新 ID**（实测 2026-10-09 小号2 视频号：
+  老 ID 不在列表 → publish 报 `not found in target platform account list`，而 `validate`/`dry` 全过）。
 
 ## 页面式表单会话
 

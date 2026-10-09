@@ -75,6 +75,15 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
   做法与实测数据见 [references/config.md](references/config.md) 的「背景音乐」一节；引擎侧是
   `_0923_batch.py --stage bgm`（排在 `render` 之后、`postcheck` 之前；**重渲染会自动清掉 BGM 标记，逼着重跑**）；
   `precheck.cjs` 有同名检查项（大号必须没加、非大号必须加了且 −24 dB，并用「成品 − 无BGM备份」残差交叉验证）。
+- 发布后清理（**自动执行 + 反向门**）：`records` 回查确认该条**每个目标平台都拿到 publishId** 后，
+  自动 `rmtree` 整个 `工作文件/`；只要有一个平台没拿到就保留。
+  ⚠️ **判据必须是平台侧 `publishId`，不是 CLI 的 `publish.ok`**（2026-10-09 实测：
+  大号抖音 `publish.ok=True` 但平台侧「视频投稿功能已封禁」→ `publishId` 为空，是**真失败**，
+  按 `publish.ok` 判就会误删工作文件）。快手那种「有 publishId 但报 notfound」的假失败**算成功**、不重发。
+- 发布前**账号在线核对**（2026-10-09 新增，引擎 `--stage accounts`）：拿
+  `yxer accounts list <平台> --json` 的实时列表逐条核对账号 ID 是否存在且 `status=1`。
+  账号**重新授权后会换 ID**，本地 `validate`/`dry` 查不出来，只有 publish 的账号预检会拦
+  （实测小号2 视频号：老 ID `6aad432b…` 失效 → 两条全挂一轮）。
 - 平台定时下限：抖音至少提前 2 小时，快手至少提前 1 小时；过点内容必须顺延，不能原时长重发。
 - 快手 / 哔哩哔哩 不吃平台侧定时，本机提交即发布；给它们排期只能在目标时间点现场提交。
 - `scheduledTime` 不得用整点（X:00），按 config.md 的非整点排期表。
