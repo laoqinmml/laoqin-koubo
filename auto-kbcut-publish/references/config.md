@@ -897,6 +897,22 @@ YouTube 没有网页创作后台、走的是 Data API + OAuth，客户端本机*
 
 排期和补发时都要留足提前量。已经过点的内容不能原时长重发，必须顺延到最近的可发时段。
 
+### ★★ 补发必须先 `build`（2026-10-10 深夜踩到）
+
+`_0923_publish.py publish` **只重发 payload 文件里已有的 `scheduledTime`**。如果那个时点已经过去
+（例：1010 的 T6|小号1|视频号 payload 里还是 20:27），平台会直接拒 → 表现为 `fail` 且无 publishId，
+**看起来像「这个平台还没修好」，其实只是 payload 过期了**，白白重试了三轮。
+
+正确补发顺序：
+1. 先清记录：`python _1010_clear_steps.py '<key 子串>'`（否则引擎判定「已成功过，跳过」）；
+2. **重建 payload**：`DSH_SLOT_DATE=<日期> DSH_SLOT_TIMES=<逗号分隔时点> python _0923_publish.py build --topic Tn --acct X --plat sph`
+   —— 时点列表按选题序号取（T6 取第 6 个），引擎会在其上再加平台偏移（小红书 +11min、视频号 +23min）；
+3. 再 `validate / dry / publish`。
+
+按此重建到 00:21 后，1010 的 T6|小号1|视频号 一次就 success（publishId `KGDRibp2wkicLgxe04NmxX`）。
+另外：**蚁小二对「同账号+同视频」会去重**（有时返回同一个 `taskSetId`），但客户端确实会重新接单
+（日志 `接收到发布任务数:1` + 新的内部 taskId）—— 判断是否真的重发，看客户端日志，不要只看 taskSetId。
+
 ## 快手 / 哔哩哔哩 不吃平台侧定时（2026-09-15 用户确认）
 
 这两个平台本机提交即发布：蚁小二记录列表里看不到「定时中」，作品会当场发出去。同批次里小红书 / 视频号 / 抖音 会落到 `scheduled/success`（平台接手定时），快手 / 哔哩哔哩 落到 `success/success`。
