@@ -898,6 +898,13 @@ def imagegen_cover(j, title, out_png, W, spec=None):
     ok = os.path.exists(out_png) and os.path.getsize(out_png) > 20000
     print(f"     {'✓' if ok else '✗'} 生图封面 3:4（{os.path.getsize(out_png) // 1024 if ok else 0}KB）"
           f"「{title[0]} / {title[1]}」")
+    if ok:
+        # 2026-10-10 事故：jojocode 余额耗尽时生图失败 → 回退模板，把**原来已生成好的**生图封面覆盖掉了
+        # （用户已确认过那 6 张）。这里落一个成功标记，`stage_covers` 回退前会检查它，避免再次误覆盖。
+        json.dump({'png': os.path.basename(out_png), 'size': os.path.getsize(out_png),
+                   'title': title, 'at': time.strftime('%Y-%m-%d %H:%M:%S')},
+                  io.open(os.path.join(W, '_cover3x4_gen.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=1)
     return ok
 
 
@@ -925,6 +932,19 @@ def stage_covers(j):
         if tag == '3-4' and j['acct'] == '大号' and s.get('cover3x4') != 'template':
             if imagegen_cover(j, s['cover_title'], os.path.join(D, png), W, s):
                 continue
+            # 生图失败：如果之前**已经生成过**一张生图封面（有成功标记且文件还在、大小一致），
+            # 就保留它、不要用模板覆盖（2026-10-10 余额耗尽时就这样覆盖掉过用户已确认的 6 张）。
+            mark = os.path.join(W, '_cover3x4_gen.json')
+            cur = os.path.join(D, png)
+            if os.path.exists(mark) and os.path.exists(cur):
+                try:
+                    mk = json.load(io.open(mark, encoding='utf-8'))
+                except Exception:
+                    mk = {}
+                if mk.get('png') == png and abs(mk.get('size', 0) - os.path.getsize(cur)) < 4096:
+                    print('     ‼ 生图失败，但已有生图成品（保留旧图，不覆盖）'
+                          f"（{os.path.getsize(cur) // 1024}KB，{mk.get('at')}）")
+                    continue
             print('     → 回退模板封面（与小号同款黑底白字）')
         ch['aspect_ratio'], ch['width'], ch['height'] = ratio, w, h
         cp = os.path.join(W, f'input_choices_cover_{tag}.json')
