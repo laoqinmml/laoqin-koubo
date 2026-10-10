@@ -86,6 +86,13 @@
 - `yxer` CLI **没有**任何 verify / 验证码子命令（只有 account-group/accounts/config/draft/material/prepare/
   publish/query/schema/skill/update/upload/validate），账号对象里也没有验证状态字段 → 这一步只能人工点。
 - 失败产物无 `publishId` → **不会产生重复作品**，验证通过后可直接重发。
+- **★ 但 `stageStatus=fail` 不等于最终失败（2026-10-10 最终回查实测）**：风控验证解除后，
+  **早先被判 fail 的排队任务会自己补发成功**——本次 11:46 提交的 T1、16:54 提交的 T2
+  当晚回查都变成了 `success` 并拿到 `publishId`（`7695003906870349106` / `7695005441612434722`）。
+  **所以「fail + 无 publishId」在重发之前，必须把所有旧 taskSetId 重新回查一遍**
+  （`yxer query details <taskSetId>`），确认仍然没有 `publishId` 再提交；
+  否则旧任务自行转成功的那一刻就会多出一条重复作品。这是本项目第二次踩「fail 后自行成功」
+  （第一次是 YouTube 的 30 秒超时窗口，见上文）。
 
 ## 发布结果检查与提醒（2026-09-09 确认）
 

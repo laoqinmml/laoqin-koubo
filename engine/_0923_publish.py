@@ -365,7 +365,7 @@ def task_set_id(rec):
     return d.get('taskSetId') if isinstance(d, dict) else None
 
 
-def poll(tid, every=10, limit=240):
+def poll(tid, every=10, limit=None):
     """只做**提交确认**用的短轮询：大文件（100~270MB）上传远超任何合理窗口，
     长等只会把整批拖成几小时。真正的成功判定统一在 `records` 子命令里按 publishId 回查
     （口径：有 publishId 就算已交给平台，绝不重发）。
@@ -373,7 +373,17 @@ def poll(tid, every=10, limit=240):
     2026-10-10：间隔 20s → **10s**。实测日志（_pub_1009/_run.log）里轮询从提交到出结果
     多数落在 40~90 秒，取 20s 会让每条平均多等约 5 秒；25 条就是 2 分钟白等。
     `limit` 仍留 240s —— 它是「客户端上传慢」的兜底，不是常见路径。
+
+    2026-10-10 晚（1010 批次排期，用户问「卡在哪」）：13 条 × 每条最多 240s = 一个选题
+    最多被轮询拖 52 分钟。加环境变量 `DSH_POLL_LIMIT`：
+      - 不设 = 240（老行为）
+      - `DSH_POLL_LIMIT=0` = **完全不轮询**，提交完立刻返回，状态稍后统一用 `records` 回查
+        （批量排期推荐；提交本来就是秒级，状态回查不受影响）
     """
+    if limit is None:
+        limit = float(os.environ.get('DSH_POLL_LIMIT', 240))
+    if limit <= 0:
+        return ['(跳过轮询，稍后用 records 回查)']
     t0 = time.time()
     while time.time() - t0 < limit:
         j = yx('query', 'details', tid, '--json')
