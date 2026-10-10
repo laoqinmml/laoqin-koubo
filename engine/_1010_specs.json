@@ -1,74 +1,1135 @@
 {
  "T1|大号": {
-  "topic_title": "不是外贸出身的人来教社媒外贸，我为什么不跟他们合作",
   "cover_title": [
-   "不是外贸出身",
-   "也能做外贸"
+   "FB技能",
+   "我开源了"
   ],
   "cover_emphasis": [
-   "外贸出身"
+   "开源"
   ],
-  "cover3x4": "template",
-  "cover3x4_note": "大号子文件夹里没有单独人像照片 → 3:4 封面走抽帧模板（不调 gpt-image-2）",
   "topic_line_1": [
    {
-    "text": "不是外贸出身",
+    "text": "FB技能",
     "weight": "strong"
+   },
+   {
+    "text": "我开源了",
+    "weight": "light"
    }
   ],
   "topic_line_2": [
    {
-    "text": "也在教做外贸",
-    "weight": "light"
+    "text": "更新了几个功能",
+    "weight": "accent"
    }
   ],
   "hook_range": null,
-  "hook_note": "大号 = 保留拍摄时原始开头顺序（2026-09-30 用户规则），不前置金句",
   "drop_stut": [
    [
-    "是",
-    "真"
-   ]
-  ],
-  "extra_dels": [
+    "匹配啊",
+    "是呃怎么说呢"
+   ],
    [
-    51.7,
-    53.6,
-    "删无信息量过渡句「但是怎么说呢」（逐词稿实测 51.74→53.58，两侧完整句边界）"
+    "嗯什么",
+    "要啊所以这个"
    ]
   ],
-  "seq_rules": [
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7209.mov",
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+ },
+ "T1|小号1": {
+  "cover_title": [
+   "FB技能",
+   "开源更新了"
+  ],
+  "cover_emphasis": [
+   "更新"
+  ],
+  "topic_line_1": [
+   {
+    "text": "FB技能开源",
+    "weight": "strong"
+   },
+   {
+    "text": "更新了",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "用之前先看注意",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   39.87,
+   48.99
+  ],
+  "drop_stut": [
    [
-    "一点的呢呃还是",
-    4,
-    5,
-    "",
-    "清掉残留填充音「呃」（字幕层，两侧完整）"
+    "匹配啊",
+    "呃嗯怎么说呢"
+   ],
+   [
+    "什么呃",
+    "要啊所以这个"
    ]
   ],
-  "terms_extra": {
-   "ai": "AI",
-   "fb": "FB",
-   "ok": "OK"
-  },
-  "keywords": "关键词：社媒外贸、外贸培训、培训机构、讲课、提成比例、口碑、招学员、获客、外贸运营",
-  "copy": {
-   "title": "没做过外贸的人来教我讲课，我为什么不敢接",
-   "title_xhs": "没做过外贸，也能教你做外贸吗",
-   "short_title": "培训机构的课我不接",
-   "body": "现在好像谁都能讲两句社媒外贸。我认识几个做到头部的，之前压根没做过外贸，我自己是做外贸运营的，跟他们走的路子不同。但说句公道话，人家营销和运营能力是真的强，国内搞流量这块真牛。一般是他们负责前端获客招学员，后面的专业内容交给领域里的老师讲。也有培训机构找我去讲课，我基本不接。人不是我招的，后面答疑全找我，提成比例又低。",
-   "tags": [
-    "#社媒外贸",
-    "#外贸培训",
-    "#外贸运营",
-    "#外贸获客",
-    "#培训机构",
-    "#外贸人",
-    "#外贸干货",
-    "#B2B出海",
-    "#个人IP",
-    "#口碑"
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-05-24.mp4",
+  "cover3x4": "template",
+  "hook_text": "它的几个能干的事情，首先第一个就是账户的报告，只读模式的，所以你不用太担心"
+ },
+ "T1|小号2": {
+  "cover_title": [
+   "FB技能",
+   "开源要这么用"
+  ],
+  "cover_emphasis": [
+   "开源"
+  ],
+  "topic_line_1": [
+   {
+    "text": "FB技能",
+    "weight": "strong"
+   },
+   {
+    "text": "开源了",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "账户报告怎么读",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   49.27,
+   61.99
+  ],
+  "drop_stut": [
+   [
+    "匹配啊",
+    "呃嗯怎么说呢"
+   ],
+   [
+    "什么呃",
+    "要啊所以这个"
    ]
-  }
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-05-26.mp4",
+  "cover3x4": "template",
+  "hook_text": "接入 developer 的 access token 后能直接进 FB 后台，读取账户表现、出一份报告"
+ },
+ "T1|企业号": {
+  "cover_title": [
+   "FB技能",
+   "开源怎么用"
+  ],
+  "cover_emphasis": [
+   "开源"
+  ],
+  "topic_line_1": [
+   {
+    "text": "FB技能",
+    "weight": "strong"
+   },
+   {
+    "text": "开源了",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "怎么用先看这条",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "匹配啊",
+    "是呃怎么说呢"
+   ],
+   [
+    "什么呃",
+    "啊所以这个那"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4432.MOV",
+  "cover3x4": "template"
+ },
+ "T2|大号": {
+  "cover_title": [
+   "新素材要测",
+   "加还是新建"
+  ],
+  "cover_emphasis": [
+   "新建"
+  ],
+  "topic_line_1": [
+   {
+    "text": "新素材要测",
+    "weight": "strong"
+   },
+   {
+    "text": "加还是新建",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "老广告组别乱动",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "你",
+    "啊它的预算啊"
+   ],
+   [
+    "它",
+    "出好的效果了"
+   ],
+   [
+    "放量啊",
+    "题就是说如何"
+   ],
+   [
+    "你",
+    "新建的这个组"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7210.mov",
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+ },
+ "T2|小号1": {
+  "cover_title": [
+   "广告跑稳了",
+   "新素材怎么加"
+  ],
+  "cover_emphasis": [
+   "新素材"
+  ],
+  "topic_line_1": [
+   {
+    "text": "广告跑稳",
+    "weight": "strong"
+   },
+   {
+    "text": "新素材怎么加",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先看这条",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   147.18,
+   156.42
+  ],
+  "drop_stut": [
+   [
+    "你",
+    "面他的预算啊"
+   ],
+   [
+    "它",
+    "出好的效果了"
+   ],
+   [
+    "放量啊",
+    "题就是说如何"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-12-04.mp4",
+  "cover3x4": "template",
+  "hook_text": "有预算的情况下我建议还是直接新建一个组，或者说你把原来的组复制一下"
+ },
+ "T2|小号2": {
+  "cover_title": [
+   "新素材测试",
+   "别搞乱老广告"
+  ],
+  "cover_emphasis": [
+   "老广告"
+  ],
+  "topic_line_1": [
+   {
+    "text": "新素材测试",
+    "weight": "strong"
+   },
+   {
+    "text": "别乱动老的",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "加进还是新建",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   146.06,
+   155.3
+  ],
+  "drop_stut": [
+   [
+    "你",
+    "面它的预算啊"
+   ],
+   [
+    "他",
+    "出好的效果了"
+   ],
+   [
+    "放量啊",
+    "题就是说如何"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-12-06.mp4",
+  "cover3x4": "template",
+  "hook_text": "有预算的情况下我建议还是直接新建一个组，或者说你把原来的组复制一下"
+ },
+ "T3|大号": {
+  "cover_title": [
+   "测新受众",
+   "别动老广告"
+  ],
+  "cover_emphasis": [
+   "老广告"
+  ],
+  "topic_line_1": [
+   {
+    "text": "测新受众",
+    "weight": "strong"
+   },
+   {
+    "text": "别动老广告",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "跑稳的先别改",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "受众啊",
+    "我简单说一下"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7211.mov",
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+ },
+ "T3|小号1": {
+  "cover_title": [
+   "新受众怎么测",
+   "别改老的"
+  ],
+  "cover_emphasis": [
+   "受众"
+  ],
+  "topic_line_1": [
+   {
+    "text": "新受众怎么测",
+    "weight": "strong"
+   },
+   {
+    "text": "别改老的",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "这一条讲透",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   37.47,
+   42.51
+  ],
+  "drop_stut": [
+   [
+    "受众",
+    "我简单说一下"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-17-15.mp4",
+  "cover3x4": "template",
+  "hook_text": "我不建议直接在原有的广告组上你去这个更改受众"
+ },
+ "T3|小号2": {
+  "cover_title": [
+   "受众要测",
+   "跑稳的别动"
+  ],
+  "cover_emphasis": [
+   "别动"
+  ],
+  "topic_line_1": [
+   {
+    "text": "受众要测",
+    "weight": "strong"
+   },
+   {
+    "text": "跑稳的别动",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "改之前先看",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   36.46,
+   41.42
+  ],
+  "drop_stut": [
+   [
+    "受众",
+    "我简单说一下"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-17-16.mp4",
+  "cover3x4": "template",
+  "hook_text": "我不建议直接在原有的广告组上你去这个更改受众"
+ },
+ "T3|企业号": {
+  "cover_title": [
+   "新受众测试",
+   "老广告别动"
+  ],
+  "cover_emphasis": [
+   "别动"
+  ],
+  "topic_line_1": [
+   {
+    "text": "新受众测试",
+    "weight": "strong"
+   },
+   {
+    "text": "老广告别动",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "跑稳的别改",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "受众啊",
+    "我简单说一下"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4433.MOV",
+  "cover3x4": "template"
+ },
+ "T4|大号": {
+  "cover_title": [
+   "外贸获客",
+   "先做FB投流"
+  ],
+  "cover_emphasis": [
+   "投流"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸获客",
+    "weight": "strong"
+   },
+   {
+    "text": "先做FB投流",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "便宜还见效快",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "不",
+    "死了浪费了啊"
+   ],
+   [
+    "聊",
+    "吧你去给他弄"
+   ],
+   [
+    "谷歌啊",
+    "是要去做一下"
+   ],
+   [
+    "落",
+    "辑的这么一个"
+   ],
+   [
+    "怎么样",
+    "这么少啊这个"
+   ],
+   [
+    "我啊",
+    "啊但是即使是"
+   ],
+   [
+    "没有的",
+    "一定能投出来"
+   ],
+   [
+    "更高啊",
+    "要求说实话是"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7212.mov",
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+ },
+ "T4|小号1": {
+  "cover_title": [
+   "没做过线上",
+   "先投FB"
+  ],
+  "cover_emphasis": [
+   "FB"
+  ],
+  "topic_line_1": [
+   {
+    "text": "没做过线上",
+    "weight": "strong"
+   },
+   {
+    "text": "先投FB",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "客资十几块",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   26.99,
+   38.71
+  ],
+  "drop_stut": [
+   [
+    "不",
+    "死了浪费了啊"
+   ],
+   [
+    "聊",
+    "吧你去给他弄"
+   ],
+   [
+    "谷歌啊",
+    "是要去做一下"
+   ],
+   [
+    "能",
+    "去做一个基本"
+   ],
+   [
+    "落",
+    "辑的这么一个"
+   ],
+   [
+    "怎么样",
+    "这么少啊这个"
+   ],
+   [
+    "我啊",
+    "啊但是即使是"
+   ],
+   [
+    "没有的",
+    "一定能投出来"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-18-54.mp4",
+  "cover3x4": "template",
+  "hook_text": "社媒外贸掰开来看其实就是 FB 投流广告一定要去做，因为它见效快"
+ },
+ "T4|小号2": {
+  "cover_title": [
+   "获客选渠道",
+   "先看FB"
+  ],
+  "cover_emphasis": [
+   "FB"
+  ],
+  "topic_line_1": [
+   {
+    "text": "获客选渠道",
+    "weight": "strong"
+   },
+   {
+    "text": "先看FB",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "起步先练手",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   26.0,
+   37.76
+  ],
+  "drop_stut": [
+   [
+    "不",
+    "死了浪费了啊"
+   ],
+   [
+    "聊",
+    "吧你去给他弄"
+   ],
+   [
+    "谷歌啊",
+    "是要去做一下"
+   ],
+   [
+    "能",
+    "去做一个基本"
+   ],
+   [
+    "落",
+    "辑的这么一个"
+   ],
+   [
+    "怎么样",
+    "这么少啊这个"
+   ],
+   [
+    "我啊",
+    "了但是即使是"
+   ],
+   [
+    "没有的",
+    "一定能投出来"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-18-55.mp4",
+  "cover3x4": "template",
+  "hook_text": "社媒外贸掰开来看其实就是 FB 投流广告一定要去做，因为它见效快"
+ },
+ "T4|企业号": {
+  "cover_title": [
+   "外贸起步",
+   "获客选FB"
+  ],
+  "cover_emphasis": [
+   "FB"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸起步",
+    "weight": "strong"
+   },
+   {
+    "text": "获客选FB",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先小预算试",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "不",
+    "死了浪费了啊"
+   ],
+   [
+    "聊",
+    "吧你去给他弄"
+   ],
+   [
+    "谷歌啊",
+    "是要去做一下"
+   ],
+   [
+    "落",
+    "辑的这么一个"
+   ],
+   [
+    "怎么样",
+    "这么少啊这个"
+   ],
+   [
+    "我啊",
+    "啊但是即使是"
+   ],
+   [
+    "没有的",
+    "一定能投出来"
+   ],
+   [
+    "更高啊",
+    "要求说实话是"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4434.MOV",
+  "cover3x4": "template"
+ },
+ "T5|大号": {
+  "cover_title": [
+   "建材出海",
+   "FB获客不难"
+  ],
+  "cover_emphasis": [
+   "不难"
+  ],
+  "topic_line_1": [
+   {
+    "text": "建材出海",
+    "weight": "strong"
+   },
+   {
+    "text": "FB获客不难",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先打东南亚",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "这",
+    "天五六百个啊"
+   ],
+   [
+    "筛",
+    "进线然后你就"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7213.mov",
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+ },
+ "T5|小号1": {
+  "cover_title": [
+   "建材行业",
+   "先投东南亚"
+  ],
+  "cover_emphasis": [
+   "东南亚"
+  ],
+  "topic_line_1": [
+   {
+    "text": "建材行业",
+    "weight": "strong"
+   },
+   {
+    "text": "先投东南亚",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "非洲也可以",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   35.1,
+   39.7
+  ],
+  "drop_stut": [
+   [
+    "这",
+    "一天五六百个"
+   ],
+   [
+    "筛",
+    "进线然后你就"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-25-33.mp4",
+  "cover3x4": "template",
+  "hook_text": "像这种一般来说我会建议先去投东南亚、非洲市场"
+ },
+ "T5|小号2": {
+  "cover_title": [
+   "建材获客",
+   "东南亚加非洲"
+  ],
+  "cover_emphasis": [
+   "非洲"
+  ],
+  "topic_line_1": [
+   {
+    "text": "建材获客",
+    "weight": "strong"
+   },
+   {
+    "text": "东南亚加非洲",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "基建期市场多",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   34.53,
+   39.09
+  ],
+  "drop_stut": [
+   [
+    "筛",
+    "进线然后你就"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-25-34.mp4",
+  "cover3x4": "template",
+  "hook_text": "像这种一般来说我会建议先去投东南亚、非洲市场"
+ },
+ "T5|企业号": {
+  "cover_title": [
+   "建材做FB",
+   "获客不难"
+  ],
+  "cover_emphasis": [
+   "不难"
+  ],
+  "topic_line_1": [
+   {
+    "text": "建材做FB",
+    "weight": "strong"
+   },
+   {
+    "text": "获客不难",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "门窗胶条都行",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "筛",
+    "进线然后你就"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4435.MOV",
+  "cover3x4": "template"
+ },
+ "T6|大号": {
+  "cover_title": [
+   "FB开户",
+   "为什么走代理"
+  ],
+  "cover_emphasis": [
+   "代理"
+  ],
+  "topic_line_1": [
+   {
+    "text": "FB开户",
+    "weight": "strong"
+   },
+   {
+    "text": "为什么走代理",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "个号容易被封",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "个",
+    "是默认自带一"
+   ],
+   [
+    "个",
+    "告账户的而这"
+   ],
+   [
+    "个",
+    "是很喜欢用这"
+   ],
+   [
+    "个",
+    "FB它对于这"
+   ],
+   [
+    "换一个啊",
+    "商说白了就是"
+   ],
+   [
+    "个这",
+    "就会卡死在这"
+   ],
+   [
+    "这个",
+    "会卡死在这个"
+   ],
+   [
+    "就",
+    "点绕啊简单来"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7214.mov",
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+ },
+ "T6|小号1": {
+  "cover_title": [
+   "个号直投",
+   "很容易被封"
+  ],
+  "cover_emphasis": [
+   "封"
+  ],
+  "topic_line_1": [
+   {
+    "text": "个号直投",
+    "weight": "strong"
+   },
+   {
+    "text": "很容易被封",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "开户走代理",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   18.05,
+   24.69
+  ],
+  "drop_stut": [
+   [
+    "个",
+    "是默认自带一"
+   ],
+   [
+    "个",
+    "告账户的而这"
+   ],
+   [
+    "个",
+    "是很喜欢用这"
+   ],
+   [
+    "个",
+    "fb它对于这"
+   ],
+   [
+    "换一个",
+    "商说白了就是"
+   ],
+   [
+    "个这",
+    "就会卡死在这"
+   ],
+   [
+    "这个",
+    "会卡死在这个"
+   ],
+   [
+    "就",
+    "点绕啊简单来"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-31-35.mp4",
+  "cover3x4": "template",
+  "hook_text": "有学员有疑问：为什么一定要通过代理去开户，而不是直接用自己的个人账户去投"
+ },
+ "T6|小号2": {
+  "cover_title": [
+   "FB开户",
+   "别用个人号"
+  ],
+  "cover_emphasis": [
+   "个人号"
+  ],
+  "topic_line_1": [
+   {
+    "text": "FB开户",
+    "weight": "strong"
+   },
+   {
+    "text": "别用个人号",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "代理开户更稳",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": [
+   17.4,
+   24.08
+  ],
+  "drop_stut": [
+   [
+    "个",
+    "是默认自带一"
+   ],
+   [
+    "个",
+    "告账户的而这"
+   ],
+   [
+    "个",
+    "是很喜欢用这"
+   ],
+   [
+    "个",
+    "fb它对于这"
+   ],
+   [
+    "换一个",
+    "商说白了就是"
+   ],
+   [
+    "个这",
+    "就会卡死在这"
+   ],
+   [
+    "这个",
+    "会卡死在这个"
+   ],
+   [
+    "就",
+    "点绕啊简单来"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-31-36.mp4",
+  "cover3x4": "template",
+  "hook_text": "有学员有疑问：为什么一定要通过代理去开户，而不是直接用自己的个人账户去投"
+ },
+ "T6|企业号": {
+  "cover_title": [
+   "开户走代理",
+   "个号容易被封"
+  ],
+  "cover_emphasis": [
+   "代理"
+  ],
+  "topic_line_1": [
+   {
+    "text": "开户走代理",
+    "weight": "strong"
+   },
+   {
+    "text": "个号会封",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "代理开户更稳",
+    "weight": "accent"
+   }
+  ],
+  "hook_range": null,
+  "drop_stut": [
+   [
+    "个",
+    "是默认自带一"
+   ],
+   [
+    "个",
+    "告账户的而这"
+   ],
+   [
+    "个",
+    "是很喜欢用这"
+   ],
+   [
+    "个",
+    "FB它对于这"
+   ],
+   [
+    "说",
+    "个售后的就是"
+   ],
+   [
+    "换一个啊",
+    "说说白了就是"
+   ],
+   [
+    "个这",
+    "就会卡死在这"
+   ],
+   [
+    "这个",
+    "会卡死在这个"
+   ],
+   [
+    "就",
+    "点绕啊简单来"
+   ]
+  ],
+  "seq_rules": [],
+  "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4436.MOV",
+  "cover3x4": "template"
  }
 }

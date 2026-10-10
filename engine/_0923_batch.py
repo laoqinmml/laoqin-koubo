@@ -816,11 +816,17 @@ def imagegen_cover(j, title, out_png, W, spec=None):
     tpl = io.open(tpl_path, encoding='utf-8').read()
     body = tpl.split('```text', 1)[1].rsplit('```', 1)[0].strip()
     pose_no, pose = pick_pose(j, spec or {})
+    # 服装（2026-10-10 用户：「人物衣服是短袖」，但**不要写死**，按批次给）：
+    #   spec 里写 `cover_outfit` 就用它（只影响那一批）；没写就用中性默认：照参考照片来。
+    outfit = ((spec or {}).get('cover_outfit') or
+              '严格沿用参考照片里的真实穿着：颜色、款式、袖长都要与参考照片一致，'
+              '不要自行改成别的衣服；不加图案、不加 Logo')
     prompt = (body.replace('{{TITLE_LINE_1}}', title[0])
                   .replace('{{TITLE_LINE_2}}', title[1])
                   .replace('{{TITLE_LINE_1_COUNT}}', str(len(title[0])))
                   .replace('{{TITLE_LINE_2_COUNT}}', str(len(title[1])))
-                  .replace('{{POSE}}', pose))
+                  .replace('{{POSE}}', pose)
+                  .replace('{{OUTFIT}}', outfit))
     if '{{' in prompt:
         print('     !! 提示词还有没替换的占位符：'
               + ','.join(sorted(set(re.findall(r'\{\{[^}]+\}\}', prompt)))))
@@ -837,11 +843,33 @@ def imagegen_cover(j, title, out_png, W, spec=None):
     photo = j['photo']
     mime = 'image/jpeg' if photo.lower().endswith(('.jpg', '.jpeg')) else 'image/png'
     res = os.path.join(W, '生图返回.json')
-    r = run(['curl.exe', '-sS', '-X', 'POST', f'{base}/v1/images/edits',
-             '-H', f'Authorization: Bearer {key}',
-             '-F', f'model={model}', '-F', f'prompt=<{pf}',
-             '-F', 'size=1080x1440', '-F', 'quality=high', '-F', 'input_fidelity=high',
-             '-F', f'image=@{photo};type={mime}', '-o', res], timeout=900)
+    # 2026-10-10 实测：jojocode.com 直连偶尔超时 / TLS 握手失败（`curl: (35)/(28)`），
+    # 一次失败就回退模板太可惜 → 最多重试 3 次（间隔 5s），仍失败才回退。
+    # 另外支持走代理：设 `DSH_IMAGE_PROXY`（如 http://127.0.0.1:10808）就给 curl 加 `-x`，
+    # 用户代理开着时用它更稳。
+    proxy = os.environ.get('DSH_IMAGE_PROXY', '').strip()
+    if proxy:
+        print(f'     生图走代理 {proxy}')
+    r = None
+    for attempt in range(1, 4):
+        if os.path.exists(res):
+            os.remove(res)
+        cmd = ['curl.exe', '-sS',
+               # 2026-10-10：网络被重置时 curl 不带超时会一直挂着（最坏一次 15 分钟），
+               # 表现成「卡住不动」→ 必须限时，失败就快速重试/回退。
+               '--connect-timeout', '15', '--max-time', '240']
+        if proxy:
+            cmd += ['-x', proxy]
+        cmd += ['-X', 'POST', f'{base}/v1/images/edits',
+                '-H', f'Authorization: Bearer {key}',
+                '-F', f'model={model}', '-F', f'prompt=<{pf}',
+                '-F', 'size=1080x1440', '-F', 'quality=high', '-F', 'input_fidelity=high',
+                '-F', f'image=@{photo};type={mime}', '-o', res]
+        r = run(cmd, timeout=900)
+        if os.path.exists(res) and os.path.getsize(res) > 1000:
+            break
+        print(f"     · 生图第 {attempt} 次没成功，重试…")
+        time.sleep(5)
     if not os.path.exists(res):
         print('     !! 生图无返回：' + ((r.stdout or '') + (r.stderr or ''))[-300:])
         return False
@@ -882,6 +910,12 @@ def stage_covers(j):
     ch['cover_source'] = ch['cover_template_source'] = dark
     ch['cover_copy'] = os.path.join(W, 'cover.html')
     video = os.path.join(W, f"{j['stem']}_口播优化版.mp4")
+    # 封面确认轮（2026-10-10 用户要求「先生成封面截图给我确认」）：
+    # 还没跑 recut 时，允许 spec 用 `cover_preview_src` 指定**源片**先抽帧出封面给用户看；
+    # 一旦口播优化版存在，就用成片的帧（正式封面永远来自成片）。
+    if not os.path.exists(video) and s.get('cover_preview_src'):
+        video = s['cover_preview_src']
+        print(f"     · 成片还没渲染，用源片抽帧预览：{os.path.basename(video)}")
     at = float(s.get('cover_at') or round(dur(video) * 0.35, 1))
     # 16:9：抽帧 + 标题模板（所有账号一致）
     tags = [('16-9', 1920, 1080, '16:9', f"{j['stem']}_16-9_封面.png"),
