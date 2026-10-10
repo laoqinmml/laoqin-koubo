@@ -53,16 +53,32 @@ const run = (cmd, a, raw = false) => {
   return String(r.stdout || '') + String(r.stderr || '');
 };
 
+/**
+ * 判断某个像素是不是「标题墨迹」。
+ * 2026-10-10 修正：旧版只看灰度 ≥215 —— **黄色高亮那半句的亮度约 199，被漏掉**，
+ * 导致 3:4「两行等宽」和 16:9「标题占宽 82%~92%」把正常封面判 FAIL
+ * （实测 1010 批 16 条误报；肉眼看两行是等宽的，只因后半句是黄的）。
+ * 现在按 RGB 判：纯白标题 **或** 模板里的黄/橙高亮色都算墨迹。
+ */
+function isInkPixel(r, g, b) {
+  const white = r >= 205 && g >= 205 && b >= 205;
+  const emphasis = r >= 190 && g >= 140 && b <= 110;
+  return white || emphasis;
+}
+
 function shot(raw, w, y) {
   const xs = [];
-  for (let x = 0; x < w; x += 1) if (raw[y * w + x] >= 215) xs.push(x);
+  for (let x = 0; x < w; x += 1) {
+    const i = (y * w + x) * 3;
+    if (isInkPixel(raw[i], raw[i + 1], raw[i + 2])) xs.push(x);
+  }
   return xs.length ? [xs[0], xs[xs.length - 1]] : null;
 }
 
 function portraitGeometry(png) {
   const W = 1080, H = 1440;
-  const raw = run('ffmpeg', ['-v', 'error', '-i', png, '-vf', 'format=gray', '-f', 'rawvideo', '-'], true);
-  if (raw.length < W * H) return null;
+  const raw = run('ffmpeg', ['-v', 'error', '-i', png, '-vf', 'format=rgb24', '-f', 'rawvideo', '-'], true);
+  if (raw.length < W * H * 3) return null;
   const bands = [];
   let cur = null;
   for (let y = 0; y < H; y += 1) {
@@ -80,12 +96,13 @@ function portraitGeometry(png) {
 /** 横屏封面：整幅亮字的外接框（整体跨度要保持 ≤70% 画面宽）。 */
 function landscapeGeometry(png) {
   const W = 1920, H = 1080;
-  const raw = run('ffmpeg', ['-v', 'error', '-i', png, '-vf', 'format=gray', '-f', 'rawvideo', '-'], true);
-  if (raw.length < W * H) return null;
+  const raw = run('ffmpeg', ['-v', 'error', '-i', png, '-vf', 'format=rgb24', '-f', 'rawvideo', '-'], true);
+  if (raw.length < W * H * 3) return null;
   let x0 = W, x1 = -1, y0 = H, y1 = -1;
   for (let y = 0; y < H; y += 1) {
     for (let x = 0; x < W; x += 1) {
-      if (raw[y * W + x] >= 215) {
+      const i = (y * W + x) * 3;
+      if (isInkPixel(raw[i], raw[i + 1], raw[i + 2])) {
         if (x < x0) x0 = x;
         if (x > x1) x1 = x;
         if (y < y0) y0 = y;

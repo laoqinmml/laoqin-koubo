@@ -270,7 +270,12 @@ function main() {
     for (const ch of String(text)) {
       if (cjk.test(ch)) units += 1;
       else if (/\s/.test(ch)) units += 0.35;
-      else if (/[0-9A-Za-z]/.test(ch)) units += 0.62;
+      // 2026-10-10 实测修正：旧版所有拉丁/数字都按 0.62 算，但**大写拉丁**（FB/BM/API/MV 这类）
+      // 在这个超粗中文字体里实际约 0.79em —— 于是「FB开户」「获客选FB」这种行被排得过大，
+      // precheck 的 3:4「两行撑满 ≈80%」判 FAIL（实测 88.4% / 86.5%）。按大小写分开估：
+      // 大写 0.79、小写与数字 0.58（标定依据：两次实测反解均为 0.79）。
+      else if (/[A-Z]/.test(ch)) units += 0.79;
+      else if (/[0-9a-z]/.test(ch)) units += 0.58;
       else units += 0.45;
     }
     return units;
