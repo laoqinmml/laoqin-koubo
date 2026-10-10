@@ -69,6 +69,19 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
   核心意思一致、说法各不相同，而不是各挑一个侧面。每行 4–6 字、整块 8–12 字，`cover_emphasis`
   填标题里真实存在的 2–4 字。改标题不用重渲染成片（改 spec → 同步 `input_choices.json` → 改目录名 →
   重跑 `covers` / `materials` / `precheck`）；口径与示例见 [references/config.md](references/config.md) 封面一节。
+- **生图封面（3:4，大号）执行细节**（2026-10-10 沉淀，详见
+  [references/cover-prompt-photography.md](references/cover-prompt-photography.md)）：
+  - **服装按批次给，不写死**：spec 里写 `cover_outfit` 就只影响那一批；不写就用中性默认
+    「照参考照片（颜色/款式/袖长都一致）」。**不要把某一次的实际穿着写进默认值**——换季就错。
+  - **网络健壮性**：`jojocode.com` 会被重置，生图 curl 必须带
+    `--connect-timeout 15 --max-time 240`（不带超时会干挂，看起来像卡死），失败最多重试 3 次再回退模板；
+    代理开着时给它 `DSH_IMAGE_PROXY=http://127.0.0.1:10808` 走代理，实测约 1 分钟/张、稳。
+  - **确认轮可以先出封面**：口播优化版还没渲染时，spec 写 `cover_preview_src`（源片路径），
+    `--stage covers` 就用源片抽帧出封面给用户确认；**成片一旦存在会自动改用成片的帧**。
+- **大批量（>10 条）并行口径**（2026-10-10 实测）：`_0923_batch.py --keys` 支持拆组，
+  **recut / package / render 一律拆 4 组并行**跑（4 个后台进程，各自 `--keys` 不相交）。
+  实测 23 条 recut 从 40+ 分钟压到 **10 分钟**；渲染是 5–9 分钟/条，串行 23 条要 3 小时以上，
+  并行后约 1–1.5 小时。素材转录 `_0923_transcribe.py --workers 4` 本来就是并行。
 - **背景音乐按账号组分**（2026-09-30 用户规则）：**大号一律不加背景音乐**；**小号1 / 小号2 / 企业号要加**，
   音源在 `G:\lofi music\seclected`，**文件名前缀就是账号组名**（`小号1 …wav` 给 小号1 用，以此类推），
   **音量 −24 dB**（用户听完 −32 / −24 / −20 三档样片后定的档；−32 太轻、基本听不见）。
