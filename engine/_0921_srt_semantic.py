@@ -73,8 +73,16 @@ FIXES = [
 
 
 def polish(t):
+    """术语/大小写统一。
+
+    2026-10-10 修正：旧版是**子串替换**（`t.replace(a, b)`），实测把
+    `token` 改成 `tOKen`（命中 'ok'→'OK'）、`detail` 里也可能被 'ai'→'AI' 改坏。
+    现在只在**整词匹配**时替换（FIXES 里本来就是整词口径：accesstoken / computeruse / fb / ok …）。
+    """
+    low = t.lower().strip()
     for a, b in FIXES:
-        t = t.replace(a, b)
+        if low == a:
+            return b
     return t
 
 
@@ -229,19 +237,23 @@ def main():
             if not (_isolated(t) and (i + 1 >= len(toks)
                                       or toks[i + 1]['gap'] >= 0.3))]
 
-    # 相邻拉丁 token 合并（避免 access/tOKen、Code/x 这类被切开或拆散）
+    # 相邻拉丁 token 合并（避免 access/token、Code/x 这类被切开或拆散）
     # 2026-09-24：合并后**不得超过行宽**。实测「PR 吧 public relationship」被并成
     # `PublicRelationship`（18 字）——一个既放不进一行、又没有词边界可切的死结。
     # 限制在上限内合并，`public` / `relationship` 就能各自成行（切词 0）。
+    # ★ 2026-10-10 修正：旧版 `merged[-1]['text'] += w` **把空格也吃掉了** →
+    #   字幕出现 `BusinessManagerSuite`、`MadeinChina`、`Developer的accesstoken`
+    #   （1009 的 `PRpublicuh` 也是同一处）。现在**带空格合并**：既保持"整个拉丁短语
+    #   当成一个不可切的 token"（不会被断行拆开），又保留正常的词间空格。
     merged = []
     for t in toks:
         w = t['text']
         is_lat = bool(w) and all(c.isascii() and (c.isalnum() or c in '+./-') for c in w)
         pw = merged[-1]['text'] if merged else ''
-        prev_lat = bool(pw) and all(c.isascii() and (c.isalnum() or c in '+./-') for c in pw)
+        prev_lat = bool(pw) and all(c.isascii() and (c.isalnum() or c in '+./- ') for c in pw)
         if (merged and is_lat and prev_lat and t['s'] - merged[-1]['e'] < 0.5
                 and len(merged[-1]['text']) + len(w) <= A.max):
-            merged[-1]['text'] += w
+            merged[-1]['text'] += ' ' + w
             merged[-1]['e'] = t['e']
         else:
             merged.append(dict(t))
@@ -258,9 +270,20 @@ def main():
         # 不能按 token 下标去数：polish() 会给拉丁词加空格，个别 token 的
         # len(text) 与字符数不一致，按 token 数对齐会整体错位并退化成「不合并」。
         _flat = []
+        _prev_lat = False
         for t in toks:
+            # 2026-10-10 修正：旧版直接逐字摊平，**相邻两个拉丁词之间的空格会丢**，
+            # jieba 把 "Business" "Manager" "Suite" 当成一个词 → 字幕出现
+            # `BusinessManagerSuite`、`MadeinChina`、`Developer的accesstoken` 这种粘连。
+            # 这里在两个拉丁 token 之间补一个空格字（时间沿用前一个 token 的末字），
+            # 保证 jieba 切回来的词里带空格、join_text 也就能正常处理。
+            first = (t['text'] or ' ')[0]
+            if _prev_lat and (first.isascii() and first.isalnum()):
+                _flat.append((' ', t['s'], t['s'], 0.0))
             for k, ch in enumerate(t['text']):
                 _flat.append((ch, t['s'], t['e'], t['gap'] if k == 0 else 0.0))
+            last = (t['text'] or ' ')[-1]
+            _prev_lat = last.isascii() and last.isalnum()
         _out, _i = [], 0
         for _w in jieba.cut(''.join(c for c, _s, _e, _g in _flat)):
             if not _w:
@@ -275,7 +298,6 @@ def main():
             _out.append({'text': ''.join(c for c, _s, _e, _g in _flat[_i:]),
                          's': _flat[_i][1], 'e': _flat[-1][2], 'gap': _flat[_i][3]})
         toks = _out
-
     # 先按「句子/从句边界」切成语义块（停顿 ≥pause 或语气词结尾）
     # 2026-10-09：外加 `--break-at` 的**强制块边界**（金句提前的接缝）
     todo = sorted(A.break_at)

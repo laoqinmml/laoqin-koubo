@@ -80,6 +80,13 @@ def sched_of(j, pk):
     if pk in NO_SCHEDULE:
         return None
     import datetime
+    # 2026-10-10：**抖音「立即发布」**。抖音 schema 里 `scheduledTime` 不是必填
+    # （`type: number, minimum: 0`，无 required），所以「立即发布」= 该字段整体不写。
+    # 注意平台的定时下限「定时时长不短于2小时，不长于14天」只在**带** scheduledTime 时生效，
+    # 不带就是当场发。用独立开关（而不是复用 DSH_SCHEDULE_NOW）是因为抖音有 2h 下限：
+    # DSH_SCHEDULE_NOW 的「当前+8 分钟」在抖音上必然被平台拒。
+    if pk == 'douyin' and os.environ.get('DSH_DOUYIN_NOW') == '1':
+        return None
     if os.environ.get('DSH_SCHEDULE_NOW') == '1':
         import math
         t = datetime.datetime.now() + datetime.timedelta(minutes=8)
@@ -273,7 +280,7 @@ def cmd_build(a):
         if not video:
             print(f"  !! {j['key']} 视频未上传，先跑 upload")
             continue
-        for pk in j['plats']:
+        for pk in ([a.plat] if a.plat else j['plats']):
             info = plat_info(j['acct'], pk)
             kind, cov = cover_choice(pk, aid_cache)
             if not cov:
@@ -282,6 +289,10 @@ def cmd_build(a):
             ts_s = sched_of(j, pk)
             ts = epoch_ms(ts_s) if ts_s else None
             form = build_form(pk, cp, ts)
+            # scheduledTime = None → **整个字段不写**（抖音/快手/B站 的「立即发布」）。
+            # 不能留 `"scheduledTime": null`：schema 是 `type: number`，null 直接校验失败。
+            if ts is None:
+                form.pop('scheduledTime', None)
             if pk == 'douyin':
                 form['horizontalCover'] = aid_cache['cover169']
             elif pk == 'sph':
@@ -434,6 +445,8 @@ def cmd_run(a, mode):
         mf = [m for m in mf if m['topic'] == a.topic]
     if a.acct:
         mf = [m for m in mf if m['acct'] == a.acct]
+    if a.plat:
+        mf = [m for m in mf if m.get('platform_key') == a.plat or m['platform'] == a.plat]
     mf.sort(key=lambda m: (m['topic'], m['scheduled_ms'] or 9 * 10 ** 12, m['platform']))
     state = json.load(io.open(STEPS, encoding='utf-8')) if os.path.exists(STEPS) else {}
     os.makedirs(OUT, exist_ok=True)
@@ -584,6 +597,8 @@ def pick(a):
         js = [j for j in js if j['topic'] == a.topic]
     if a.acct:
         js = [j for j in js if j['acct'] == a.acct]
+    if a.plat:
+        js = [j for j in js if a.plat in j['plats']]
     if a.keys:
         want = {x.strip() for x in a.keys.split(',')}
         js = [j for j in js if j['key'] in want]
@@ -595,6 +610,8 @@ def main():
     ap.add_argument('cmd', choices=['upload', 'build', 'validate', 'dry', 'publish', 'records'])
     ap.add_argument('--topic', default=None)
     ap.add_argument('--acct', default=None)
+    ap.add_argument('--plat', default=None,
+                    help='只处理某个平台键（douyin/xhs/sph/bili/ks/youtube）；补发单平台时用')
     ap.add_argument('--keys', default=None)
     ap.add_argument('--workers', type=int, default=3)
     ap.add_argument('--keep-work', action='store_true',

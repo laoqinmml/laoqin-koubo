@@ -36,7 +36,22 @@
   ],
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7209.mov",
-  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T1|小号1": {
   "cover_title": [
@@ -79,7 +94,22 @@
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-05-24.mp4",
   "cover3x4": "template",
-  "hook_text": "它的几个能干的事情，首先第一个就是账户的报告，只读模式的，所以你不用太担心"
+  "hook_text": "它的几个能干的事情，首先第一个就是账户的报告，只读模式的，所以你不用太担心",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T1|小号2": {
   "cover_title": [
@@ -122,7 +152,22 @@
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-05-26.mp4",
   "cover3x4": "template",
-  "hook_text": "接入 developer 的 access token 后能直接进 FB 后台，读取账户表现、出一份报告"
+  "hook_text": "接入 developer 的 access token 后能直接进 FB 后台，读取账户表现、出一份报告",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T1|企业号": {
   "cover_title": [
@@ -161,7 +206,22 @@
   ],
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4432.MOV",
-  "cover3x4": "template"
+  "cover3x4": "template",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T2|大号": {
   "cover_title": [
@@ -208,7 +268,22 @@
   ],
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7210.mov",
-  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T2|小号1": {
   "cover_title": [
@@ -252,10 +327,33 @@
     "题就是说如何"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "pk",
+    0,
+    2,
+    "PK",
+    "素材互相 PK"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-12-04.mp4",
   "cover3x4": "template",
-  "hook_text": "有预算的情况下我建议还是直接新建一个组，或者说你把原来的组复制一下"
+  "hook_text": "有预算的情况下我建议还是直接新建一个组，或者说你把原来的组复制一下",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T2|小号2": {
   "cover_title": [
@@ -299,10 +397,33 @@
     "题就是说如何"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "pk",
+    0,
+    2,
+    "PK",
+    "素材互相 PK"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-12-06.mp4",
   "cover3x4": "template",
-  "hook_text": "有预算的情况下我建议还是直接新建一个组，或者说你把原来的组复制一下"
+  "hook_text": "有预算的情况下我建议还是直接新建一个组，或者说你把原来的组复制一下",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T3|大号": {
   "cover_title": [
@@ -337,7 +458,22 @@
   ],
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7211.mov",
-  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T3|小号1": {
   "cover_title": [
@@ -376,7 +512,22 @@
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-17-15.mp4",
   "cover3x4": "template",
-  "hook_text": "我不建议直接在原有的广告组上你去这个更改受众"
+  "hook_text": "我不建议直接在原有的广告组上你去这个更改受众",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T3|小号2": {
   "cover_title": [
@@ -415,7 +566,22 @@
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-17-16.mp4",
   "cover3x4": "template",
-  "hook_text": "我不建议直接在原有的广告组上你去这个更改受众"
+  "hook_text": "我不建议直接在原有的广告组上你去这个更改受众",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T3|企业号": {
   "cover_title": [
@@ -450,7 +616,22 @@
   ],
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4433.MOV",
-  "cover3x4": "template"
+  "cover3x4": "template",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T4|大号": {
   "cover_title": [
@@ -513,7 +694,22 @@
   ],
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7212.mov",
-  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T4|小号1": {
   "cover_title": [
@@ -580,7 +776,22 @@
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-18-54.mp4",
   "cover3x4": "template",
-  "hook_text": "社媒外贸掰开来看其实就是 FB 投流广告一定要去做，因为它见效快"
+  "hook_text": "社媒外贸掰开来看其实就是 FB 投流广告一定要去做，因为它见效快",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T4|小号2": {
   "cover_title": [
@@ -644,10 +855,33 @@
     "一定能投出来"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "ptob",
+    0,
+    4,
+    "B to B",
+    "ASR 把 B to B 听成 p to b"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-18-55.mp4",
   "cover3x4": "template",
-  "hook_text": "社媒外贸掰开来看其实就是 FB 投流广告一定要去做，因为它见效快"
+  "hook_text": "社媒外贸掰开来看其实就是 FB 投流广告一定要去做，因为它见效快",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T4|企业号": {
   "cover_title": [
@@ -708,9 +942,32 @@
     "要求说实话是"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "克劳菲尔",
+    0,
+    4,
+    "Cloudflare",
+    "ASR 把 Cloudflare 音译成「克劳菲尔」"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4434.MOV",
-  "cover3x4": "template"
+  "cover3x4": "template",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T5|大号": {
   "cover_title": [
@@ -747,9 +1004,32 @@
     "进线然后你就"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "tk",
+    0,
+    2,
+    "TikTok",
+    "自然流量那段的平台名"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7213.mov",
-  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T5|小号1": {
   "cover_title": [
@@ -789,10 +1069,40 @@
     "进线然后你就"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "tk",
+    0,
+    2,
+    "TikTok",
+    "自然流量那段的平台名"
+   ],
+   [
+    "并不谷歌叫Dear",
+    0,
+    9,
+    "并不比谷歌要低",
+    "ASR 把「并不比谷歌要低」听花了"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-25-33.mp4",
   "cover3x4": "template",
-  "hook_text": "像这种一般来说我会建议先去投东南亚、非洲市场"
+  "hook_text": "像这种一般来说我会建议先去投东南亚、非洲市场",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T5|小号2": {
   "cover_title": [
@@ -828,10 +1138,40 @@
     "进线然后你就"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "tk",
+    0,
+    2,
+    "TikTok",
+    "自然流量那段的平台名"
+   ],
+   [
+    "赫兹",
+    0,
+    2,
+    "客资",
+    "ASR 同音错字（谷歌现在的客资也是碎片化）"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-25-34.mp4",
   "cover3x4": "template",
-  "hook_text": "像这种一般来说我会建议先去投东南亚、非洲市场"
+  "hook_text": "像这种一般来说我会建议先去投东南亚、非洲市场",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T5|企业号": {
   "cover_title": [
@@ -864,9 +1204,39 @@
     "进线然后你就"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "pk",
+    0,
+    2,
+    "TikTok",
+    "自然流量那段的平台名"
+   ],
+   [
+    "NB",
+    0,
+    2,
+    "FB",
+    "ASR 把 FB 听成 NB（其他机位都是 fb 筛下来）"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4435.MOV",
-  "cover3x4": "template"
+  "cover3x4": "template",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T6|大号": {
   "cover_title": [
@@ -929,7 +1299,22 @@
   ],
   "seq_rules": [],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\大号\\IMG_7214.mov",
-  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo"
+  "cover_outfit": "严格沿用参考照片里的真实穿着（浅色素色短袖 T 恤），袖长必须是短袖、露出前臂，不得改成衬衫、polo 衫、西装、外套或长袖；面料普通棉质，颜色与参考一致，不加图案、不加 Logo",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T6|小号1": {
   "cover_title": [
@@ -993,10 +1378,47 @@
     "点绕啊简单来"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "heavy",
+    0,
+    5,
+    "黑五",
+    "ASR 把「黑五类」听成 heavy 类"
+   ],
+   [
+    "微后台",
+    0,
+    3,
+    "FB 后台",
+    "ASR 听错后台名"
+   ],
+   [
+    "很被封",
+    0,
+    3,
+    "很容易被封",
+    "ASR 漏字（「很容易被封」）"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号1\\2026-10-10 08-31-35.mp4",
   "cover3x4": "template",
-  "hook_text": "有学员有疑问：为什么一定要通过代理去开户，而不是直接用自己的个人账户去投"
+  "hook_text": "有学员有疑问：为什么一定要通过代理去开户，而不是直接用自己的个人账户去投",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T6|小号2": {
   "cover_title": [
@@ -1060,10 +1482,40 @@
     "点绕啊简单来"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "heavy",
+    0,
+    5,
+    "黑五",
+    "ASR 把「黑五类」听成 heavy 类"
+   ],
+   [
+    "v后台",
+    0,
+    3,
+    "FB后台",
+    "ASR 听错后台名"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\小号2\\2026-10-10 08-31-36.mp4",
   "cover3x4": "template",
-  "hook_text": "有学员有疑问：为什么一定要通过代理去开户，而不是直接用自己的个人账户去投"
+  "hook_text": "有学员有疑问：为什么一定要通过代理去开户，而不是直接用自己的个人账户去投",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  },
  "T6|企业号": {
   "cover_title": [
@@ -1128,8 +1580,38 @@
     "点绕啊简单来"
    ]
   ],
-  "seq_rules": [],
+  "seq_rules": [
+   [
+    "FV",
+    0,
+    2,
+    "FB",
+    "ASR 把 FB 听成 FV"
+   ],
+   [
+    "很会被封",
+    0,
+    4,
+    "很容易被封",
+    "ASR 漏字"
+   ]
+  ],
   "cover_preview_src": "G:\\0 视频未剪辑\\1010\\企业号\\MVI_4436.MOV",
-  "cover3x4": "template"
+  "cover3x4": "template",
+  "terms_extra": {
+   "fb": "FB",
+   "bm": "BM",
+   "pm": "PM",
+   "ok": "OK",
+   "ai": "AI",
+   "api": "API",
+   "md": "MD",
+   "pdf": "PDF",
+   "mv": "MV",
+   "seo": "SEO",
+   "codex": "Codex",
+   "skill": "Skill",
+   "suit": "Suite"
+  }
  }
 }
