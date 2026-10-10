@@ -2,7 +2,7 @@
 """0923 发布模块（20 条 × 各账号平台 = 65 个任务）。
 
 子命令:
-  upload    上传素材（video / cover169 / cover34 / 视频号压缩版）
+  upload    上传素材（video / cover43 / cover34 / 视频号压缩版）
   build     组装 payload（每 (条目, 平台) 一份）
   validate  yxer validate（同一份 payload + 同一套通道参数）
   dry       yxer publish --dry-run
@@ -133,18 +133,18 @@ def _stage(name, src):
 
 
 def _kinds(j):
-    ks = ['video', 'cover169', 'cover34']
+    ks = ['video', 'cover43', 'cover34']
     if 'sph' in j['plats']:
-        ks += ['cover169sph', 'cover34sph']
+        ks += ['cover43sph', 'cover34sph']
     return ks
 
 
 def _path(j, kind):
     D = deliv_dir(j)
     return {'video': os.path.join(D, f"{j['stem']}_{'16-9' if j['acct'] != '大号' else '9-16'}_包装版.mp4"),
-            'cover169': os.path.join(D, f"{j['stem']}_16-9_封面.png"),
+            'cover43': os.path.join(D, f"{j['stem']}_4-3_封面.png"),
             'cover34': os.path.join(D, f"{j['stem']}_3-4_封面.png"),
-            'cover169sph': os.path.join(D, f"{j['stem']}_16-9_封面.png"),
+            'cover43sph': os.path.join(D, f"{j['stem']}_4-3_封面.png"),
             'cover34sph': os.path.join(D, f"{j['stem']}_3-4_封面.png")}[kind]
 
 
@@ -260,11 +260,13 @@ def cover_choice(pk, A):
     # 2026-09-30 用户反馈：「快手已经发布，但是封面应该是选竖版的」→ 快手改用 3:4。
     # （原来按 2026-09-20 的口径把 快手 和 大号组 B站 一起归为 16:9，快手那条是错的。）
     # 横版只有：大号组 B站 / YouTube。
+    # 2026-10-10 用户：「横屏的封面，都改成 4-3」→ 横版封面由 16:9(1920×1080) 改 4:3(1440×1080)，
+    # asset key 也从 cover169 改成 cover43（旧 key 只留在 _pub_* 历史脚本里）。
     if pk in ('douyin', 'xhs', 'ks'):
         return 'cover34', A.get('cover34')
     if pk == 'sph':
         return 'cover34sph', A.get('cover34sph')
-    return 'cover169', A.get('cover169')
+    return 'cover43', A.get('cover43')
 
 
 def cmd_build(a):
@@ -294,9 +296,9 @@ def cmd_build(a):
             if ts is None:
                 form.pop('scheduledTime', None)
             if pk == 'douyin':
-                form['horizontalCover'] = aid_cache['cover169']
+                form['horizontalCover'] = aid_cache['cover43']
             elif pk == 'sph':
-                form['horizontalCover'] = aid_cache['cover169sph']
+                form['horizontalCover'] = aid_cache['cover43sph']
             if pk == 'xhs' and len(cp['title_xhs']) > 20:
                 raise SystemExit(f"小红书标题超 20 字：{cp['title_xhs']}")
             if pk == 'douyin' and len(cp['title']) > 30:

@@ -56,7 +56,7 @@ const run = (cmd, a, raw = false) => {
 /**
  * 判断某个像素是不是「标题墨迹」。
  * 2026-10-10 修正：旧版只看灰度 ≥215 —— **黄色高亮那半句的亮度约 199，被漏掉**，
- * 导致 3:4「两行等宽」和 16:9「标题占宽 82%~92%」把正常封面判 FAIL
+ * 导致 3:4「两行等宽」和横屏「标题占宽 82%~92%」把正常封面判 FAIL
  * （实测 1010 批 16 条误报；肉眼看两行是等宽的，只因后半句是黄的）。
  * 现在按 RGB 判：纯白标题 **或** 模板里的黄/橙高亮色都算墨迹。
  */
@@ -95,7 +95,7 @@ function portraitGeometry(png) {
 
 /** 横屏封面：整幅亮字的外接框（整体跨度要保持 ≤70% 画面宽）。 */
 function landscapeGeometry(png) {
-  const W = 1920, H = 1080;
+  const W = 1440, H = 1080;
   const raw = run('ffmpeg', ['-v', 'error', '-i', png, '-vf', 'format=rgb24', '-f', 'rawvideo', '-'], true);
   if (raw.length < W * H * 3) return null;
   let x0 = W, x1 = -1, y0 = H, y1 = -1;
@@ -449,7 +449,7 @@ function checkProject(project) {
       '工作文件里没有 _bgm.json —— 先跑 `--stage bgm`（大号不需要加）');
   }
 
-  const c16 = path.join(deliv, `${stem}_16-9_封面.png`);
+  const c16 = path.join(deliv, `${stem}_4-3_封面.png`);
   const c34 = path.join(deliv, `${stem}_3-4_封面.png`);
   const dim = (p) => (fs.existsSync(p) ? ffprobe(['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', p]).replace(/[,\r\n]+$/, '') : '缺失');
   // 2026-09-21 用户确认：不再产出「与成片同比例」的封面（蚁小二没有对应平台字段，无平台会用它）。
@@ -457,10 +457,10 @@ function checkProject(project) {
   //   3:4  → 抖音 / 小红书 / 视频号
   //   16:9 → 大号组 B站 / YouTube（快手 2026-09-30 起改用 3:4）
   add(scope, '封面 3:4 = 1080x1440（抖音/小红书/视频号/快手）', dim(c34) === '1080,1440', dim(c34));
-  add(scope, '封面 16:9 = 1920x1080（大号组B站/YouTube）', dim(c16) === '1920,1080', dim(c16));
+  add(scope, '封面 4:3 = 1440x1080（横屏：大号组B站/YouTube）', dim(c16) === '1440,1080', dim(c16));
   const legacyNativePath = path.join(deliv, `${stem}_9-16_封面.png`);
   add(scope, '无多余的 9-16 封面（无平台使用）', !fs.existsSync(legacyNativePath),
-    fs.existsSync(legacyNativePath) ? '存在，应删除' : '仅 3:4 与 16:9');
+    fs.existsSync(legacyNativePath) ? '存在，应删除' : '仅 3:4 与 4:3');
 
   // 2026-09-20：新增第二个风格（knowledge-sharing）。封面门从「必须是 founder-interview-dark」
   // 改成「必须是当前 style_id 预设自带的 cover.html」；founder 家族仍强制 dark 版。
@@ -513,17 +513,17 @@ function checkProject(project) {
 
   if (fs.existsSync(c16)) {
     const g = landscapeGeometry(c16);
-    if (!g) add(scope, '16:9 封面标题几何', false, '未识别到亮字');
+    if (!g) add(scope, '4:3 封面标题几何', false, '未识别到亮字');
     else if (founderCover) {
       // 2026-09-21 用户改版式：横版封面改为**一行两句、中间空开、水平居中**，
       // 整行墨迹天然横跨约 90% 画面宽 —— 旧的「≤70%（两行左右分栏）」门已不适用。
       // 新门：宽度落在 82%~92%（够醒目、又不贴边），且标题块垂直居中。
-      add(scope, '16:9 单行标题宽度 82%~92% 画面宽', g.pct >= 82 && g.pct <= 92,
+      add(scope, '4:3 单行标题宽度 82%~92% 画面宽', g.pct >= 82 && g.pct <= 92,
         `整体 ${g.pct.toFixed(1)}%（x ${g.x0}..${g.x1}）`);
-      add(scope, '16:9 标题没有偏小（≥60%）', g.pct >= 60, `${g.pct.toFixed(1)}%`, 'WARN');
-      add(scope, '16:9 标题块垂直居中（偏差 ≤20px）', Math.abs(g.center - g.frameCenter) <= 20, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
+      add(scope, '4:3 标题没有偏小（≥60%）', g.pct >= 60, `${g.pct.toFixed(1)}%`, 'WARN');
+      add(scope, '4:3 标题块垂直居中（偏差 ≤20px）', Math.abs(g.center - g.frameCenter) <= 20, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
     } else {
-      // 2026-09-20：knowledge-sharing 的 16:9 封面是「左半 + 右半」两行，
+      // 2026-09-20：knowledge-sharing 的横屏封面是「左半 + 右半」两行，
       // 亮字包围盒天然横跨 ~85% 画面宽、且每行会折成两行 —— 旧三条门（居中块 / ≤70%）对它不成立。
       // 该风格三条全部降级为 WARN，硬门只要求「识别到标题墨迹」。
       warn(scope, '16:9 标题块垂直居中（该风格左右分栏，仅参考）', Math.abs(g.center - g.frameCenter) <= 20, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
@@ -605,7 +605,7 @@ function checkProject(project) {
   }
 
   // ---- 三、成片与文件 ----
-  const need = [finalName, `${stem}_16-9_封面.png`, `${stem}_3-4_封面.png`, `${stem}_发布物料.md`, `${stem}_发布物料.json`, `${stem}_dbs-文稿底稿.md`];
+  const need = [finalName, `${stem}_4-3_封面.png`, `${stem}_3-4_封面.png`, `${stem}_发布物料.md`, `${stem}_发布物料.json`, `${stem}_dbs-文稿底稿.md`];
   const missing = need.filter((f) => !fs.existsSync(path.join(deliv, f)));
   add(scope, '交付文件 6 件齐全', missing.length === 0, missing.length ? '缺 ' + missing.join(',') : `6 件`);
 

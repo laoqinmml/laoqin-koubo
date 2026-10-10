@@ -16,7 +16,7 @@
   srt       语义断行 SRT（每行 ≤13 竖屏 / ≤24 横屏）
   qc        SRT 客观校验
   package   make-package
-  covers    16:9 模板封面 + 3:4（大号走 gpt-image-2 图生图，失败回退模板）
+  covers    4:3 横屏模板封面 + 3:4（大号走 gpt-image-2 图生图，失败回退模板）
   preview   4 张带字幕截图（hyperframes snapshot）+ 2 封面 → 预览截图
   render    整片渲染 --gpu + 响度 −23 LUFS + 4Mbps
   postcheck 渲染后自查
@@ -451,8 +451,8 @@ def stage_init(j):
         'shot_profile': {'profile': 'subject-centered',
                          'source': 'keyframe_analysis'},
         'layout_overrides': dict(LANDSCAPE_OVERRIDES) if landscape else {},
-        'cover': {'aspect_ratio': '3:4' if j['acct'] == '大号' else ('16:9' if landscape else '3:4'),
-                  'width': 1080 if j['acct'] == '大号' else (1920 if landscape else 1080),
+        'cover': {'aspect_ratio': '3:4' if j['acct'] == '大号' else ('4:3' if landscape else '3:4'),
+                  'width': 1080 if j['acct'] == '大号' else (1440 if landscape else 1080),
                   'height': 1440 if j['acct'] == '大号' else (1080 if landscape else 1440),
                   'orientation': 'portrait' if j['acct'] == '大号' else
                                  ('landscape' if landscape else 'portrait'),
@@ -917,8 +917,9 @@ def stage_covers(j):
         video = s['cover_preview_src']
         print(f"     · 成片还没渲染，用源片抽帧预览：{os.path.basename(video)}")
     at = float(s.get('cover_at') or round(dur(video) * 0.35, 1))
-    # 16:9：抽帧 + 标题模板（所有账号一致）
-    tags = [('16-9', 1920, 1080, '16:9', f"{j['stem']}_16-9_封面.png"),
+    # 4:3：抽帧 + 标题模板（所有账号一致）。2026-10-10 用户：「横屏的封面都改成 4-3」
+    # （原来是 16:9 / 1920×1080；**只有封面改**，成片本身仍是源片画幅 16:9、文件名也还是 _16-9_包装版）
+    tags = [('4-3', 1440, 1080, '4:3', f"{j['stem']}_4-3_封面.png"),
             ('3-4', 1080, 1440, '3:4', f"{j['stem']}_3-4_封面.png")]
     for tag, w, h, ratio, png in tags:
         if tag == '3-4' and j['acct'] == '大号' and s.get('cover3x4') != 'template':
@@ -962,7 +963,7 @@ def stage_preview(j):
             shutil.copyfile(snaps[-1], os.path.join(prev, f"{j['stem']}_字幕_{nm}.png"))
         else:
             print(f"     !! {j['key']} 缺快照 {nm}")
-    for tag in ('16-9', '3-4'):
+    for tag in ('4-3', '3-4'):
         srcf = os.path.join(D, f"{j['stem']}_{tag}_封面.png")
         if os.path.exists(srcf):
             shutil.copyfile(srcf, os.path.join(prev, f"{j['stem']}_封面_{tag}.png"))
@@ -1070,7 +1071,7 @@ def stage_materials(j):
     L = [f"# {j['stem']} 发布物料（{j['acct']} / {j['topic']}）", '',
          '## 成片与元信息', '',
          f"- 成片：`交付文件/{j['stem']}_{asp}_包装版.mp4`（{w}×{h}，源片原始画幅）",
-         f"- 封面：`交付文件/{j['stem']}_16-9_封面.png`（1920×1080）、"
+         f"- 封面：`交付文件/{j['stem']}_4-3_封面.png`（1440×1080）、"
          f"`交付文件/{j['stem']}_3-4_封面.png`（1080×1440）",
          f"- 封面标题：{' / '.join(s['cover_title'])}（{''.join(s['cover_title'])}）",
          f"- 来源素材：`{j['src']}`",
