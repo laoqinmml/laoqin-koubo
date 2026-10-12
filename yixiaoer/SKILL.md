@@ -22,10 +22,16 @@ metadata:
 - 位置：小号 / 企业号的抖音、小红书默认「萧山机器人小镇」；大号组默认「浙江和诚智能电气有限公司」。发布前用 `yxer query locations` 取真实 POI 候选，不要手编 raw。
 - 「个人观点仅供参考」声明：哔哩哔哩 `declaration: 6`、快手 `declaration: 3`、视频号 `declaration: 8`；抖音 / 小红书 / YouTube 不支持该字段。**视频号每次提交都必须带 `declaration: 8`，属强制项**：组装完 payload 后先确认 `accountForms[].contentPublishForm.declaration === 8`，漏了就补上再 `validate`。
 - **视频号 `duration` 必须填「秒」，不是毫秒**：填成毫秒（如 `202300`）会被视频号当成 202300 秒 ≈ 56 小时，直接返回 `300801 request failed`，客户端提示「时长不能超过120分钟」。`yxer upload --auto-meta` 返回的 `duration` 本来就是秒（如 `202.3`、`278`），**直接用它，不要换算**，且 `publishArgs.video` 与 `accountForms[].video` 两处都要填。排查这类通用错误码时，先与客户端手动发布的报文做字段级对比。
-- **封面比例按平台固定（2026-09-20 用户确认，2026-09-30 修正快手的，勿混用）**：**抖音 = 3:4 竖版**、**小红书 = 3:4 竖版**、**视频号 = 3:4 竖版**（用 `yxer upload --platform 视频号 --usage cover` 上传）、**快手 = 3:4 竖版**（2026-09-30 用户反馈「快手已经发布，但是封面应该是选竖版的」，此前 0920 口径给的 16:9 是错的）；**大号组哔哩哔哩 = 4:3 横屏（1440×1080，2026-10-10 用户「横屏的封面，都改成 4-3」）**、**YouTube = 4:3 横屏**（不用 3:4；旧口径 16:9 已废）。组装 payload 前先确认每条视频该平台的封面 key 是不是对的比例——用错比例会直接体现在平台作品展示上，需要删掉重发。
+- **封面比例按平台固定（2026-09-20 用户确认，勿混用）**：**抖音 = 3:4 竖版**、**小红书 = 3:4 竖版**、**视频号 = 3:4 竖版**（用 `yxer upload --platform 视频号 --usage cover` 上传）；**快手 = 3:4 竖版（2026-09-30 改）／横版一律 4:3（2026-10-10 改）**、**大号组哔哩哔哩 = 16:9 横屏**（不用 3:4）。组装 payload 前先确认每条视频该平台的封面 key 是不是对的比例——用错比例会直接体现在平台作品展示上，需要删掉重发。
 - **违禁词红线（最高优先级）**：所有平台一律不得出现 `WhatsApp`，统一写成 `WA`；YouTube 同样适用，且 YouTube 的标题 / 简介 / Tags 也用中文，不写英文。品牌一律用业界缩写（WA / FB / IG），不写翻墙类工具名，不写绝对承诺。**组装 payload 前逐条通读标题、简介、标签，命中即改写。**
-- 文案处理：**所有平台**（小红书 / 抖音 / 视频号 / B站 / 快手 / YouTube）的标题与简介都先按 `xhs-copy-keyword-mining` 的规格写（事实纪律、标题六大因子、关键词四维、封面 12–24 字 / 标题 3 个×16–20 字 / 正文 100–160 字 / 标签 10 个；平台限制更严时取更严的那条），再用「活人感写作」（human-writing skill）润色标题与简介，去掉 AI 腔 / 机构腔 / 营销腔，最后组装 payload；素材里的原始文案也要按同一套规格改写后再用。**「不同」的边界（2026-09-18 用户口径）**：① 同一个视频发到不同平台 → **可以共用同一套文案**，只按平台规则微调（标题字数上限、标签写法、该平台是否支持 tags 字段、平台语气）；② 同一个主题的不同视频发到**同一平台的不同账号** → 标题、正文、标签**必须各不相同**，不能共用一套。
+- 文案处理：**所有平台**（小红书 / 抖音 / 视频号 / B站 / 快手 / YouTube）的标题与简介都先按 `xhs-copy-keyword-mining` 的规格写（事实纪律、标题六大因子、关键词四维、封面 12–24 字 / 标题 3 个×16–20 字 / 正文 100–160 字 / 标签 10 个；平台限制更严时取更严的那条），再用「活人感写作」（human-writing skill）润色标题与简介，去掉 AI 腔 / 机构腔 / 营销腔，最后组装 payload；素材里的原始文案也要按同一套规格改写后再用。同一话题下每个账号、每个平台各写各的，不能共用一套。
 - 授权模式：完成 `yxer validate` 且通过、再完成 `yxer publish --dry-run` 且通过后，直接执行 `yxer publish`，无需再向用户二次确认。
+- **重复发布红线（最高优先级，2026-10-12 立）**：**任何第二次提交同一内容之前，必须先跑防重复门禁，门禁不过不准 `publish`。** 完整规则见 [`./references/anti-duplicate-publish.md`](./references/anti-duplicate-publish.md)，三道硬判据：
+  1. **`fail` ≠ 没发出去**：重发前必须 `yxer query details <旧taskSetId>` 逐条回查，确认 `publishId` 为空、`stages` 不在 `success/scheduled/doing/review/upload`，并等冷却期（抖音/小红书/视频号 ≥10 分钟、YouTube ≥30 分钟）再查一次；
+  2. **重发必须重算 `scheduledTime`**（按提交那一刻 + 平台下限：抖音 ≥2h / 快手 ≥1h，再留 ≥20 分钟余量），**严禁沿用旧 payload 的时间**；
+  3. **换版重发 = 新发一条 + 人工删旧一条**，蚁小二侧的「重发」不会覆盖平台上的旧作品；旧作品删除清单必须写进批次记录，删完才能销待办。
+  **幽灵任务**（蚁小二侧 `fail`、平台侧已收下）用 CLI 删不掉，`publish delete` 会返回 403「任务不是发布状态」，只能去平台创作后台手动删。
+  已可执行的门禁：`python <auto-kbcut-publish>/scripts/_precheck_publish.py --batch <批次号> --steps <_steps.json>`（退出码 0 通过 / 2 幽灵未确认 / 3 确定重复 / 5 定时不合法）。
 
 你是 AI Agent，通过 `yxer` CLI 操作蚁小二资源。真正执行一律走 CLI，不要假设存在旧 Node 脚本入口、隐式 API 或手工脚本。
 
@@ -49,6 +55,10 @@ metadata:
 - 发布与 payload 修订
   - 入口：[`./references/domains/publish.md`](./references/domains/publish.md)
   - 覆盖视频、图文、文章发布，账号选择，云/本机通道判断，payload 来源纪律，动态字段查询，平台差异文档入口。
+- **防重复发布（最高优先级，重点抖音）**
+  - 入口：[`./references/anti-duplicate-publish.md`](./references/anti-duplicate-publish.md)
+  - 覆盖 `fail` 能否重发的四项判据、`notfound` 与幽灵任务处置、定时三条硬约束、换版重发的标准动作、发布前自检清单与反面清单。
+  - **只要涉及第二次提交（重试 / 换版 / 换账号 / 改定时），必须先读本文再跑门禁。**
 - 账号、环境与 skill 同步
   - 入口：[`./references/domains/accounts-and-env.md`](./references/domains/accounts-and-env.md)
   - 覆盖 `doctor`、`config`、账号查询与技能同步。
@@ -95,16 +105,6 @@ yxer schema get <platform> <type>
 - 图片、视频、封面等资源必须先上传，且只能复用 `yxer upload` 返回的真实字段。
 - `category`、`location`、`music`、`collection`、`challenge`、`goods`、`drama` 等动态字段必须先通过 `yxer query ...` 查询，不能手写对象；视频号 `drama` 只保留查询结果中的 `yixiaoerId`、`yixiaoerImageUrl`、`yixiaoerName`，不添加 `raw`。多多视频例外：`shopping_cart.goods_id` 是用户手工提供的业务商品 ID，CLI 固定补充 `source=pdd`，不得从 `yxer query goods` 的 `yixiaoerId` 映射。
 - CRITICAL: `validate`、`publish --dry-run`、正式 `publish` 必须使用同一套发布通道参数。
-- **判断「到底发出去没有」只认 `publishId`**（`yxer query records` / `query details`）：
-  - `publish.ok=True` 只代表 **CLI 提交成功**，平台侧还可能失败 —— 实测 2026-10-09 大号抖音返回
-    `视频投稿功能已封禁，详情见【消息-系统通知】`、**`publishId` 为空**，这是**真失败**，
-    必须人工去平台申诉/解封，脚本重试无用。
-  - 反过来，快手常见的「很抱歉，系统未找到此作品」**带 publishId**，属**假失败**，不要重发
-    （重发会产生重复作品）。
-  - 因此「发布后清理工作文件」「统计成功率」一律以 `publishId` 为准，别用 `publish.ok`。
-- **发布前先核对账号 ID 是否还在实时列表里**：`yxer accounts list <平台> --json`，
-  要求目标 `id` 存在且 `status=1`。账号**重新授权后会换新 ID**（实测 2026-10-09 小号2 视频号：
-  老 ID 不在列表 → publish 报 `not found in target platform account list`，而 `validate`/`dry` 全过）。
 
 ## 页面式表单会话
 

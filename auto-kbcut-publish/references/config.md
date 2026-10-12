@@ -93,6 +93,39 @@
   （`yxer query details <taskSetId>`），确认仍然没有 `publishId` 再提交；
   否则旧任务自行转成功的那一刻就会多出一条重复作品。这是本项目第二次踩「fail 后自行成功」
   （第一次是 YouTube 的 30 秒超时窗口，见上文）。
+- **★★ 2026-10-12 第三次踩，窗口只有几十秒**（`_1012_批次记录.md` 第六之二节有完整时间线；
+  完整规则见 [anti-duplicate-publish.md](../../yixiaoer/references/anti-duplicate-publish.md)）：
+  大号 T2 抖音 17:44:42 提交，返回 `啊哦，服务器打瞌睡了，再试一次吧～`、**无 publishId**；
+  17:45:24 轮询 `['fail']`。清掉 `_steps.json` 那条记录后 18:12:30 重发，拿到 `success`。
+  结果：**抖音侧出现两条一模一样的作品，定时同为 10-13 10:33**（用户截图确认）。
+  三个错误叠加，缺一不可：
+  1. **把 `fail + 无 publishId` 当成「平台侧没收到」**。事实上 17:44 那次客户端**上传已经成功**，
+     平台侧已收下并排了期，只是提交响应的最后一跳失败。**没有 publishId ≠ 平台侧没有这条作品。**
+  2. **重发时没有重算 `scheduledTime`**，直接沿用旧 payload 的 `1791858780000`（10-13 10:33），
+     而重发提交时刻已 18:12——连抖音 2 小时下限都不满足。两条撞在同一定时点，重复才那么显眼。
+  3. **`_steps.json` 的去重门只认本地状态**（「本地 ok=True 就跳过」）；失败记录一旦被清掉，
+     这道门就等于不存在。权威判据永远是 **`yxer query details <taskSetId>` 的 `stages` / `publishId`**，
+     而不是本地步骤文件。
+  处置：`publish delete from-record 2cfd7fef… --index 1` 返回 **403「任务不是发布状态，无法删除」**
+  ——**幽灵任务（蚁小二侧 fail、平台侧已收下）用 CLI 删不掉**，只能去平台创作后台手动删。
+  用户随后在抖音后台手动删除，重复解除（`processed.json` 里 IMG_7225 标 `published_partial_deleted`）。
+- **发布前门禁（2026-10-12 新增，必须跑）**：`scripts/_precheck_publish.py`
+  ```bash
+  python laoqin-koubo/auto-kbcut-publish/scripts/_precheck_publish.py --batch 1012 --steps _pub_1012/_steps.json
+  # 换版重发（已声明旧 taskSetId 作废）：
+  python ... --batch 1012 --steps _pub_1012/_steps.json --supersede <旧taskSetId>,<旧taskSetId>
+  ```
+  退出码 **0 通过 / 2 可疑幽灵未确认 / 3 确定重复 / 4 逐条检查未过 / 5 定时不合法 / 9 输入错误**；
+  **不是 0 就不准 `publish`**。判重键是 **(平台, 账号, 标题)** 而不是「同定时」——换版重发的旧副本与新副本
+  `isTimed` 不同（旧 17:04 / 新 21:31），按同定时判重会整体漏报（2026-10-12 实测漏掉 10 组双份）。
+  另有一条更强判据：**同一个 `publishId` 出现在两条不同任务上** = 同一份作品被提交两次。
+  同类事后审计脚本：工作区 `_audit_dupes.py <批次号>`。
+- **★ 换版重发（成片变了要在同账号替换旧作品）不是「重发」，是「新发一条 + 人工删旧一条」**：
+  2026-10-12 T1 把学员截图叠进成片后在旧账号系列上重发，**10 组同内容双份活着**
+  （抖音/小红书/视频号/B站/YouTube 都有），全部要靠用户到平台后台手删。
+  标准动作见 anti-duplicate-publish.md §6：**先列旧作品清单写进批次记录 → 跑门禁（带 `--supersede`）→
+  重算定时 → 发布 → 拿新 publishId 后立刻去平台删旧 → 回填 `superseded_publishIds` →
+  删完之前批次记录里必须留未闭环待办。**
 
 ## 发布结果检查与提醒（2026-09-09 确认）
 
