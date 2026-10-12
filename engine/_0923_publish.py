@@ -582,7 +582,19 @@ def cmd_records(a):
     rows = []
     for m in mf:
         rec = state.get(f"{m['key']}|{m['platform']}", {})
-        tid = rec.get('taskSetId')
+        # 2026-10-12 修：早期版本把 taskSetId 存在 rec 顶层；现在 publish 步骤的结果是
+        # `rec['steps']['publish'] = {ok, brief, raw}`，taskSetId 藏在 `raw.data.taskSetId`
+        # （brief 是转义过的 JSON 字符串）。旧写法只认顶层 → tid 永远为空，
+        # 于是 `publishId` 全部沿用上一轮 `_records.json` 的旧值（本批出现过
+        # 「明明已拿到 publishId 却被报成未拿到」的假失败）。三级兜底取值：
+        tid = (rec.get('taskSetId')
+               or ((rec.get('steps') or {}).get('publish', {}).get('raw', {})
+                   .get('data') or {}).get('taskSetId'))
+        if not tid:
+            brief = ((rec.get('steps') or {}).get('publish') or {}).get('brief')
+            if brief:
+                mm = re.search(r'taskSetId\\?"?\s*[:=]\s*\\?"([^"\\]+)', str(brief))
+                tid = mm.group(1) if mm else None
         d = {'topic': m['topic'], 'acct': m['acct'], 'platform': m['platform'],
              'scheduled': m['scheduledTime'], 'title': m['title']}
         if tid:
