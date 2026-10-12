@@ -58,6 +58,8 @@ FILES = [
     '_sync_project_paths.py',
     '_test_publish_preflight.py',
     '_render_times.jsonl',
+    # 2026-10-10：重复发布排查用（技能文档 references/config.md 引用了它）
+    '_check_plat_dupes.py',
 ]
 
 
