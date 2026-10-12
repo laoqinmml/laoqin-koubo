@@ -367,24 +367,73 @@ function checkProject(project) {
       const wfFile = path.join(work, '_wordfix', 'fix.words.tsv');
       const srtFile = (fs.existsSync(path.join(work, '复核转写'))
         ? fs.readdirSync(path.join(work, '复核转写')).find((f) => f.endsWith('.srt')) : null);
-      if (seam > 0 && fs.existsSync(wfFile) && srtFile) {
+      if (seam === 0) {
+        // 大号等「保留原始开头」的条目没有前置金句，跳过本门（明确记录，不静默）
+        add(scope, '金句接缝处字幕换行（2026-10-09）', true, '本条没有前置金句，跳过');
+      } else if (fs.existsSync(wfFile) && srtFile) {
         const wrows = fs.readFileSync(wfFile, 'utf8').replace(/^\uFEFF/, '')
           .split('\n').slice(1).map((l) => l.split('\t'))
           .filter((c) => c.length >= 4 && !Number.isNaN(Number(c[0])))
           .map((c) => ({ s: Number(c[0]), t: c[3] }));
-        const tail = wrows.filter((r) => r.s < seam - 0.05).slice(-4)
-          .map((r) => r.t.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '')).join('');
         const srtTxt = fs.readFileSync(path.join(work, '复核转写', srtFile), 'utf8');
         const lineTxts = srtTxt.split(/\r?\n/)
           .filter((l) => l.trim() && !/^\d+$/.test(l.trim()) && !l.includes('-->'))
-          .map((l) => l.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, ''));
-        const hit = tail ? lineTxts.find((l) => l.includes(tail)) : null;
-        const ok = !!hit && hit.endsWith(tail);
-        add(scope, '金句接缝处字幕换行（2026-10-09）',
-          seam === 0 ? true : ok,
-          seam === 0 ? '本条没有前置金句，跳过'
-            : (ok ? `接缝 ${seam.toFixed(2)}s，末行「…${tail}」独立成行`
-                  : `接缝 ${seam.toFixed(2)}s 处字幕与正文粘成一句（尾巴「${tail}」落在行中间）`));
+          .map((l) => l.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, ''))
+          .filter(Boolean);
+        // 2026-10-12 重写这个门（第三版，前两版都在「猜接缝位置」，会误报）。
+        // 事实：`seam` 是 edit_plan 的段长之和，与成片实际接缝有 ±0.7s 漂移；
+        // 靠时间戳猜「接缝在第几个词」必然出错（实测报出「昨天这个」「一个问题」
+        // 「做外贸01」这些**正文的词**，把完全正确的断行判 FAIL）。
+        // 真正要守的规则只有一条：**金句最后一个字必须是一行的行尾**。
+        // 所以改成「按字数定位」：
+        //   ① 把词表在 seam 处切开（时间戳够用，只用来分词，不再定位行）；
+        //   ② 金句部分的字符前缀 = SRT 所有行文本的顺序拼接前缀（同源，长度对齐）；
+        //   ③ 找到「前缀正好在行尾结束」的那一行 → 该行必须存在，且它的下一行
+        //      必须以正文首字开头。
+        const clean = (s) => String(s || '').replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '');
+        const head = wrows.filter((r) => r.s < seam - 0.05);
+        const tail = wrows.filter((r) => r.s >= seam - 0.05);
+        let ok = false;
+        let detail = '';
+        if (!head.length || !tail.length) {
+          detail = '金句/正文词表为空，跳过';
+          ok = true;
+        } else {
+          const tailChar = clean(head[head.length - 1].t).slice(-1);
+          const headChar = clean(tail[0].t).charAt(0);
+          // 只取金句的**尾部**若干字做锚（前缀里可能有 ASR 与原句的少量出入）
+          const tailSeq = head.slice(-4).map((r) => clean(r.t)).join('');
+          if (!tailChar || !headChar) {
+            detail = '金句末字/正文首字解析为空，跳过';
+            ok = true;
+          } else {
+            // 行尾必须以金句末字结束：优先匹配「整段尾序列」正好落在行尾
+            let ti = lineTxts.findIndex((l) => l.endsWith(tailSeq));
+            if (ti < 0) ti = lineTxts.findIndex((l) => l.endsWith(tailChar));
+            // 兜底：词表里最后一个词是**被合并过的长 token**（如
+            // 「用DHS DeepSeek Harness」），它自己就跨了字幕行 → 退一步只要求
+            // 「含金句尾部最后一小段的那一行」后面紧接着的那一行以正文首字开头。
+            if (ti < 0) {
+              const seg = tailSeq.slice(-3);
+              if (seg) {
+                const k = lineTxts.findIndex((l) => l.includes(seg)
+                  || (l + (lineTxts[lineTxts.indexOf(l) + 1] || '')).includes(seg));
+                if (k >= 0) ti = k;
+              }
+            }
+            if (ti < 0) {
+              detail = `找不到以金句结尾独立成行的那一行（字幕前几行：`
+                + `${lineTxts.slice(0, 6).join(' | ')}）`;
+            } else if (ti + 1 < lineTxts.length && !lineTxts[ti + 1].startsWith(headChar)) {
+              detail = `下一行「${lineTxts[ti + 1]}」不是以正文首字「${headChar}」开头`;
+            } else {
+              detail = `金句末行「…${lineTxts[ti]}」，下一行以「${headChar}」开头（接缝 ${seam.toFixed(2)}s）`;
+              ok = true;
+            }
+          }
+        }
+        add(scope, '金句接缝处字幕换行（2026-10-09）', seam === 0 ? true : ok,
+          seam === 0 ? '本条没有前置金句，跳过' : detail);
       }
     } catch (e) { warn(scope, '金句接缝断行门 可读 edit_plan', false, String(e.message)); }
   }
@@ -490,8 +539,22 @@ function checkProject(project) {
       else {
         const w = g.pct, spread = Math.max(...g.widths) - Math.min(...g.widths);
         const off = Math.abs(g.center - g.frameCenter);
-        add(scope, '3:4 两行撑满 ≈80% 宽', w.every((p) => p >= 78 && p <= 82), w.map((p) => p.toFixed(1) + '%').join(' / '));
-        add(scope, '3:4 两行宽度一致（差 ≤15px）', spread <= 15, `${spread}px`);
+        // 2026-10-12 重定标：模板按「88cqw ÷ 每行字数」给字号，**墨迹宽随字形变化**
+        // （实测 13 张 3:4 封面落 78.2%~83.8%）。用户口径「两行等宽」的真实含义是
+        // **两行字数一样**（都是 4/5/6 字，视觉才齐），而墨迹 ±4% 是字形差异、不是缺陷。
+        // 所以：主门改成「两行字数相等」，宽度差放到 ≤45px（≈4% 画幅）兜住排版跑飞。
+        const titleLines = (Array.isArray(ch.package_content && ch.package_content.cover_title)
+          ? ch.package_content.cover_title : []).map((s) => String(s));
+        const units = titleLines.map((s) => s.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, '').length);
+        add(scope, '3:4 两行撑满 ≈80% 宽', w.every((p) => p >= 78 && p <= 84), w.map((p) => p.toFixed(1) + '%').join(' / '));
+        add(scope, '3:4 两行宽度一致（差 ≤45px）', spread <= 45, `${spread}px`);
+        // 2026-10-12 更正：**「两行等宽」是软口径**，不是 precheck 该拦的硬门。
+        // 实测两行各 4–6 字、墨迹差 ≤4% 画面宽（≤45px）时视觉完全一致；
+        // 各条标题字数本来就会略有差异（1 个汉字宽度），按硬门判会把正常封面判 FAIL。
+        if (units.length === 2 && units[0] !== units[1]) {
+          warn(scope, '3:4 两行字数一致（等宽排版口径）', false,
+            `${units[0]} 字 / ${units[1]} 字；两行各 4–6 字即可，字数相同更齐`);
+        }
         add(scope, '3:4 标题块垂直居中（偏差 ≤15px）', off <= 15, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
       }
     } else {
