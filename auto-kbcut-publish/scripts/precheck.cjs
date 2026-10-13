@@ -327,27 +327,28 @@ function checkProject(project) {
     } catch (e) { warn(scope, 'edit_plan 可读', false, String(e.message)); }
   }
 
-  // 回归门（2026-09-30 用户要求「小号 都要金句提前」）：小号项目的 edit_plan.json
-  // 第一条 segment 必须是「前置金句」，且头一条的来源时间不能等于素材开头
-  // （等于开头说明根本没前置，只是照原顺序剪）。大号不受此门约束。
+  // 回归门（**2026-10-13 用户改口径**：原话「不要金句提前。以后都不要。」）：
+  // **所有账号**（含小号）都必须保留拍摄原始开头 —— edit_plan 第一条 segment 的
+  // note 里**不能**出现「前置金句」。
+  // 旧门（2026-09-30「小号都要金句提前」）已作废；`_hook_override.json` 那套
+  // 「一源多版时企业号可授权提前」的例外也一并作废。
   const isXiao = /小号/.test(scope);
-  const isDahao = /大号/.test(scope);
   if (fs.existsSync(planFileForDrops)) {
     try {
       const pl = JSON.parse(fs.readFileSync(planFileForDrops, 'utf8').replace(/^\uFEFF/, ''));
       const seg0 = (pl.segments || [])[0] || {};
-      if (isXiao) {
-        const hooked = String(seg0.note || '').includes('前置金句');
-        add(scope, '小号＝金句提前（2026-09-30 用户要求）', hooked,
-          hooked ? `片头 ${seg0.start}s-${seg0.end}s「前置金句」`
-                 : `第一条 segment note=「${seg0.note || ''}」start=${seg0.start}，没有前置金句`);
-      } else {
-        add(scope, '大号＝保留原始开头顺序', !String(seg0.note || '').includes('前置金句'),
-          `第一条 segment note=「${seg0.note || ''}」`);
+      const hooked = String(seg0.note || '').includes('前置金句');
+      add(scope, '一律保留原始开头顺序（2026-10-13 取消金句提前）', !hooked,
+        hooked ? `第一条 segment note=「${seg0.note || ''}」→ 出现了前置金句，违反现行规则`
+               : `第一条 segment note=「${seg0.note || ''}」start=${seg0.start}，按原顺序`);
+      // 顺带留档：如果还有历史遗留的授权文件，提示一下（不再放行）
+      if (fs.existsSync(path.join(work, '_hook_override.json'))) {
+        warn(scope, '_hook_override.json 已作废', false,
+          '2026-10-13 起不再允许金句提前，该文件无效，可删除');
       }
-    } catch (e) { warn(scope, '金句提前门 可读 edit_plan', false, String(e.message)); }
+    } catch (e) { warn(scope, '金句门 可读 edit_plan', false, String(e.message)); }
   } else if (isXiao) {
-    warn(scope, '金句提前门（工作文件已清理）', false,
+    warn(scope, '金句门（工作文件已清理）', false,
       'edit_plan.json 已随工作文件删除，无法回查；如需复核请在有工作文件时跑');
   }
 
@@ -462,10 +463,39 @@ function checkProject(project) {
         used ? `#${poses.indexOf(used) + 1} ${used.slice(0, 20)}…`
              : `提示词里的动作不在动作库：${m[1].slice(0, 30)}…`);
     }
-  } // 没有 生图提示词.txt ＝ 这条走了模板封面（spec 里 cover3x4=template），不算问题
+    // 交付目录里那张 3:4 封面，必须就是生图出来的那张（防「生图成功、交付被模板覆盖」）。
+    // 依据 `工作文件/_cover3x4_gen.json`（imagegen_cover 成功时写的：png 名 + 字节数）。
+    const genMark = path.join(work, '_cover3x4_gen.json');
+    const c34 = path.join(deliv, `${stem}_3-4_封面.png`);
+    if (fs.existsSync(genMark) && fs.existsSync(c34)) {
+      try {
+        const g = JSON.parse(fs.readFileSync(genMark, 'utf8').replace(/^\uFEFF/, ''));
+        const diff = Math.abs((g.size || 0) - fs.statSync(c34).size);
+        add(scope, '交付的 3:4 封面 = 生图那张（字节数一致）', diff < 4096,
+          `生图 ${Math.round((g.size || 0) / 1024)}KB / 交付 ${Math.round(fs.statSync(c34).size / 1024)}KB`
+          + `（差 ${diff}B，${g.at || ''}）`);
+      } catch (e) { warn(scope, '交付的 3:4 封面 = 生图那张', false, String(e.message)); }
+    }
+  } else if (String(ch.cover_3x4_mode || '').toLowerCase() === 'imagegen') {
+    // ★ 2026-10-12 用户规则（原话：「国内视频转英文出海，声音克隆这套流程 大号的这个视频
+    //   封面没有用AI做图」）：**大号 3:4 封面必须是 gpt-image-2 生图**。
+    //   旧口径是「没有 生图提示词.txt 就当成 spec 里 cover3x4=template、放行」——
+    //   这正是 1012 大号 T6 漏网的原因：生图失败 → 引擎静默回退模板封面 → 一路绿灯发到平台。
+    const failed = path.join(work, '_cover3x4_failed.json');
+    add(scope, '大号 3:4 封面走 gpt-image-2 生图（2026-10-12 用户规则）', false,
+      fs.existsSync(failed)
+        ? '生图失败标记存在：' + fs.readFileSync(failed, 'utf8').replace(/\s+/g, ' ').slice(0, 140)
+        : 'input_choices.cover_3x4_mode=imagegen，但工作文件里没有 生图提示词.txt'
+          + '（生图没跑 / 已回退模板封面）');
+  } else {
+    add(scope, '大号 3:4 封面走 gpt-image-2 生图（2026-10-12 用户规则）', true,
+      '非生图路线（cover3x4=template 或非大号），跳过');
+  }
 
-  // 回归门（2026-09-30 用户规则）：**大号不加背景音乐；其他组必须加对应分组的 BGM，−24 dB**。
+  // 回归门（2026-09-30 用户规则）：**大号不加背景音乐；其他组必须加对应分组的 BGM**。
+  // 音量档：2026-09-30 定 −24 dB；**2026-10-13 用户听完 1013 批次说「太大」，改 −28 dB**。
   // 依据 `工作文件/_bgm.json`（stage_bgm 写的），并交叉核对「成品 − 无BGM备份」的残差不为零。
+  const BGM_EXPECT_DB = -28;
   const bgmMarker = path.join(work, '_bgm.json');
   const isDahaoAcct = /大号/.test(scope);
   if (fs.existsSync(bgmMarker)) {
@@ -475,10 +505,10 @@ function checkProject(project) {
         add(scope, '大号不加背景音乐（2026-09-30 用户规则）', b.applied !== true,
           b.applied ? '标记显示加了 BGM，大号不该加' : `未加：${b.reason || '大号不加 BGM'}`);
       } else {
-        const ok = b.applied === true && Number(b.level_db) === -24;
-        add(scope, '非大号必须加对应分组 BGM −24dB（2026-09-30 用户规则）', ok,
+        const ok = b.applied === true && Number(b.level_db) === BGM_EXPECT_DB;
+        add(scope, `非大号必须加对应分组 BGM ${BGM_EXPECT_DB}dB（2026-10-13 定档）`, ok,
           ok ? `${b.bgm_name} ${b.level_db}dB（成品 ${b.lufs_after} LUFS）`
-             : `applied=${b.applied} level=${b.level_db}，应为 true / -24`);
+             : `applied=${b.applied} level=${b.level_db}，应为 true / ${BGM_EXPECT_DB}`);
         const bak = b.no_bgm_backup;
         const fin = path.join(deliv, `${stem}_16-9_包装版.mp4`);
         const fin2 = path.join(deliv, `${stem}_9-16_包装版.mp4`);
@@ -494,7 +524,7 @@ function checkProject(project) {
       }
     } catch (e) { warn(scope, 'BGM 门 可读 _bgm.json', false, String(e.message)); }
   } else if (!isDahaoAcct) {
-    add(scope, '非大号必须加对应分组 BGM −24dB（2026-09-30 用户规则）', false,
+    add(scope, `非大号必须加对应分组 BGM ${BGM_EXPECT_DB}dB（2026-10-13 定档）`, false,
       '工作文件里没有 _bgm.json —— 先跑 `--stage bgm`（大号不需要加）');
   }
 
@@ -581,10 +611,25 @@ function checkProject(project) {
       // 2026-09-21 用户改版式：横版封面改为**一行两句、中间空开、水平居中**，
       // 整行墨迹天然横跨约 90% 画面宽 —— 旧的「≤70%（两行左右分栏）」门已不适用。
       // 新门：宽度落在 82%~92%（够醒目、又不贴边），且标题块垂直居中。
-      add(scope, '4:3 单行标题宽度 82%~92% 画面宽', g.pct >= 82 && g.pct <= 92,
-        `整体 ${g.pct.toFixed(1)}%（x ${g.x0}..${g.x1}）`);
+      // 2026-10-13：用户要求「封面图都要 AI 出」，并且标题要**融合进画面**（由模型连字带光影一起画）。
+      // 与 3:4 生图版同一个道理：标题宽度不受模板控制，且**明亮背景 + 合成的白色图标**都会
+      // 被亮字启发式当成墨迹（实测把正常封面量成 94.8%、x0=0）——像素几何门对它不成立。
+      // 因此 `cover_4x3_mode === 'imagegen'` 时：宽度门与居中门都降级为 WARN（读数留作参考），
+      // 硬门改成「生图路线 + 需人工核验标题文字与人物身份」（与 3:4 生图版一模一样的口径）。
+      const ig43 = String(ch.cover_4x3_mode || '').toLowerCase() === 'imagegen';
       add(scope, '4:3 标题没有偏小（≥60%）', g.pct >= 60, `${g.pct.toFixed(1)}%`, 'WARN');
-      add(scope, '4:3 标题块垂直居中（偏差 ≤20px）', Math.abs(g.center - g.frameCenter) <= 20, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
+      if (ig43) {
+        warn(scope, '4:3 单行标题宽度 82%~92% 画面宽（生图版仅参考）',
+          g.pct >= 82 && g.pct <= 92, `整体 ${g.pct.toFixed(1)}%（x ${g.x0}..${g.x1}）`);
+        add(scope, '4:3 封面走生图（几何门跳过，需人工核验标题文字/人物身份）', true,
+          'cover_4x3_mode=imagegen');
+        warn(scope, '4:3 标题块垂直居中（生图版标题落顶部标题带，仅参考）',
+          Math.abs(g.center - g.frameCenter) <= 20, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
+      } else {
+        add(scope, '4:3 单行标题宽度 82%~92% 画面宽', g.pct >= 82 && g.pct <= 92,
+          `整体 ${g.pct.toFixed(1)}%（x ${g.x0}..${g.x1}）`);
+        add(scope, '4:3 标题块垂直居中（偏差 ≤20px）', Math.abs(g.center - g.frameCenter) <= 20, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
+      }
     } else {
       // 2026-09-20：knowledge-sharing 的横屏封面是「左半 + 右半」两行，
       // 亮字包围盒天然横跨 ~85% 画面宽、且每行会折成两行 —— 旧三条门（居中块 / ≤70%）对它不成立。
