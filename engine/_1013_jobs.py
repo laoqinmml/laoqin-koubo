@@ -58,7 +58,10 @@ PLAT_OVERRIDE = {
     ('小号2', 'xhs'): ('6aa55749fcbd7ef032d2df56', '老秦社媒外贸出海笔记'),
     ('小号2', 'sph'): ('6ac8431a659c7e5886b9f2bd', '老秦社媒外贸出海笔记'),
     ('企业号', 'douyin'): ('69e5ce4b382b61429226fcf5', '杭州太有科技官方号'),
-    ('企业号', 'xhs'): ('6aa54e0fc25b5d121bcefcd5', '杭州太有科技'),
+    # 2026-10-13 实测：企业号小红书旧 ID `6aa54e0fc25b5d121bcefcd5`（杭州太有科技）
+    # 已不在实时账号列表里；该组下现在是重新授权后的 `6abc6ca881c21fa25e4f4017`
+    # （groups 字段确认为企业号组 69e5c7238f77f8bd2b7ea403，粉丝 0）。
+    ('企业号', 'xhs'): ('6abc6ca881c21fa25e4f4017', '老秦聊外贸运营'),
 }
 
 IP = {
@@ -113,9 +116,11 @@ def jobs():
                     if os.path.exists(os.path.join(SRC_ROOT, acct, fn))
                     else os.path.join(SRC_ROOT, fn)),
             'group': group, 'prefix': prefix, 'plats': plats,
-            # 2026-10-13：新素材各自独立目录；08-02-38 那条线路已完工，
-            # 这里统一按 <账号>/<stem> 归档（transcribe 会自动补转写）。
-            'src_dir': os.path.join(SRC_TRANS, acct, stem),
+            # src_dir 同样兜底：T1 四个版本同源，转写放在共用的 <stem>/ 目录下；
+            # 没有 <账号>/<stem>/ 时回落到共用目录（否则 init/gaps 报「无源逐词稿」）。
+            'src_dir': (os.path.join(SRC_TRANS, acct, stem)
+                        if os.path.isdir(os.path.join(SRC_TRANS, acct, stem))
+                        else os.path.join(SRC_TRANS, stem)),
             'index': i,
             'photo': (os.path.join(SRC_ROOT, '大号', DAHAO_PHOTO)
                       if acct == '大号' else None),

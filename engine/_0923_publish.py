@@ -139,9 +139,25 @@ def _kinds(j):
     return ks
 
 
+def _final_video(j):
+    """成片文件名：**按实际存在的那个**取，别按账号猜。
+
+    原来写死「大号 → 9-16、其它 → 16-9」，但 1013 大号的源片是横屏屏幕录制
+    （1440×900），交付的就是 `_16-9_包装版.mp4`，写死会让 upload 报「缺文件 …_9-16_…」。
+    """
+    D = deliv_dir(j)
+    a = os.path.join(D, f"{j['stem']}_9-16_包装版.mp4")
+    b = os.path.join(D, f"{j['stem']}_16-9_包装版.mp4")
+    if os.path.exists(a):
+        return a
+    if os.path.exists(b):
+        return b
+    return a if j['acct'] == '大号' else b
+
+
 def _path(j, kind):
     D = deliv_dir(j)
-    return {'video': os.path.join(D, f"{j['stem']}_{'16-9' if j['acct'] != '大号' else '9-16'}_包装版.mp4"),
+    return {'video': _final_video(j),
             'cover43': os.path.join(D, f"{j['stem']}_4-3_封面.png"),
             'cover34': os.path.join(D, f"{j['stem']}_3-4_封面.png"),
             'cover43sph': os.path.join(D, f"{j['stem']}_4-3_封面.png"),
@@ -459,6 +475,13 @@ def cmd_run(a, mode):
         mf = [m for m in mf if m['acct'] == a.acct]
     if a.plat:
         mf = [m for m in mf if m.get('platform_key') == a.plat or m['platform'] == a.plat]
+    # 2026-10-13 补：`--keys` 过滤。`upload` / `build` 一直支持 `--keys`，
+    # 但 `validate` / `dry` / `publish` 漏了 —— 一个批次目录里混着多条线路时
+    # （1013 同时有「08-02-38 一源四版」和「新拍 8 条」），只发其中一部分
+    # 会**把另一部分一起提交**。这里补齐，口径与 `pick()` 完全一致。
+    if getattr(a, 'keys', None):
+        want = {x.strip() for x in a.keys.split(',')}
+        mf = [m for m in mf if m['key'] in want]
     mf.sort(key=lambda m: (m['topic'], m['scheduled_ms'] or 9 * 10 ** 12, m['platform']))
     state = json.load(io.open(STEPS, encoding='utf-8')) if os.path.exists(STEPS) else {}
     os.makedirs(OUT, exist_ok=True)
