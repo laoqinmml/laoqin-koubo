@@ -97,16 +97,42 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
     代理开着时给它 `DSH_IMAGE_PROXY=http://127.0.0.1:10808` 走代理，实测约 1 分钟/张、稳。
   - **确认轮可以先出封面**：口播优化版还没渲染时，spec 写 `cover_preview_src`（源片路径），
     `--stage covers` 就用源片抽帧出封面给用户确认；**成片一旦存在会自动改用成片的帧**。
+  - **★ 大号 3:4 生图失败不再静默回退模板（2026-10-12 用户规则）**：用户原话
+    「国内视频转英文出海，声音克隆这套流程 大号的这个视频 封面没有用AI做图」。此前
+    `stage_covers` 生图失败时只打印一行 `→ 回退模板封面` 就继续，`precheck.cjs` 的生图门
+    又按「没有 `生图提示词.txt` ＝ spec 里 cover3x4=template」放行 —— 1012 大号 T6 就这样
+    带着抽帧模板封面发到了 5 个平台。现在的口径：
+    ① 生图失败且没有可保留的旧生图成品 → **`stage_covers` 直接硬失败**（写
+    `工作文件/_cover3x4_failed.json` 并 SystemExit）；要发模板封面必须在该条 spec 里显式写
+    `"cover3x4_fallback": "template"`；
+    ② `precheck.cjs` 对 `cover_3x4_mode=imagegen` 的条目**必须有 `生图提示词.txt`**，且交付的
+    `<stem>_3-4_封面.png` 字节数要与成功标记 `_cover3x4_gen.json` 一致（防 2026-10-10 那种
+    「生图成功、交付被模板覆盖」）；
+    ③ `input_choices.cover_3x4_mode` 只在**真的会走生图**时写 `imagegen`
+    （`大号 + 有照片 + 非 cover3x4=template`），否则 precheck 拦不住。
+    补救姿势见 `E:\DSH\自动剪辑DS\_1012_T6封面返工记录.md`：重出图 → 换交付封面 →
+    `_uploads.json` 里把该条 `cover34`/`cover34sph` 缓存作废 → `upload` → `build` →
+    `yxer publish delete from-record <taskSetId> --index 1` 撤旧作品 → `publish --plat <平台>` 重发
+    （**换版重发要按上面「重复发布红线」留痕并核对 publishId**）。
+  - **生图通道备选（2026-10-12 实测）**：本机 `curl.exe` 是 Schannel 版，在受限 shell 下
+    `AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS`（`-k` 也一样）**发不出任何 HTTPS**；
+    引擎里 `curl` 失败时可直接用 Python `requests` 打同一个 `POST /v1/images/edits`
+    （参数逐字一致：`model/prompt/size=1080x1440/quality=high/input_fidelity=high` + `image=@照片`）。
+    回执判成功要看**结构**（`"data"` 里有 `b64_json` 或 `url`），**不要按响应长度判**——
+    只回 URL 的回执不到 200 字节，按长度判会把成功当失败反复重试、白烧钱。
 - **大批量（>10 条）并行口径**（2026-10-10 实测）：`_0923_batch.py --keys` 支持拆组，
   **recut / package / render 一律拆 4 组并行**跑（4 个后台进程，各自 `--keys` 不相交）。
   实测 23 条 recut 从 40+ 分钟压到 **10 分钟**；渲染是 5–9 分钟/条，串行 23 条要 3 小时以上，
   并行后约 1–1.5 小时。素材转录 `_0923_transcribe.py --workers 4` 本来就是并行。
 - **背景音乐按账号组分**（2026-09-30 用户规则）：**大号一律不加背景音乐**；**小号1 / 小号2 / 企业号要加**，
   音源在 `G:\lofi music\seclected`，**文件名前缀就是账号组名**（`小号1 …wav` 给 小号1 用，以此类推），
-  **音量 −24 dB**（用户听完 −32 / −24 / −20 三档样片后定的档；−32 太轻、基本听不见）。
+  **音量 −28 dB**（2026-09-30 用户听完 −32 / −24 / −20 三档样片后定 −24；**2026-10-13 用户听完
+  1013 批次说「太大」，下调到 −28**；−32 太轻、手机外放基本听不见）。
   做法与实测数据见 [references/config.md](references/config.md) 的「背景音乐」一节；引擎侧是
   `_0923_batch.py --stage bgm`（排在 `render` 之后、`postcheck` 之前；**重渲染会自动清掉 BGM 标记，逼着重跑**）；
-  `precheck.cjs` 有同名检查项（大号必须没加、非大号必须加了且 −24 dB，并用「成品 − 无BGM备份」残差交叉验证）。
+  档位在 `_0923_batch.py` 的 `BGM_LEVEL_DB`（可用 `DSH_BGM_DB` 临时覆盖出样片）；
+  `precheck.cjs` 有同名检查项（大号必须没加、非大号必须加了且等于 `BGM_EXPECT_DB`，
+  并用「成品 − 无BGM备份」残差交叉验证）。
 - 发布后清理（**自动执行 + 反向门**）：`records` 回查确认该条**每个目标平台都拿到 publishId** 后，
   自动 `rmtree` 整个 `工作文件/`；只要有一个平台没拿到就保留。
   ⚠️ **判据必须是平台侧 `publishId`，不是 CLI 的 `publish.ok`**（2026-10-09 实测：

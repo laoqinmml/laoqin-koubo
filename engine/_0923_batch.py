@@ -82,9 +82,11 @@ LANDSCAPE_OVERRIDES = {
     '--credentials-gap': '1.4cqh', '--title-max-width': '32cqw',
 }
 
-# 背景音乐（2026-09-30 用户规则）：**大号不加**，其他组加「文件名 = 账号组名」那条，音量 −24 dB
+# 背景音乐（2026-09-30 用户规则）：**大号不加**，其他组加「文件名 = 账号组名」那条。
+# 音量：2026-09-30 用户听样片定 −24 dB；**2026-10-13 用户听完 1013 批次反馈「太大」→ 改 −28 dB**。
+# 可用环境变量 `DSH_BGM_DB` 临时覆盖（出样片给人挑档时用，不改默认值）。
 BGM_DIR = r'G:\lofi music\seclected'
-BGM_LEVEL_DB = -24
+BGM_LEVEL_DB = float(os.environ.get('DSH_BGM_DB', -28))
 BGM_SKIP_ACCOUNTS = {'大号'}
 
 
@@ -476,8 +478,11 @@ def stage_init(j):
         'entry_confirmed_at': '2026-09-23', 'mode': 'manual_request_semi_auto',
         'source_video': j['src'], 'batch': BATCH,
     }
-    if j['acct'] == '大号':
-        # 3:4 走 gpt-image-2 图生图（账号子文件夹给了单独人像照片）
+    if j['acct'] == '大号' and j.get('photo') and s.get('cover3x4') != 'template':
+        # 3:4 走 gpt-image-2 图生图（账号子文件夹给了单独人像照片）。
+        # 2026-10-12：标记必须与**实际走的路线**一致 —— 以前只要 acct=大号就写 imagegen，
+        # 即使这条其实是模板路线（没有照片 / spec 写 cover3x4=template），
+        # precheck 的生图门就再也拦不住「大号封面没生图」。
         ch['cover_3x4_mode'] = 'imagegen'
         ch['cover_3x4_photo'] = j['photo']
     json.dump(ch, io.open(os.path.join(W, 'input_choices.json'), 'w', encoding='utf-8',
@@ -945,7 +950,22 @@ def stage_covers(j):
                     print('     ‼ 生图失败，但已有生图成品（保留旧图，不覆盖）'
                           f"（{os.path.getsize(cur) // 1024}KB，{mk.get('at')}）")
                     continue
-            print('     → 回退模板封面（与小号同款黑底白字）')
+            # ★ 2026-10-12（用户：「国内视频转英文出海，声音克隆这套流程 大号的这个视频 封面没有用AI做图」）：
+            #   以前这一步**静默回退模板**，1012 大号 T6 的生图失败就这样被吞掉，
+            #   模板抽帧封面一路发到平台。现在默认**硬失败**，把问题留在还能重跑的时候；
+            #   确实要发模板封面时，在那条 spec 里显式写 `"cover3x4_fallback": "template"`。
+            if s.get('cover3x4_fallback') != 'template':
+                json.dump({'at': time.strftime('%Y-%m-%d %H:%M:%S'), 'acct': j['acct'],
+                           'key': j['key'], 'png': png,
+                           'why': '大号 3:4 生图失败，且没有可保留的旧生图成品'},
+                          io.open(os.path.join(W, '_cover3x4_failed.json'), 'w',
+                                  encoding='utf-8', newline='\n'),
+                          ensure_ascii=False, indent=1)
+                raise SystemExit(
+                    f"{j['key']} 大号 3:4 生图失败 → **不再静默回退模板封面**（2026-10-12 用户规则）。"
+                    f"生图回执见 {os.path.join(W, '生图返回.json')}；"
+                    f"确实要用模板封面时，在 spec 里写 cover3x4_fallback=template。")
+            print('     → 生图失败，spec 显式允许 → 回退模板封面（与小号同款黑底白字）')
         ch['aspect_ratio'], ch['width'], ch['height'] = ratio, w, h
         cp = os.path.join(W, f'input_choices_cover_{tag}.json')
         json.dump(ch, io.open(cp, 'w', encoding='utf-8', newline='\n'),
