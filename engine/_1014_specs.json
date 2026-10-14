@@ -1,0 +1,256 @@
+{
+ "T1|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "外贸做得好",
+   "谁还搞培训"
+  ],
+  "cover_emphasis": [
+   "谁还搞培训"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸做得好",
+    "weight": "strong"
+   },
+   {
+    "text": "谁还搞培训",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "该花的钱要花",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "tiny budget": "tiny budget",
+   "budget": "budget"
+  },
+  "copy": {
+   "title": "外贸做得好的，没时间出来搞培训",
+   "title_xhs": "外贸做得好的都在闷声赚钱，看不上培训",
+   "short_title": "做得好谁卖课",
+   "body": "群里有人质疑我：没什么技术，真有技术早就发大财了。这话一半是对的——我做的是运营，业务确实不算懂。\n但外贸真正做得好的，没时间出来搞培训；头部做外贸运营的，要么压根没做外贸，要么做得不咋地，培训反倒占收入大头。\n该花的钱还得花：我这些年光谷^哥获客的培训就花了三四万，卡住你的往往就那一两个点，有人点拨一下就通了。",
+   "tags": [
+    "外贸运营",
+    "外贸培训",
+    "谷^哥广告",
+    "独立站",
+    "外贸获客",
+    "B端获客",
+    "外贸创业",
+    "谷^哥SEO",
+    "外贸干货",
+    "外贸选品"
+   ]
+  },
+  "cover_at": 62.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着：卡其色/浅棕绿色衬衫、黑色方框眼镜，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T1|小号1": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "卖课的",
+   "比做外贸的多"
+  ],
+  "cover_emphasis": [
+   "卖课的"
+  ],
+  "topic_line_1": [
+   {
+    "text": "卖课的",
+    "weight": "strong"
+   },
+   {
+    "text": "比做外贸的多",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "该花的钱要花",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "tiny budget": "tiny budget",
+   "budget": "budget"
+  },
+  "copy": {
+   "title": "卖课的比做外贸的多，这话不假",
+   "title_xhs": "卖课的比做外贸的还多，为什么",
+   "short_title": "卖课多过做外贸",
+   "body": "卖课的比做外贸的多，为什么？\n因为真做得好的，看不上培训那三瓜俩枣；出来讲的，要么压根没做外贸，要么自己做得不咋地。\n群里有人说「真有技术早就发大财了」，这话一半对：做得好的老外贸人一单赚百来万是有的，但那轮不到普通人。\n可该学的还得学。我谷^哥获客的培训前后花了三四万，卡住的就那一两个点，点拨一下就通。",
+   "tags": [
+    "外贸培训",
+    "谷^哥广告",
+    "外贸技术",
+    "外贸获客",
+    "B端获客",
+    "外贸创业",
+    "独立站",
+    "外贸干货",
+    "中年创业",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|小号2": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "外贸做得好",
+   "都在闷声赚"
+  ],
+  "cover_emphasis": [
+   "都在闷声赚"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸做得好",
+    "weight": "strong"
+   },
+   {
+    "text": "都在闷声赚",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "该花的钱要花",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "tiny budget": "tiny budget",
+   "budget": "budget"
+  },
+  "copy": {
+   "title": "外贸做得好的人，都在闷声赚",
+   "title_xhs": "外贸做得好的人，为什么不出来卖课",
+   "short_title": "做得好不卖课",
+   "body": "外贸做得好的人，为什么不出来卖课？\n因为真做得好的，看不上培训那点钱；出来讲课的，要么压根没做外贸，要么自己做得不咋地，培训反而是收入大头。\n但换个角度，该花的钱要花，花钱学别人现成的经验效率最高。\n我自己在谷^哥获客上花的培训费不下三四万，卡住的往往就一两个点，点拨一下就通了。",
+   "tags": [
+    "外贸运营",
+    "外贸培训",
+    "谷^哥广告",
+    "外贸获客",
+    "B端获客",
+    "独立站",
+    "外贸干货",
+    "外贸冷知识",
+    "外贸创业",
+    "外贸选品"
+   ]
+  },
+  "cover_at": 48.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "做得好的外贸人",
+   "没空卖课"
+  ],
+  "cover_emphasis": [
+   "没空卖课"
+  ],
+  "topic_line_1": [
+   {
+    "text": "做得好的外贸人",
+    "weight": "strong"
+   },
+   {
+    "text": "没空卖课",
+    "weight": "light"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "该花的钱要花",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "tiny budget": "tiny budget",
+   "budget": "budget"
+  },
+  "copy": {
+   "title": "外贸做得好的没空卖课，但这钱该花",
+   "title_xhs": "外贸做得好的为什么不卖课，听完就懂",
+   "short_title": "该花的钱要花",
+   "body": "外贸做得好的，没空出来卖课，这判断基本成立；但不代表不用花钱学。\n我这些年投在谷^哥获客学习上的费用不下三四万，自己早就懂，真正卡住的就是一两个点，有经验的人点拨一下就通。\n另外提醒：谷^哥广告很慢，要 1~3 个月积累数据，第一个月单次转化费用上千都正常，预算 500 元/天在海外投手眼里连 tiny budget 都不到。",
+   "tags": [
+    "谷^哥广告",
+    "外贸培训",
+    "外贸运营",
+    "B端获客",
+    "独立站",
+    "外贸获客",
+    "谷^哥SEO",
+    "外贸干货",
+    "出海营销",
+    "预算管理"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ }
+}
