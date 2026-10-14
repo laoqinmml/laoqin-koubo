@@ -102,7 +102,24 @@ def sched_of(j, pk):
     if os.environ.get('DSH_NO_SCHEDULE') == '1':
         # 仅适用于「平台允许不带 scheduledTime」的批（如只要快手/B站）
         return None
-    t = datetime.datetime.strptime(SLOTS[int(j['topic'][1]) - 1], '%Y-%m-%d %H:%M')
+    # ── 2026-10-14 起：时段按**账号×选题**取，不再按选题取 ─────────────────
+    # 旧写法 `SLOTS[int(j['topic'][1]) - 1]` 会让**同一选题的所有账号拿同一个 slot**
+    # （1013 就因此让四个账号同一分钟发抖音，用户明确纠正过：
+    #  「同一个账号的不同作品，要分开时间去发布」+「同平台同选题按 大号>小号1>小号2>企业号」）。
+    # 现约定：`DSH_SLOT_TIMES` 按 **ACCOUNT_ORDER 顺序**逐个账号排开，
+    # 同一账号的选题依次往后取（第 k 个选题取该账号自己的下一个时段）。
+    ACCOUNT_ORDER = ['大号', '小号1', '小号2', '企业号']
+    per_acct = max(1, len(SLOTS) // len(ACCOUNT_ORDER)) if len(SLOTS) >= len(ACCOUNT_ORDER) else 1
+    try:
+        ai = ACCOUNT_ORDER.index(j['acct'])
+    except ValueError:
+        ai = 0
+    try:
+        ti = int(j['topic'][1:]) - 1
+    except Exception:
+        ti = 0
+    idx = min(len(SLOTS) - 1, ai * per_acct + ti)
+    t = datetime.datetime.strptime(SLOTS[idx], '%Y-%m-%d %H:%M')
     t += datetime.timedelta(minutes=PLAT_OFFSET.get(pk, 0))
     return t.strftime('%Y-%m-%d %H:%M')
 
