@@ -695,7 +695,9 @@ function checkProject(project) {
       const body = (block.match(/\*\*正文（(\d+) 字）\*\*/) || [])[1];
       const tags = (block.match(/\*\*标签（(\d+) 个）\*\*/) || [])[1];
       add(scope, `${p}：只 1 个最终标题`, !!titles && !/^\d\.\s/m.test(block.split('**正文')[0]), titles ? titles.trim().slice(0, 24) : '缺失');
-      add(scope, `${p}：正文 100–160 字`, body && Number(body) >= 100 && Number(body) <= 160, body ? body + ' 字' : '缺失');
+      // 2026-10-15 用户改口径：正文不再强制「含核心关键词」，改成「复述片中原话、
+      // 一到两句就够，不用写太长」。所以下限从 100 字放宽到 40 字，上限仍是 160。
+      add(scope, `${p}：正文 40–160 字`, body && Number(body) >= 40 && Number(body) <= 160, body ? body + ' 字' : '缺失');
       add(scope, `${p}：10 个标签`, tags === '10' || (block.match(/#[^\s#]+/g) || []).length === 10, tags ? tags + ' 个' : '缺失');
     }
     add(scope, '至少一个平台文案块', present.length > 0, present.join('/'));

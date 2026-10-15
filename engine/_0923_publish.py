@@ -51,7 +51,11 @@ LOG = os.path.join(OUT, '_run.log')
 SLOT_DATE = os.environ.get('DSH_SLOT_DATE', '2026-09-24')
 SLOT_TIMES = os.environ.get(
     'DSH_SLOT_TIMES', '12:16,18:43,19:57,21:09,22:31').split(',')
-SLOTS = [f'{SLOT_DATE} {t.strip()}' for t in SLOT_TIMES if t.strip()]
+# 2026-10-15：`DSH_SLOT_TIMES` 允许直接写完整日期时间（`2026-10-15 18:25`）。
+# 多天批次必须这么写 —— 否则所有时段都被套上同一个 `SLOT_DATE`。
+# 判定：条目里出现 `-`（年月日）就当成完整时间戳，否则按旧写法拼 `DSH_SLOT_DATE`。
+_t = [x.strip() for x in SLOT_TIMES if x.strip()]
+SLOTS = [x if '-' in x else f'{SLOT_DATE} {x}' for x in _t]
 PLAT_OFFSET = {'douyin': 0, 'xhs': 11, 'sph': 23}
 NO_SCHEDULE = ('bili', 'ks', 'youtube')      # 不吃平台侧定时 / 只走云发布
 BILI_CATEGORY = ('1010', '知识')
