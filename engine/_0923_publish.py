@@ -432,6 +432,47 @@ def poll(tid, every=10, limit=None):
     return ['timeout']
 
 
+def check_accounts(mf, say):
+    """发布前**账号 ID 实测**（2026-10-15 新增，1015 批次踩到过）。
+
+    1015 的 `_1015_jobs.py` 里企业号小红书 ID 手误写成了 `…401e`（正确是 `…4017`），
+    本地 validate / dry-run 全过，**提交时才被平台拒**（`not found in target platform
+    account list`），白跑一轮 7 条。
+
+    `_0923_batch.py --stage accounts` 早就有这个核对，但要人记得手动跑。
+    现在把它并进发布的预检：拿实时账号列表逐个核对 manifest 里的 account_id，
+    对不上就**直接终止**，不让任务提交出去。
+    """
+    import json as _json
+    import subprocess as _sp
+    yxer = (r'C:\Users\NBAMA\AppData\Local\hermes\node\node_modules'
+            r'\@yixiaoermail\cli\bin-native\yxer.exe')
+    want = {}
+    for m in mf:
+        want.setdefault(m['platform'], set()).add((m['account_id'], m['account_name'], m['key']))
+    bad = []
+    for plat, items in want.items():
+        try:
+            r = _sp.run([yxer, 'accounts', 'list', plat, '--json'],
+                        capture_output=True, text=True, encoding='utf-8',
+                        errors='replace', timeout=120)
+            data = _json.loads((r.stdout or '').strip()).get('data') or []
+        except Exception as e:
+            say('   [账号核对] %s 查询失败，跳过（%s）' % (plat, str(e)[:60]))
+            continue
+        live = {a.get('id'): a for a in data}
+        for aid, name, key in sorted(items):
+            a = live.get(aid)
+            if not a or a.get('status') != 1:
+                bad.append('%s / %s / %s（%s）' % (key, plat, name, aid))
+    if bad:
+        say('   [账号核对] ✗ %d 个账号 ID 与实时账号列表对不上，已终止发布：' % len(bad))
+        for b in bad:
+            say('        ' + b)
+        raise SystemExit('账号 ID 核对未通过，先修 jobs 模块里的 ID 再发')
+    say('   [账号核对] ✓ %d 个平台账号 ID 全部在实时列表且在线' % len(want))
+
+
 def preflight(mf, state, say, workers=4):
     """把所有任务的 `validate` → `publish --dry-run` **提前并行做掉**（2026-10-10 新增）。
 
@@ -515,6 +556,11 @@ def cmd_run(a, mode):
 
     say(f'===== mode={mode} 任务 {len(mf)} =====')
     if mode in ('publish', 'dry'):
+        # 2026-10-15：账号 ID 实测放在最前面 —— 本地 validate/dry 查不出「ID 不在实时列表」，
+        # 只有真正提交时平台才拒，所以必须在提交之前拦下来。
+        if not state.get('__accounts_checked__'):
+            check_accounts(mf, say)
+            state['__accounts_checked__'] = True
         # 2026-10-10：校验提前并行跑完，正式提交的串行链里就只剩「提交 → 轮询」。
         say('   [预检] 并行跑 validate / publish --dry-run…')
         preflight(mf, state, say)
