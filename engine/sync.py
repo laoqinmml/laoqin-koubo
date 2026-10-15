@@ -60,6 +60,11 @@ FILES = [
     '_1014_jobs.py',
     '_1014_specs.json',
     '_1014_specs_src.py',
+    # 2026-10-15：1015 批次（七个选题 × 四账号，23 条）
+    '_1015_jobs.py',
+    '_1015_specs.json',
+    '_1015_specs_src.py',
+    '_1015_schedule.py',
     '_0923_specs.json',
     '_0924_specs.json',
     '_0930_specs.json',

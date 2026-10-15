@@ -1,0 +1,1396 @@
+{
+ "T1|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "园林设计干三年",
+   "幸好跑得快"
+  ],
+  "cover_emphasis": [
+   "幸好跑得快"
+  ],
+  "topic_line_1": [
+   {
+    "text": "园林设计干三年",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "幸好跑得快",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "改行做外贸前，我在园林设计干了三年",
+   "title_xhs": "园林设计干了三年，现在同事在拿最低工资",
+   "short_title": "幸好当年跑得快",
+   "body": "跟当年一起做园林设计的同事聊了聊，上海那边有人拿着最低工资，社保还得自己交。我 10 年前跑得快，算躲过一劫。这两年才想明白，身体最值钱。",
+   "tags": [
+    "转行",
+    "园林设计",
+    "外贸",
+    "中年危机",
+    "身体健康",
+    "颈椎腰椎",
+    "职场",
+    "AI替代",
+    "外贸创业",
+    "副业"
+   ]
+  },
+  "cover_at": 62.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T1|小号1": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "园林设计那三年",
+   "幸好跑得快"
+  ],
+  "cover_emphasis": [
+   "幸好跑得快"
+  ],
+  "topic_line_1": [
+   {
+    "text": "园林设计那三年",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "幸好跑得快",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "园林设计干了三年，我跑得快",
+   "title_xhs": "一起做设计的同事，现在拿着最低工资",
+   "short_title": "幸好跑得快",
+   "body": "跟当年一起做园林设计的同事聊了聊，上海那边有人拿着最低工资，社保还得自己交。我 10 年前跑得快，算躲过一劫。这两年才想明白，身体最值钱。",
+   "tags": [
+    "转行",
+    "园林设计",
+    "外贸",
+    "职场",
+    "身体健康",
+    "颈椎",
+    "AI替代",
+    "中年危机",
+    "外贸创业",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 62.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|小号2": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "设计干久了",
+   "同事拿最低工资"
+  ],
+  "cover_emphasis": [
+   "同事拿最低工资"
+  ],
+  "topic_line_1": [
+   {
+    "text": "设计干久了",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "同事拿最低工资",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "设计干久了，上海同事在拿最低工资",
+   "title_xhs": "十年没联系的老同事，一聊全是苦",
+   "short_title": "设计干久了",
+   "body": "跟当年一起做园林设计的同事聊了聊，上海那边有人拿着最低工资，社保还得自己交。我 10 年前跑得快，算躲过一劫。这两年才想明白，身体最值钱。",
+   "tags": [
+    "转行",
+    "园林设计",
+    "外贸",
+    "职场",
+    "身体健康",
+    "中年危机",
+    "AI替代",
+    "外贸创业",
+    "副业",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 62.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "老同事一聊",
+   "一聊全是苦"
+  ],
+  "cover_emphasis": [
+   "一聊全是苦"
+  ],
+  "topic_line_1": [
+   {
+    "text": "老同事一聊",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "一聊全是苦",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "老同事一聊，全是苦",
+   "title_xhs": "十年前一起做设计的同事，现在怎么样",
+   "short_title": "老同事聊了聊",
+   "body": "跟当年一起做园林设计的同事聊了聊，上海那边有人拿着最低工资，社保还得自己交。我 10 年前跑得快，算躲过一劫。这两年才想明白，身体最值钱。",
+   "tags": [
+    "转行",
+    "园林设计",
+    "外贸",
+    "职场",
+    "身体健康",
+    "中年危机",
+    "AI替代",
+    "外贸创业",
+    "外贸干货",
+    "出海"
+   ]
+  },
+  "cover_at": 62.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "正职副业闲职",
+   "一层层来"
+  ],
+  "cover_emphasis": [
+   "一层层来"
+  ],
+  "topic_line_1": [
+   {
+    "text": "正职副业闲职",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "一层层来",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "正职、副业、闲职，一层层来",
+   "title_xhs": "正职副业闲职，顺序不能乱",
+   "short_title": "正职副业闲职",
+   "body": "知乎上看到的说法，本职工作、副业，再加一个不为赚钱的爱好。正职先做好，有余力再搞副业，副业收入超过正职了才谈跳出来。我现在卡在第一和第二之间，闲职想好了，身体康复那一块。",
+   "tags": [
+    "正职",
+    "副业",
+    "闲职",
+    "第二曲线",
+    "一人公司",
+    "职业规划",
+    "外贸创业",
+    "副业收入",
+    "马斯洛需求",
+    "职场"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T2|小号1": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "正职做好",
+   "再谈副业"
+  ],
+  "cover_emphasis": [
+   "再谈副业"
+  ],
+  "topic_line_1": [
+   {
+    "text": "正职做好",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "再谈副业",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "正职做好，再谈副业",
+   "title_xhs": "正职副业闲职，先做哪个",
+   "short_title": "先做好正职",
+   "body": "知乎上看到的说法，本职工作、副业，再加一个不为赚钱的爱好。正职先做好，有余力再搞副业，副业收入超过正职了才谈跳出来。我现在卡在第一和第二之间，闲职想好了，身体康复那一块。",
+   "tags": [
+    "正职",
+    "副业",
+    "闲职",
+    "副业收入",
+    "职业规划",
+    "一人公司",
+    "外贸创业",
+    "职场",
+    "第二曲线",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|小号2": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "主业副业闲职",
+   "顺序别搞反"
+  ],
+  "cover_emphasis": [
+   "顺序别搞反"
+  ],
+  "topic_line_1": [
+   {
+    "text": "主业副业闲职",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "顺序别搞反",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "主业副业闲职，顺序别搞反",
+   "title_xhs": "闲职这个词，你听说过吗",
+   "short_title": "顺序别搞反",
+   "body": "知乎上看到的说法，本职工作、副业，再加一个不为赚钱的爱好。正职先做好，有余力再搞副业，副业收入超过正职了才谈跳出来。我现在卡在第一和第二之间，闲职想好了，身体康复那一块。",
+   "tags": [
+    "正职",
+    "副业",
+    "闲职",
+    "职业规划",
+    "副业收入",
+    "一人公司",
+    "外贸创业",
+    "职场",
+    "第二曲线",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "正职副业",
+   "闲职慢慢来"
+  ],
+  "cover_emphasis": [
+   "闲职慢慢来"
+  ],
+  "topic_line_1": [
+   {
+    "text": "正职副业",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "闲职慢慢来",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "正职副业，闲职慢慢来",
+   "title_xhs": "正职副业闲职，一层层往前走",
+   "short_title": "闲职慢慢来",
+   "body": "知乎上看到的说法，本职工作、副业，再加一个不为赚钱的爱好。正职先做好，有余力再搞副业，副业收入超过正职了才谈跳出来。我现在卡在第一和第二之间，闲职想好了，身体康复那一块。",
+   "tags": [
+    "正职",
+    "副业",
+    "闲职",
+    "第二曲线",
+    "一人公司",
+    "职业规划",
+    "外贸创业",
+    "副业收入",
+    "职场",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "厂二代接班",
+   "稳住就很厉害"
+  ],
+  "cover_emphasis": [
+   "稳住"
+  ],
+  "topic_line_1": [
+   {
+    "text": "厂二代接班",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "稳住就很厉害",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "厂二代接班，能稳住就已经很厉害",
+   "title_xhs": "厂二代接班，真正做大的少之又少",
+   "short_title": "厂二代接班",
+   "body": "我的学员里厂二代不少。真能把上一辈的产业接过来还做大的，少之又少。现在这行情，稳住不掉就很难。他们比普通人多的就是试错机会，错了有人兜底。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "试错",
+    "产业转型",
+    "B端转C端",
+    "出海",
+    "外贸创业",
+    "制造业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T3|小号1": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "上一辈的产业",
+   "接住就不错"
+  ],
+  "cover_emphasis": [
+   "接住"
+  ],
+  "topic_line_1": [
+   {
+    "text": "上一辈的产业",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "接住就不错",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "上一辈的产业，能接住就不错",
+   "title_xhs": "厂二代最怕的不是没机会，是接不住",
+   "short_title": "接住就不错",
+   "body": "我的学员里厂二代不少。真能把上一辈的产业接过来还做大的，少之又少。现在这行情，稳住不掉就很难。他们比普通人多的就是试错机会，错了有人兜底。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "试错",
+    "产业转型",
+    "B端转C端",
+    "外贸创业",
+    "制造业",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|小号2": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "家里有厂的",
+   "也不好接"
+  ],
+  "cover_emphasis": [
+   "不好接"
+  ],
+  "topic_line_1": [
+   {
+    "text": "家里有厂的",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "也不好接",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "家里有厂的，其实也不好接",
+   "title_xhs": "厂二代接班这事，没想的那么美",
+   "short_title": "接厂不容易",
+   "body": "我的学员里厂二代不少。真能把上一辈的产业接过来还做大的，少之又少。现在这行情，稳住不掉就很难。他们比普通人多的就是试错机会，错了有人兜底。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "试错",
+    "产业转型",
+    "外贸创业",
+    "制造业",
+    "出海",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "接班不是",
+   "换个老板"
+  ],
+  "cover_emphasis": [
+   "换个老板"
+  ],
+  "topic_line_1": [
+   {
+    "text": "接班不是",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "换个老板",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "接班不是换个老板那么简单",
+   "title_xhs": "厂二代接班，能稳住就已经很难",
+   "short_title": "接班不容易",
+   "body": "我的学员里厂二代不少。真能把上一辈的产业接过来还做大的，少之又少。现在这行情，稳住不掉就很难。他们比普通人多的就是试错机会，错了有人兜底。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "试错",
+    "产业转型",
+    "B端转C端",
+    "外贸创业",
+    "制造业",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "大学生想做外贸",
+   "先去实习"
+  ],
+  "cover_emphasis": [
+   "先去实习"
+  ],
+  "topic_line_1": [
+   {
+    "text": "大学生想做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先去实习",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "大学生想做外贸，先去实习",
+   "title_xhs": "大学生做外贸，第一步不是开店",
+   "short_title": "先去实习",
+   "body": "有大学生问我做外贸的事。先去大一点的公司实习，获客、业务、单证、财务都跟人聊一聊。然后从小品类起步，一台几万块那种，大型机械别碰，周期太久熬不住。执行力比什么都关键。",
+   "tags": [
+    "大学生",
+    "外贸",
+    "实习",
+    "执行力",
+    "选品",
+    "外贸入行",
+    "小品类",
+    "B端",
+    "外贸创业",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T4|小号1": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "想干外贸",
+   "先去实习"
+  ],
+  "cover_emphasis": [
+   "先去实习"
+  ],
+  "topic_line_1": [
+   {
+    "text": "想干外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先去实习",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "想干外贸，先去实习",
+   "title_xhs": "大学生做外贸，先别急着开店",
+   "short_title": "先去实习",
+   "body": "有大学生问我做外贸的事。先去大一点的公司实习，获客、业务、单证、财务都跟人聊一聊。然后从小品类起步，一台几万块那种，大型机械别碰，周期太久熬不住。执行力比什么都关键。",
+   "tags": [
+    "大学生",
+    "外贸",
+    "实习",
+    "执行力",
+    "选品",
+    "外贸入行",
+    "小品类",
+    "外贸创业",
+    "外贸干货",
+    "职场"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "学生做外贸",
+   "从实习开始"
+  ],
+  "cover_emphasis": [
+   "从实习开始"
+  ],
+  "topic_line_1": [
+   {
+    "text": "学生做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "从实习开始",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "学生做外贸，从实习开始",
+   "title_xhs": "大学生做外贸，实习比上课有用",
+   "short_title": "从实习开始",
+   "body": "有大学生问我做外贸的事。先去大一点的公司实习，获客、业务、单证、财务都跟人聊一聊。然后从小品类起步，一台几万块那种，大型机械别碰，周期太久熬不住。执行力比什么都关键。",
+   "tags": [
+    "大学生",
+    "外贸",
+    "实习",
+    "执行力",
+    "选品",
+    "外贸入行",
+    "小品类",
+    "B端",
+    "外贸创业",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "做外贸别漏了",
+   "小红书和视频号"
+  ],
+  "cover_emphasis": [
+   "小红书和视频号"
+  ],
+  "topic_line_1": [
+   {
+    "text": "做外贸别漏了",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "小红书和视频号",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "做外贸别漏了小红书和视频号",
+   "title_xhs": "小红书来的客户，直接付人民币",
+   "short_title": "别漏了这两个",
+   "body": "有个学员靠小红书来的客户，能直接付人民币，两三个月成了三单。能用微信的老外本身就是半个中国通，成交很快。视频号不用外网，也不用担心掉线。",
+   "tags": [
+    "小红书",
+    "视频号",
+    "外贸获客",
+    "社媒获客",
+    "声音克隆",
+    "AI工具",
+    "B端获客",
+    "外贸渠道",
+    "出海",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 30.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T5|小号1": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "外贸获客",
+   "别漏了小红书"
+  ],
+  "cover_emphasis": [
+   "别漏了小红书"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸获客",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别漏了小红书",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "外贸获客别漏了小红书",
+   "title_xhs": "小红书也能来外贸客户，你信吗",
+   "short_title": "小红书能获客",
+   "body": "有个学员靠小红书来的客户，能直接付人民币，两三个月成了三单。能用微信的老外本身就是半个中国通，成交很快。视频号不用外网，也不用担心掉线。",
+   "tags": [
+    "小红书",
+    "视频号",
+    "外贸获客",
+    "社媒获客",
+    "AI工具",
+    "声音克隆",
+    "B端获客",
+    "外贸渠道",
+    "外贸干货",
+    "出海"
+   ]
+  },
+  "cover_at": 30.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|小号2": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "视频号做外贸",
+   "不用外网"
+  ],
+  "cover_emphasis": [
+   "不用外网"
+  ],
+  "topic_line_1": [
+   {
+    "text": "视频号做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "不用外网",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "视频号做外贸，不用外网",
+   "title_xhs": "视频号做外贸，比你想的好用",
+   "short_title": "视频号不用外网",
+   "body": "有个学员靠小红书来的客户，能直接付人民币，两三个月成了三单。能用微信的老外本身就是半个中国通，成交很快。视频号不用外网，也不用担心掉线。",
+   "tags": [
+    "小红书",
+    "视频号",
+    "外贸获客",
+    "社媒获客",
+    "AI工具",
+    "声音克隆",
+    "外贸渠道",
+    "B端获客",
+    "出海",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 30.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "两个渠道",
+   "做外贸别漏"
+  ],
+  "cover_emphasis": [
+   "别漏"
+  ],
+  "topic_line_1": [
+   {
+    "text": "两个渠道",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "做外贸别漏",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "两个渠道，做外贸别漏",
+   "title_xhs": "小红书加视频号，外贸获客新路子",
+   "short_title": "别漏这两个",
+   "body": "有个学员靠小红书来的客户，能直接付人民币，两三个月成了三单。能用微信的老外本身就是半个中国通，成交很快。视频号不用外网，也不用担心掉线。",
+   "tags": [
+    "小红书",
+    "视频号",
+    "外贸获客",
+    "社媒获客",
+    "AI工具",
+    "声音克隆",
+    "B端获客",
+    "外贸渠道",
+    "出海",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 30.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T6|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "印度一天四五十",
+   "广告先停了"
+  ],
+  "cover_emphasis": [
+   "广告先停了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "印度一天四五十",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "广告先停了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "印度一天四五十个进线，广告先停了",
+   "title_xhs": "五刀预算，印度一天来五十个客资",
+   "short_title": "印度广告先停了",
+   "body": "印度这支广告停掉了。一天四五十个进线，业务聊不过来。五刀预算，一个客资一毛钱，便宜是真便宜。我现在的做法是 AI 先聊，够起订量的才转人工。",
+   "tags": [
+    "印度",
+    "互动广告",
+    "客资",
+    "AI筛选",
+    "F^B广告",
+    "东南亚",
+    "B端获客",
+    "外贸获客",
+    "起订量",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T6|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "印度客资",
+   "便宜但聊不完"
+  ],
+  "cover_emphasis": [
+   "聊不完"
+  ],
+  "topic_line_1": [
+   {
+    "text": "印度客资",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "便宜但聊不完",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "印度客资便宜，但真聊不完",
+   "title_xhs": "印度广告五刀一天，客资多到停投",
+   "short_title": "便宜但聊不完",
+   "body": "印度这支广告停掉了。一天四五十个进线，业务聊不过来。五刀预算，一个客资一毛钱，便宜是真便宜。我现在的做法是 AI 先聊，够起订量的才转人工。",
+   "tags": [
+    "印度",
+    "互动广告",
+    "客资",
+    "AI筛选",
+    "F^B广告",
+    "B端获客",
+    "东南亚",
+    "外贸获客",
+    "起订量",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|大号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；不加 BGM；气口档 >1.5s 剪到留 0.7s",
+  "cover_title": [
+   "互动广告客资杂",
+   "得靠后端筛"
+  ],
+  "cover_emphasis": [
+   "后端筛"
+  ],
+  "topic_line_1": [
+   {
+    "text": "互动广告客资杂",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "得靠后端筛",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "互动广告的客资太杂，得靠后端筛",
+   "title_xhs": "互动广告客资太杂，怎么筛",
+   "short_title": "客资杂得靠后端",
+   "body": "F^B 广告两种，表单和互动。表单能用短信验证卡质量，互动广告没这个手段。互动来的客资一定杂，得靠后端系统筛。我接了个 W^A 工具，AI 先聊、自动打分，A 级客户再转人工。",
+   "tags": [
+    "互动广告",
+    "表单广告",
+    "客资质量",
+    "W^A",
+    "AI筛选",
+    "转化回传",
+    "F^B广告",
+    "B端获客",
+    "外贸获客",
+    "外贸干货"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover_outfit": "严格沿用参考照片里的真实穿着，颜色款式要与参考照片一致，不要改成别的衣服，不加图案不加Logo",
+  "cover3x4_fallback": "template"
+ },
+ "T7|企业号": {
+  "account_note": "保留拍摄原始开头（2026-10-13 起取消金句提前）；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "表单能卡质量",
+   "互动只能筛"
+  ],
+  "cover_emphasis": [
+   "只能筛"
+  ],
+  "topic_line_1": [
+   {
+    "text": "表单能卡质量",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "互动只能筛",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ai": "AI",
+   "b端": "B端",
+   "c端": "C端",
+   "opi": "OPC",
+   "opc": "OPC",
+   "obc": "OPC"
+  },
+  "copy": {
+   "title": "表单能卡质量，互动只能靠后端筛",
+   "title_xhs": "互动广告客资杂，靠后端系统筛出来",
+   "short_title": "互动只能靠筛",
+   "body": "F^B 广告两种，表单和互动。表单能用短信验证卡质量，互动广告没这个手段。互动来的客资一定杂，得靠后端系统筛。我接了个 W^A 工具，AI 先聊、自动打分，A 级客户再转人工。",
+   "tags": [
+    "互动广告",
+    "表单广告",
+    "客资质量",
+    "W^A",
+    "AI筛选",
+    "转化回传",
+    "F^B广告",
+    "B端获客",
+    "外贸获客",
+    "出海"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow"
+ }
+}
