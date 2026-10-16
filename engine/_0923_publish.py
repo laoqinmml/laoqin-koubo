@@ -154,9 +154,16 @@ def _stage(name, src):
 
 
 def _kinds(j):
+    """要上传的素材种类。
+
+    2026-10-15 用户口径：「**以后，视频号，只上传竖屏的封面**」。
+    用户实测微信群里分享出来本来就是竖版的，而 `horizontalCover`（4:3 横版）
+    一旦被平台优先采用就会变横屏卡片 → 所以视频号**不再传横版封面**，
+    只留 `cover34sph`（竖版 3:4）。
+    """
     ks = ['video', 'cover43', 'cover34']
     if 'sph' in j['plats']:
-        ks += ['cover43sph', 'cover34sph']
+        ks += ['cover34sph']
     return ks
 
 
@@ -334,8 +341,9 @@ def cmd_build(a):
                 form.pop('scheduledTime', None)
             if pk == 'douyin':
                 form['horizontalCover'] = aid_cache['cover43']
-            elif pk == 'sph':
-                form['horizontalCover'] = aid_cache['cover43sph']
+            # 2026-10-15：视频号**不再写 horizontalCover**（用户口径「只上传竖屏的封面」）。
+            # 原来塞的是 4:3 横版 cover43sph，一旦被平台用于群分享卡片就会变横屏。
+            # 视频号只保留 cover/coverKey 两个竖版字段。
             if pk == 'xhs' and len(cp['title_xhs']) > 20:
                 raise SystemExit(f"小红书标题超 20 字：{cp['title_xhs']}")
             if pk == 'douyin' and len(cp['title']) > 30:
@@ -353,7 +361,8 @@ def cmd_build(a):
                                        'accountForms': [af]}}
             if pk != 'youtube':
                 payload['clientId'] = CLIENT_ID
-            if pk in ('douyin', 'sph'):
+            # 2026-10-15：顶层 publishArgs.horizontalCover 只给抖音写（视频号已取消，见上）。
+            if pk == 'douyin':
                 payload['publishArgs']['horizontalCover'] = form['horizontalCover']
             fp = os.path.join(OUT, f"payload-{j['topic']}-{j['acct']}-{info['cli']}.json")
             io.open(fp, 'w', encoding='utf-8', newline='\n').write(

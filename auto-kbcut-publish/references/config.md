@@ -1452,9 +1452,16 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 ### 封面按平台对号入座（2026-09-19 首次纠正，2026-09-22 补视频号，重要）
 
 - **抖音必须用竖版封面**：payload 里 `cover` / `coverKey` / `accountForms[].cover` 一律填 **`{stem}_3-4_封面.png`（1080×1440）**，`horizontalCover` 再填 `{stem}_16-9_封面.png`（抖音有竖版 feed 封面与横版播放页封面两张）。**不要**把 16:9 填进 `cover` —— 这样抖音 feed 里显示的是横版图，用户已明确指出是错的（0918 批次 18 条抖音任务全部踩了这个坑，已删旧重发）。
-- **视频号也必须用竖版封面（2026-09-22 用户新增）**：`cover` / `coverKey` / `accountForms[].cover` 填 **`{stem}_3-4_封面.png`（1080×1440）**，`horizontalCover` 填 **`{stem}_16-9_封面.png`**。
-  那个视频号专用的 16:9 上传（`yxer upload <图> --platform 视频号 --usage cover`，产出 `..._16-9_<hash>.jpg`、压到 ≤512KB）**只填 `horizontalCover`**，不再填进 `cover`。
-  即：**抖音 / 小红书 / 视频号 三平台的 `cover` 一律 3:4 竖版**；横版位 `horizontalCover` 一律 16:9。
+- **视频号只上传竖版封面（2026-10-15 用户改口径，覆盖 09-22 的旧写法）**：
+  `cover` / `coverKey` / `accountForms[].cover` 填 **`{stem}_3-4_封面.png`（1080×1440）**；
+  **`horizontalCover` 一律不写**，视频号专用的横版上传（`cover43sph`）**整个取消**。
+  用户原话：「**以后，视频号，只上传竖屏的封面**」。
+  背景：用户实测微信群里分享出来本来就是竖版的，是我们多塞的 `horizontalCover`（4:3 横版）
+  有可能被平台优先采用而变成横屏卡片。实测去掉它之后 `validate` 仍然 `valid: true`，
+  dry-run 也过。**2026-10-15 的 1015 批次照旧发（分享出来是竖的），从下一批开始生效。**
+  即：**抖音 / 小红书 / 视频号 / 快手四平台的 `cover` 一律 3:4 竖版**；
+  只有**抖音**额外写 `horizontalCover`（16:9）。
+
 - **快手也是竖版封面**（2026-09-30 用户反馈「快手已经发布，但是封面应该是选竖版的」）：
   快手 `cover` 填 **3:4（`{stem}_3-4_封面.png`）**，不再用 16:9。
 - 哔哩哔哩 / YouTube 两个字段都填 16:9（横屏平台）。
