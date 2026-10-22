@@ -286,8 +286,15 @@ function checkProject(project) {
 
     // 2026-09-21 事故门（字幕与声音对不上）：SRT 时间轴必须是「成片时间轴」。
     // 判据：末条结束时间应≈成片时长（差 >1.5s = 用了源素材时间轴，字幕会提前）。
+    //
+    // 2026-10-16 修 bug：旧正则 `/(\d\d):(\d\d):(\d\d),(\d\d\d)\s*-->/g` 捕获的是
+    // **每块的开始时间**（`开始 --> 结束`），却在后面当「末条结束时间」用
+    // `Math.max(...stamps)` —— 于是永远少算最后一块的时长。
+    // 1016 企业号 MVI_4458 就因此误报「SRT 末条 219.50s / 成片 225.67s（差 6.17s）」，
+    // 真实末条结束是 223.30s，只差 2.37s（完全正常）。
+    // 现在改成捕获 `--> 结束` 那一侧的时间戳。
     const stamps = [...fs.readFileSync(srtPath, 'utf8')
-      .matchAll(/(\d\d):(\d\d):(\d\d),(\d\d\d)\s*-->/g)]
+      .matchAll(/-->\s*(\d\d):(\d\d):(\d\d),(\d\d\d)/g)]
       .map((m) => Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000);
     const srtEnd = stamps.length ? Math.max(...stamps) : -1;
     const finalDur = (() => {
