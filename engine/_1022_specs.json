@@ -1,0 +1,2216 @@
+{
+ "T1|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "官方也下场",
+   "门槛更高了"
+  ],
+  "cover_emphasis": [
+   "门槛更高了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "官方也下场",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "门槛更高了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "W^A 官方出了 AI，门槛越来越高",
+   "title_xhs": "W^A 官方出了 AI，账号门槛更高了",
+   "short_title": "门槛更高了",
+   "body": "W^A 美区官方已经出了 AI，第三方工具的优化空间还在。但账号安全更要命，business 号一天群发别超 50 个，API 号现在连 24 小时内回复都占那 1000 条免费额度。",
+   "tags": [
+    "W^A",
+    "账号安全",
+    "API账号",
+    "外贸获客",
+    "社媒获客",
+    "B端获客",
+    "外贸工具",
+    "出海",
+    "外贸干货",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "工具要变天",
+   "门槛更高了"
+  ],
+  "cover_emphasis": [
+   "门槛更高了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "工具要变天",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "门槛更高了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "W^A 官方出 AI 了，B端工具要变天",
+   "title_xhs": "W^A 官方出了 AI，B端获客反而更难",
+   "short_title": "门槛更高了",
+   "body": "W^A 美区官方已经出了 AI，第三方工具的优化空间还在。但账号安全更要命，business 号一天群发别超 50 个，API 号现在连 24 小时内回复都占那 1000 条免费额度。",
+   "tags": [
+    "W^A",
+    "账号安全",
+    "API账号",
+    "外贸获客",
+    "B端获客",
+    "社媒获客",
+    "外贸工具",
+    "出海",
+    "外贸干货",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "中年失业",
+   "外贸能翻身吗"
+  ],
+  "cover_emphasis": [
+   "外贸能翻身吗"
+  ],
+  "topic_line_1": [
+   {
+    "text": "中年失业",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "外贸能翻身吗",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "中年失业想靠外贸翻身，先看看退税",
+   "title_xhs": "中年失业想靠外贸翻身，退税这一关就卡住",
+   "short_title": "退税卡住人",
+   "body": "中年失业想靠外贸翻身，我那边一个做了十几年外贸的老业务，自己出来干，卡在退税上。办公场地要真实在办公的，第一次退税税务局还要上门审法人。",
+   "tags": [
+    "中年失业",
+    "外贸创业",
+    "退税",
+    "外贸SOHO",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业",
+    "职场"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "想靠外贸",
+   "翻身的先看看"
+  ],
+  "cover_emphasis": [
+   "翻身的先看看"
+  ],
+  "topic_line_1": [
+   {
+    "text": "想靠外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "翻身的先看看",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "想靠外贸翻身的，先看看这一关",
+   "title_xhs": "想靠外贸翻身，先看看退税这关",
+   "short_title": "先看看这关",
+   "body": "中年失业想靠外贸翻身，我那边一个做了十几年外贸的老业务，自己出来干，卡在退税上。办公场地要真实在办公的，第一次退税税务局还要上门审法人。",
+   "tags": [
+    "中年失业",
+    "外贸创业",
+    "退税",
+    "外贸SOHO",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业",
+    "职场"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "厂二代接班",
+   "能保平就不错"
+  ],
+  "cover_emphasis": [
+   "能保平就不错"
+  ],
+  "topic_line_1": [
+   {
+    "text": "厂二代接班",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "能保平就不错",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "厂二代接班，能保平就已经不错",
+   "title_xhs": "厂二代接班，大部分连保平都难",
+   "short_title": "保平就不错",
+   "body": "大部分厂二代能把上一辈的业务保平就已经不多了，很多连班都不想接。做外贸也一样卷，出去要跟印度人、越南人、巴基斯坦人一起卷。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "内卷",
+    "制造业",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "二代接班",
+   "大部分守不住"
+  ],
+  "cover_emphasis": [
+   "守不住"
+  ],
+  "topic_line_1": [
+   {
+    "text": "二代接班",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "大部分守不住",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "二代接班，大部分守不住",
+   "title_xhs": "二代接班，大部分连保平都做不到",
+   "short_title": "守不住",
+   "body": "大部分厂二代能把上一辈的业务保平就已经不多了，很多连班都不想接。做外贸也一样卷，出去要跟印度人、越南人、巴基斯坦人一起卷。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "内卷",
+    "制造业",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "图册别发PPT",
+   "发PDF"
+  ],
+  "cover_emphasis": [
+   "发PDF"
+  ],
+  "topic_line_1": [
+   {
+    "text": "图册别发PPT",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "发PDF",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "给客户发产品图册，别再发 PPT",
+   "title_xhs": "产品图册别发 PPT，发 PDF",
+   "short_title": "图册发PDF",
+   "body": "给客户发产品图册别再发 PPT。一百多兆的文件微信下载慢、邮箱可能打不开，还可能被当成病毒拦掉，字体也会变。",
+   "tags": [
+    "产品图册",
+    "PDF",
+    "外贸细节",
+    "外贸工具",
+    "客户沟通",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸新人",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "产品图册",
+   "千万别发PPT"
+  ],
+  "cover_emphasis": [
+   "千万别发PPT"
+  ],
+  "topic_line_1": [
+   {
+    "text": "产品图册",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "千万别发PPT",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "产品图册千万别发 PPT",
+   "title_xhs": "产品图册千万别发 PPT，客户打不开",
+   "short_title": "别发PPT",
+   "body": "给客户发产品图册别再发 PPT。一百多兆的文件微信下载慢、邮箱可能打不开，还可能被当成病毒拦掉，字体也会变。",
+   "tags": [
+    "产品图册",
+    "PDF",
+    "外贸细节",
+    "外贸工具",
+    "客户沟通",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸新人",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "外贸不是",
+   "翻身的机会"
+  ],
+  "cover_emphasis": [
+   "翻身的机会"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸不是",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "翻身的机会",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "想指着外贸翻身，我还是要劝退",
+   "title_xhs": "外贸不是翻身的机会，没资源别碰",
+   "short_title": "先劝退一下",
+   "body": "想指着外贸翻身，我还是要劝退一下。没经验、没供应链资源就别轻易进来，中国人多的地方都很卷。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "供应链",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "想靠外贸翻身",
+   "先听句劝"
+  ],
+  "cover_emphasis": [
+   "先听句劝"
+  ],
+  "topic_line_1": [
+   {
+    "text": "想靠外贸翻身",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先听句劝",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "想靠外贸翻身，先听句劝",
+   "title_xhs": "想靠外贸翻身，先听一句劝",
+   "short_title": "先听句劝",
+   "body": "想指着外贸翻身，我还是要劝退一下。没经验、没供应链资源就别轻易进来，中国人多的地方都很卷。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "供应链",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T6|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "二代做外贸",
+   "财务先行"
+  ],
+  "cover_emphasis": [
+   "财务先行"
+  ],
+  "topic_line_1": [
+   {
+    "text": "二代做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "财务先行",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "二代做外贸，第一步是财务先行",
+   "title_xhs": "厂二代做外贸，先把账算明白",
+   "short_title": "财务先行",
+   "body": "二代做外贸，选品基本不用愁。第一步就是财务先行，先把账算明白，方向不对，后面执行做再多也是浪费。",
+   "tags": [
+    "厂二代",
+    "外贸",
+    "财务规划",
+    "外贸团队",
+    "选品",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T6|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "厂二代做外贸",
+   "先把账算明白"
+  ],
+  "cover_emphasis": [
+   "先把账算明白"
+  ],
+  "topic_line_1": [
+   {
+    "text": "厂二代做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先把账算明白",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "厂二代做外贸，先把账算明白",
+   "title_xhs": "厂二代做外贸，第一步不是拍视频",
+   "short_title": "先算账",
+   "body": "二代做外贸，选品基本不用愁。第一步就是财务先行，先把账算明白，方向不对，后面执行做再多也是浪费。",
+   "tags": [
+    "厂二代",
+    "外贸",
+    "财务规划",
+    "外贸团队",
+    "选品",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "工厂老板",
+   "别自己全操盘"
+  ],
+  "cover_emphasis": [
+   "别自己全操盘"
+  ],
+  "topic_line_1": [
+   {
+    "text": "工厂老板",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别自己全操盘",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "工厂老板做外贸，别自己事无巨细",
+   "title_xhs": "工厂老板做外贸，别自己全操盘",
+   "short_title": "别自己操盘",
+   "body": "工厂老板转型做外贸，别自己事无巨细地操盘。带一个信得过的运营或者业务去执行，你只要懂大概流程和投入产出比。",
+   "tags": [
+    "工厂",
+    "外贸",
+    "外贸团队",
+    "获客",
+    "B端获客",
+    "外贸运营",
+    "制造业",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "老板做外贸",
+   "事无巨细必败"
+  ],
+  "cover_emphasis": [
+   "事无巨细必败"
+  ],
+  "topic_line_1": [
+   {
+    "text": "老板做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "事无巨细必败",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "老板做外贸，事无巨细必败",
+   "title_xhs": "老板做外贸，事无巨细反而做不成",
+   "short_title": "别事无巨细",
+   "body": "工厂老板转型做外贸，别自己事无巨细地操盘。带一个信得过的运营或者业务去执行，你只要懂大概流程和投入产出比。",
+   "tags": [
+    "工厂",
+    "外贸",
+    "外贸团队",
+    "获客",
+    "B端获客",
+    "外贸运营",
+    "制造业",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "打工人做外贸",
+   "先做掮客"
+  ],
+  "cover_emphasis": [
+   "先做掮客"
+  ],
+  "topic_line_1": [
+   {
+    "text": "打工人做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先做掮客",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "打工人做外贸，先做最轻的那种",
+   "title_xhs": "外贸当副业，先别急着注册公司",
+   "short_title": "先做掮客",
+   "body": "打工人把外贸当副业，先做最轻的那一种，搞到客资对接给工厂，你拿佣金。别一上来就注册公司租办公室，那是给自己找麻烦。",
+   "tags": [
+    "外贸",
+    "副业",
+    "打工人",
+    "掮客",
+    "外贸获客",
+    "B端获客",
+    "外贸创业",
+    "外贸干货",
+    "出海",
+    "信息差"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "外贸当副业",
+   "先别注册公司"
+  ],
+  "cover_emphasis": [
+   "先别注册公司"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸当副业",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先别注册公司",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸当副业，先别急着注册公司",
+   "title_xhs": "外贸当副业，别急着注册公司租办公室",
+   "short_title": "先别注册",
+   "body": "打工人把外贸当副业，先做最轻的那一种，搞到客资对接给工厂，你拿佣金。别一上来就注册公司租办公室，那是给自己找麻烦。",
+   "tags": [
+    "外贸",
+    "副业",
+    "打工人",
+    "掮客",
+    "外贸获客",
+    "B端获客",
+    "外贸创业",
+    "外贸干货",
+    "出海",
+    "信息差"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T9|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；气口档 >1.4s 剪到留 0.8s",
+  "cover_title": [
+   "谷^哥广告",
+   "自动采纳要关"
+  ],
+  "cover_emphasis": [
+   "自动采纳要关"
+  ],
+  "topic_line_1": [
+   {
+    "text": "谷^哥广告",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "自动采纳要关",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "谷^哥广告的自动采纳，直接关掉",
+   "title_xhs": "谷^哥广告自动化，只开文案匹配",
+   "short_title": "自动采纳要关",
+   "body": "谷^哥广告的自动采纳建议，直接关掉，我踩过坑。AI Max 里的文案匹配可以开，其他设置不建议动。",
+   "tags": [
+    "谷^哥广告",
+    "广告自动化",
+    "AI Max",
+    "外贸获客",
+    "B端获客",
+    "外贸运营",
+    "广告投放",
+    "外贸干货",
+    "出海",
+    "投产比"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T9|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；气口档 >1.6s 剪到留 0.6s",
+  "cover_title": [
+   "广告自动化",
+   "只开文案匹配"
+  ],
+  "cover_emphasis": [
+   "只开文案匹配"
+  ],
+  "topic_line_1": [
+   {
+    "text": "广告自动化",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "只开文案匹配",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "谷^哥广告自动化，只开文案匹配",
+   "title_xhs": "谷^哥广告自动化，别全开",
+   "short_title": "只开文案匹配",
+   "body": "谷^哥广告的自动采纳建议，直接关掉，我踩过坑。AI Max 里的文案匹配可以开，其他设置不建议动。",
+   "tags": [
+    "谷^哥广告",
+    "广告自动化",
+    "AI Max",
+    "外贸获客",
+    "B端获客",
+    "外贸运营",
+    "广告投放",
+    "外贸干货",
+    "出海",
+    "投产比"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "官方出手了",
+   "门槛更高了"
+  ],
+  "cover_emphasis": [
+   "门槛更高了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "官方出手了",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "门槛更高了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "W^A 官方出 AI，门槛只会更高",
+   "title_xhs": "W^A 官方也上了 AI，账号门槛更高了",
+   "short_title": "门槛更高了",
+   "body": "W^A 美区官方已经出了 AI，第三方工具的优化空间还在。但账号安全更要命，business 号一天群发别超 50 个，API 号现在连 24 小时内回复都占那 1000 条免费额度。",
+   "tags": [
+    "W^A",
+    "账号安全",
+    "API账号",
+    "外贸获客",
+    "B端获客",
+    "社媒获客",
+    "外贸工具",
+    "出海",
+    "外贸干货",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "中年失业",
+   "外贸不是捷径"
+  ],
+  "cover_emphasis": [
+   "外贸不是捷径"
+  ],
+  "topic_line_1": [
+   {
+    "text": "中年失业",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "外贸不是捷径",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "中年失业做外贸，先看退税这关",
+   "title_xhs": "中年失业做外贸不是捷径，先看退税",
+   "short_title": "外贸不是捷径",
+   "body": "中年失业想靠外贸翻身，我那边一个做了十几年外贸的老业务，自己出来干，卡在退税上。办公场地要真实在办公的，第一次退税税务局还要上门审法人。",
+   "tags": [
+    "中年失业",
+    "外贸创业",
+    "退税",
+    "外贸SOHO",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业",
+    "职场"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "接班这一代",
+   "保平就很好"
+  ],
+  "cover_emphasis": [
+   "保平就很好"
+  ],
+  "topic_line_1": [
+   {
+    "text": "接班这一代",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "保平就很好",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "厂二代接班，能保平就是本事",
+   "title_xhs": "厂二代接班，能保平就已经是本事",
+   "short_title": "保平就很好",
+   "body": "大部分厂二代能把上一辈的业务保平就已经不多了，很多连班都不想接。做外贸也一样卷，出去要跟印度人、越南人、巴基斯坦人一起卷。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "内卷",
+    "制造业",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "图册要发PDF",
+   "千万别发PPT"
+  ],
+  "cover_emphasis": [
+   "千万别发PPT"
+  ],
+  "topic_line_1": [
+   {
+    "text": "图册要发PDF",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "千万别发PPT",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "给客户发图册，用 PDF 别用 PPT",
+   "title_xhs": "产品图册要用 PDF，别用 PPT",
+   "short_title": "别发PPT",
+   "body": "给客户发产品图册别再发 PPT。一百多兆的文件微信下载慢、邮箱可能打不开，还可能被当成病毒拦掉，字体也会变。",
+   "tags": [
+    "产品图册",
+    "PDF",
+    "外贸细节",
+    "外贸工具",
+    "客户沟通",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸新人",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "外贸不是",
+   "翻身捷径"
+  ],
+  "cover_emphasis": [
+   "翻身捷径"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸不是",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "翻身捷径",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "想靠外贸翻身，劝你先停一下",
+   "title_xhs": "外贸不是翻身捷径，没资源别进来",
+   "short_title": "不是捷径",
+   "body": "想指着外贸翻身，我还是要劝退一下。没经验、没供应链资源就别轻易进来，中国人多的地方都很卷。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "供应链",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T6|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "二代做外贸",
+   "先算清账"
+  ],
+  "cover_emphasis": [
+   "先算清账"
+  ],
+  "topic_line_1": [
+   {
+    "text": "二代做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先算清账",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "二代做外贸，先算清账再动手",
+   "title_xhs": "厂二代做外贸，先算清账再谈获客",
+   "short_title": "先算清账",
+   "body": "二代做外贸，选品基本不用愁。第一步就是财务先行，先把账算明白，方向不对，后面执行做再多也是浪费。",
+   "tags": [
+    "厂二代",
+    "外贸",
+    "财务规划",
+    "外贸团队",
+    "选品",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "工厂老板",
+   "别事事亲为"
+  ],
+  "cover_emphasis": [
+   "别事事亲为"
+  ],
+  "topic_line_1": [
+   {
+    "text": "工厂老板",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别事事亲为",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "工厂老板做外贸，别事事亲为",
+   "title_xhs": "工厂老板做外贸，别事事亲为",
+   "short_title": "别事事亲为",
+   "body": "工厂老板转型做外贸，别自己事无巨细地操盘。带一个信得过的运营或者业务去执行，你只要懂大概流程和投入产出比。",
+   "tags": [
+    "工厂",
+    "外贸",
+    "外贸团队",
+    "获客",
+    "B端获客",
+    "外贸运营",
+    "制造业",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "副业做外贸",
+   "先别开公司"
+  ],
+  "cover_emphasis": [
+   "先别开公司"
+  ],
+  "topic_line_1": [
+   {
+    "text": "副业做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先别开公司",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "副业做外贸，先别急着开公司",
+   "title_xhs": "外贸当副业，先别急着开公司",
+   "short_title": "先别开公司",
+   "body": "打工人把外贸当副业，先做最轻的那一种，搞到客资对接给工厂，你拿佣金。别一上来就注册公司租办公室，那是给自己找麻烦。",
+   "tags": [
+    "外贸",
+    "副业",
+    "打工人",
+    "掮客",
+    "外贸获客",
+    "B端获客",
+    "外贸创业",
+    "外贸干货",
+    "出海",
+    "信息差"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T9|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；气口档 >1.3s 剪到留 0.7s",
+  "cover_title": [
+   "广告自动化",
+   "自动采纳关掉"
+  ],
+  "cover_emphasis": [
+   "自动采纳关掉"
+  ],
+  "topic_line_1": [
+   {
+    "text": "广告自动化",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "自动采纳关掉",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "谷^哥广告的自动采纳，关掉",
+   "title_xhs": "谷^哥广告自动化，自动采纳建议关掉",
+   "short_title": "自动采纳关掉",
+   "body": "谷^哥广告的自动采纳建议，直接关掉，我踩过坑。AI Max 里的文案匹配可以开，其他设置不建议动。",
+   "tags": [
+    "谷^哥广告",
+    "广告自动化",
+    "AI Max",
+    "外贸获客",
+    "B端获客",
+    "外贸运营",
+    "广告投放",
+    "外贸干货",
+    "出海",
+    "投产比"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "官方下场了",
+   "门槛更高了"
+  ],
+  "cover_emphasis": [
+   "门槛更高了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "官方下场了",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "门槛更高了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "W^A 官方也出了 AI，门槛只会更高",
+   "title_xhs": "W^A 官方也出了 AI，账号门槛更高了",
+   "short_title": "门槛更高了",
+   "body": "W^A 美区官方已经出了 AI，第三方工具的优化空间还在。但账号安全更要命，business 号一天群发别超 50 个，API 号现在连 24 小时内回复都占那 1000 条免费额度。",
+   "tags": [
+    "W^A",
+    "账号安全",
+    "API账号",
+    "外贸获客",
+    "B端获客",
+    "社媒获客",
+    "外贸工具",
+    "出海",
+    "外贸干货",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 45.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "失业想翻身",
+   "外贸不是捷径"
+  ],
+  "cover_emphasis": [
+   "外贸不是捷径"
+  ],
+  "topic_line_1": [
+   {
+    "text": "失业想翻身",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "外贸不是捷径",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "中年失业想靠外贸翻身，先看退税这关",
+   "title_xhs": "中年失业想靠外贸翻身，先看这一关",
+   "short_title": "外贸不是捷径",
+   "body": "中年失业想靠外贸翻身，我那边一个做了十几年外贸的老业务，自己出来干，卡在退税上。办公场地要真实在办公的，第一次退税税务局还要上门审法人。",
+   "tags": [
+    "中年失业",
+    "外贸创业",
+    "退税",
+    "外贸SOHO",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业",
+    "职场"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "厂二代接班",
+   "守得住就赢"
+  ],
+  "cover_emphasis": [
+   "守得住就赢"
+  ],
+  "topic_line_1": [
+   {
+    "text": "厂二代接班",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "守得住就赢",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "厂二代接班，守得住就已经赢了",
+   "title_xhs": "厂二代接班，守得住比做大更难",
+   "short_title": "守得住就赢",
+   "body": "大部分厂二代能把上一辈的业务保平就已经不多了，很多连班都不想接。做外贸也一样卷，出去要跟印度人、越南人、巴基斯坦人一起卷。",
+   "tags": [
+    "厂二代",
+    "接班",
+    "家族企业",
+    "外贸",
+    "内卷",
+    "制造业",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "图册要发PDF",
+   "不要再发PPT"
+  ],
+  "cover_emphasis": [
+   "不要再发PPT"
+  ],
+  "topic_line_1": [
+   {
+    "text": "图册要发PDF",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "不要再发PPT",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "给客户发图册，用 PDF 不要用 PPT",
+   "title_xhs": "产品图册要用 PDF，不要再用 PPT",
+   "short_title": "别用PPT",
+   "body": "给客户发产品图册别再发 PPT。一百多兆的文件微信下载慢、邮箱可能打不开，还可能被当成病毒拦掉，字体也会变。",
+   "tags": [
+    "产品图册",
+    "PDF",
+    "外贸细节",
+    "外贸工具",
+    "客户沟通",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸新人",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "想靠外贸翻身",
+   "先停一下"
+  ],
+  "cover_emphasis": [
+   "先停一下"
+  ],
+  "topic_line_1": [
+   {
+    "text": "想靠外贸翻身",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先停一下",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "想靠外贸翻身，我劝你先停一下",
+   "title_xhs": "外贸不是翻身捷径，没资源先别进来",
+   "short_title": "先停一下",
+   "body": "想指着外贸翻身，我还是要劝退一下。没经验、没供应链资源就别轻易进来，中国人多的地方都很卷。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "供应链",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T6|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "厂二代做外贸",
+   "先算清楚账"
+  ],
+  "cover_emphasis": [
+   "先算清楚账"
+  ],
+  "topic_line_1": [
+   {
+    "text": "厂二代做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先算清楚账",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "厂二代做外贸，先把账算清楚",
+   "title_xhs": "厂二代做外贸，第一步先把账算清楚",
+   "short_title": "先算清楚账",
+   "body": "二代做外贸，选品基本不用愁。第一步就是财务先行，先把账算明白，方向不对，后面执行做再多也是浪费。",
+   "tags": [
+    "厂二代",
+    "外贸",
+    "财务规划",
+    "外贸团队",
+    "选品",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "工厂老板做外贸",
+   "别自己全干"
+  ],
+  "cover_emphasis": [
+   "别自己全干"
+  ],
+  "topic_line_1": [
+   {
+    "text": "工厂老板做外贸",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别自己全干",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "工厂老板做外贸，别自己全干",
+   "title_xhs": "工厂老板做外贸，别自己事无巨细",
+   "short_title": "别自己全干",
+   "body": "工厂老板转型做外贸，别自己事无巨细地操盘。带一个信得过的运营或者业务去执行，你只要懂大概流程和投入产出比。",
+   "tags": [
+    "工厂",
+    "外贸",
+    "外贸团队",
+    "获客",
+    "B端获客",
+    "外贸运营",
+    "制造业",
+    "外贸干货",
+    "出海",
+    "创业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "外贸当副业",
+   "先做掮客"
+  ],
+  "cover_emphasis": [
+   "先做掮客"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸当副业",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先做掮客",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸当副业，先从掮客做起",
+   "title_xhs": "外贸当副业，先从掮客做起最稳",
+   "short_title": "先做掮客",
+   "body": "打工人把外贸当副业，先做最轻的那一种，搞到客资对接给工厂，你拿佣金。别一上来就注册公司租办公室，那是给自己找麻烦。",
+   "tags": [
+    "外贸",
+    "副业",
+    "打工人",
+    "掮客",
+    "外贸获客",
+    "B端获客",
+    "外贸创业",
+    "外贸干货",
+    "出海",
+    "信息差"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T9|大号": {
+  "account_note": "保留拍摄原始开头；大号不加 BGM；气口档 >1.5s 剪到留 0.7s；3:4 封面走模板（无配人像照）",
+  "cover_title": [
+   "自动采纳建议",
+   "直接关掉"
+  ],
+  "cover_emphasis": [
+   "直接关掉"
+  ],
+  "topic_line_1": [
+   {
+    "text": "自动采纳建议",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "直接关掉",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "what app": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "amax": "AI Max",
+   "a i m x": "AI Max",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "谷^哥广告的自动采纳，直接关掉",
+   "title_xhs": "谷^哥广告自动化，自动采纳建议直接关掉",
+   "short_title": "自动采纳关掉",
+   "body": "谷^哥广告的自动采纳建议，直接关掉，我踩过坑。AI Max 里的文案匹配可以开，其他设置不建议动。",
+   "tags": [
+    "谷^哥广告",
+    "广告自动化",
+    "AI Max",
+    "外贸获客",
+    "B端获客",
+    "外贸运营",
+    "广告投放",
+    "外贸干货",
+    "出海",
+    "投产比"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ }
+}
