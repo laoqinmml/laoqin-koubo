@@ -84,6 +84,27 @@ def sched_of(j, pk):
     if pk in NO_SCHEDULE:
         return None
     import datetime
+    # 2026-10-23：**按条目**指定「立即发布」（`DSH_IMMEDIATE='T1|大号,T1|小号1,...'`）。
+    # 用户口径「排期发布，最近的一个立即发布」：最近那条当场发，其余照排。
+    # - 抖音 / 快手 / B站 / YouTube：不带 scheduledTime = 当场发；
+    # - 小红书 / 视频号：schema 强制要数字，只能取「最近未来时点」（当前 +8 分钟取整）。
+    _imm = [x for x in (os.environ.get('DSH_IMMEDIATE') or '').split(',') if x]
+    if _imm and j['key'] in _imm:
+        if pk in ('douyin', 'ks', 'bili', 'youtube'):
+            return None
+        import math
+        t = datetime.datetime.now() + datetime.timedelta(minutes=8)
+        # 按账号错开（大号 0 / 小号1 15 / 小号2 30 / 企业号 45），
+        # 否则四个账号的小红书会挤在同一分钟，既破「同平台同选题优先级」也容易被判异常。
+        _acct_off = {'大号': 0, '小号1': 15, '小号2': 30, '企业号': 45}.get(j['acct'], 0)
+        t += datetime.timedelta(minutes=_acct_off)
+        step = math.ceil(t.minute / 5)
+        if step >= 12:
+            t = (t + datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+        else:
+            t = t.replace(minute=step * 5, second=0, microsecond=0)
+        t += datetime.timedelta(minutes={'xhs': 3, 'sph': 7}.get(pk, 0))
+        return t.strftime('%Y-%m-%d %H:%M')
     # 2026-10-10：**抖音「立即发布」**。抖音 schema 里 `scheduledTime` 不是必填
     # （`type: number, minimum: 0`，无 required），所以「立即发布」= 该字段整体不写。
     # 注意平台的定时下限「定时时长不短于2小时，不长于14天」只在**带** scheduledTime 时生效，

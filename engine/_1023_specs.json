@@ -1,0 +1,1974 @@
+{
+ "T1|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "做外贸分几步",
+   "其实就三步"
+  ],
+  "cover_emphasis": [
+   "其实就三步"
+  ],
+  "topic_line_1": [
+   {
+    "text": "做外贸分几步",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "其实就三步",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "做外贸到底分几步，其实就三步",
+   "title_xhs": "做外贸到底分几步，其实就三步",
+   "short_title": "其实就三步",
+   "body": "做外贸说到底就三步，找到客户、把单谈下来、收钱发货。找客户这块社媒其实就是 F^B 投流，想走自然流量就去领英和油管做长视频。",
+   "tags": [
+    "外贸",
+    "外贸流程",
+    "外贸获客",
+    "F^B广告",
+    "领英",
+    "油管",
+    "独立站",
+    "AI建站",
+    "外贸干货",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "外贸三步",
+   "先找客户"
+  ],
+  "cover_emphasis": [
+   "先找客户"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸三步",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先找客户",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "做外贸分三步，先找人",
+   "title_xhs": "外贸就三步，第一步找人",
+   "short_title": "先找客户",
+   "body": "做外贸说到底就三步，找到客户、把单谈下来、收钱发货。找客户这块社媒其实就是 F^B 投流，想走自然流量就去领英和油管做长视频。",
+   "tags": [
+    "外贸",
+    "外贸流程",
+    "外贸获客",
+    "F^B广告",
+    "领英",
+    "油管",
+    "独立站",
+    "AI建站",
+    "外贸干货",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "外贸到底分几步",
+   "其实就三步"
+  ],
+  "cover_emphasis": [
+   "其实就三步"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸到底分几步",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "其实就三步",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸到底分几步，答案就三步",
+   "title_xhs": "外贸到底分几步，其实就三步",
+   "short_title": "就分三步",
+   "body": "做外贸说到底就三步，找到客户、把单谈下来、收钱发货。找客户这块社媒其实就是 F^B 投流，想走自然流量就去领英和油管做长视频。",
+   "tags": [
+    "外贸",
+    "外贸流程",
+    "外贸获客",
+    "F^B广告",
+    "领英",
+    "油管",
+    "独立站",
+    "AI建站",
+    "外贸干货",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T1|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "做外贸的步骤",
+   "三步就够"
+  ],
+  "cover_emphasis": [
+   "三步就够"
+  ],
+  "topic_line_1": [
+   {
+    "text": "做外贸的步骤",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "三步就够",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "做外贸的步骤，其实就三步",
+   "title_xhs": "做外贸的步骤，三步就够",
+   "short_title": "三步就够",
+   "body": "做外贸说到底就三步，找到客户、把单谈下来、收钱发货。找客户这块社媒其实就是 F^B 投流，想走自然流量就去领英和油管做长视频。",
+   "tags": [
+    "外贸",
+    "外贸流程",
+    "外贸获客",
+    "F^B广告",
+    "领英",
+    "油管",
+    "独立站",
+    "AI建站",
+    "外贸干货",
+    "出海"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "表单填完",
+   "别忘了跟进"
+  ],
+  "cover_emphasis": [
+   "别忘了跟进"
+  ],
+  "topic_line_1": [
+   {
+    "text": "表单填完",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别忘了跟进",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "表单填完不算完，记得跟进",
+   "title_xhs": "表单填完不算完，记得去跟进",
+   "short_title": "记得跟进",
+   "body": "投 F^B 表单广告，客户填完表单不一定都会走 W^A。人可能就躺在潜在客户中心里，表单记得把电话邮箱都加上，超过 90 天平台会从后往前删。",
+   "tags": [
+    "外贸",
+    "表单广告",
+    "F^B广告",
+    "客资",
+    "客户跟进",
+    "CRM",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "别让客资",
+   "躺在后台"
+  ],
+  "cover_emphasis": [
+   "躺在后台"
+  ],
+  "topic_line_1": [
+   {
+    "text": "别让客资",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "躺在后台",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "别让客资躺在后台",
+   "title_xhs": "别让客资躺在后台发霉",
+   "short_title": "快去联系",
+   "body": "投 F^B 表单广告，客户填完表单不一定都会走 W^A。人可能就躺在潜在客户中心里，表单记得把电话邮箱都加上，超过 90 天平台会从后往前删。",
+   "tags": [
+    "外贸",
+    "表单广告",
+    "F^B广告",
+    "客资",
+    "客户跟进",
+    "CRM",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "表单不是终点",
+   "跟进才算"
+  ],
+  "cover_emphasis": [
+   "跟进才算"
+  ],
+  "topic_line_1": [
+   {
+    "text": "表单不是终点",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "跟进才算",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "表单不是终点，跟进才算",
+   "title_xhs": "表单不是终点，跟进才算数",
+   "short_title": "跟进才算",
+   "body": "投 F^B 表单广告，客户填完表单不一定都会走 W^A。人可能就躺在潜在客户中心里，表单记得把电话邮箱都加上，超过 90 天平台会从后往前删。",
+   "tags": [
+    "外贸",
+    "表单广告",
+    "F^B广告",
+    "客资",
+    "客户跟进",
+    "CRM",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T2|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "表单客资",
+   "别放太久"
+  ],
+  "cover_emphasis": [
+   "别放太久"
+  ],
+  "topic_line_1": [
+   {
+    "text": "表单客资",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别放太久",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "表单客资别放太久，90天会删",
+   "title_xhs": "表单客资别放太久，会过期",
+   "short_title": "别放太久",
+   "body": "投 F^B 表单广告，客户填完表单不一定都会走 W^A。人可能就躺在潜在客户中心里，表单记得把电话邮箱都加上，超过 90 天平台会从后往前删。",
+   "tags": [
+    "外贸",
+    "表单广告",
+    "F^B广告",
+    "客资",
+    "客户跟进",
+    "CRM",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "外贸早不是",
+   "什么风口了"
+  ],
+  "cover_emphasis": [
+   "什么风口了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸早不是",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "什么风口了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸早就不是风口了",
+   "title_xhs": "外贸早就不是风口了，劝你冷静",
+   "short_title": "早不是风口",
+   "body": "外贸早就不是什么风口了，等你听到的时候再进去，基本就是屠宰场。所有你能想到的机会，十年前人家就铺完了。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "割韭菜",
+    "外贸培训",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "外贸不是风口",
+   "别被割韭菜"
+  ],
+  "cover_emphasis": [
+   "别被割韭菜"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸不是风口",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别被割韭菜",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸不是风口，别被割韭菜",
+   "title_xhs": "外贸不是风口，别交智商税",
+   "short_title": "别割韭菜",
+   "body": "外贸早就不是什么风口了，等你听到的时候再进去，基本就是屠宰场。所有你能想到的机会，十年前人家就铺完了。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "割韭菜",
+    "外贸培训",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "想做外贸翻身",
+   "先看这条"
+  ],
+  "cover_emphasis": [
+   "先看这条"
+  ],
+  "topic_line_1": [
+   {
+    "text": "想做外贸翻身",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先看这条",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "想做外贸翻身，先看这条",
+   "title_xhs": "想做外贸翻身，先看这条再决定",
+   "short_title": "先看这条",
+   "body": "外贸早就不是什么风口了，等你听到的时候再进去，基本就是屠宰场。所有你能想到的机会，十年前人家就铺完了。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "割韭菜",
+    "外贸培训",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T3|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "外贸这行",
+   "没有红利"
+  ],
+  "cover_emphasis": [
+   "没有红利"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸这行",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "没有红利",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸这行早就没有红利了",
+   "title_xhs": "外贸这行，早就没有红利了",
+   "short_title": "没有红利",
+   "body": "外贸早就不是什么风口了，等你听到的时候再进去，基本就是屠宰场。所有你能想到的机会，十年前人家就铺完了。",
+   "tags": [
+    "外贸",
+    "劝退",
+    "外贸创业",
+    "外贸获客",
+    "割韭菜",
+    "外贸培训",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "副业"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "培训卖的是",
+   "一种可能性"
+  ],
+  "cover_emphasis": [
+   "一种可能性"
+  ],
+  "topic_line_1": [
+   {
+    "text": "培训卖的是",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "一种可能性",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "培训卖的就是一种可能",
+   "title_xhs": "培训卖的就是一种可能性",
+   "short_title": "一种可能",
+   "body": "我们这帮做外贸获客培训的，卖的其实就是一种可能性。所以我一直说别抱太大期待，能不能做起来还得看你自己。",
+   "tags": [
+    "外贸培训",
+    "外贸获客",
+    "报课",
+    "答疑",
+    "B端获客",
+    "外贸运营",
+    "外贸干货",
+    "出海",
+    "外贸创业",
+    "学习方法"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "培训卖的是",
+   "一种可能"
+  ],
+  "cover_emphasis": [
+   "一种可能"
+  ],
+  "topic_line_1": [
+   {
+    "text": "培训卖的是",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "一种可能",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "培训卖的是可能性，别抱太大期待",
+   "title_xhs": "培训卖的是可能性，别期待太高",
+   "short_title": "别期待太高",
+   "body": "我们这帮做外贸获客培训的，卖的其实就是一种可能性。所以我一直说别抱太大期待，能不能做起来还得看你自己。",
+   "tags": [
+    "外贸培训",
+    "外贸获客",
+    "报课",
+    "答疑",
+    "B端获客",
+    "外贸运营",
+    "外贸干货",
+    "出海",
+    "外贸创业",
+    "学习方法"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "报课之前",
+   "先摆正心态"
+  ],
+  "cover_emphasis": [
+   "先摆正心态"
+  ],
+  "topic_line_1": [
+   {
+    "text": "报课之前",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先摆正心态",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "报课之前先摆正心态",
+   "title_xhs": "报课之前，先摆正心态",
+   "short_title": "摆正心态",
+   "body": "我们这帮做外贸获客培训的，卖的其实就是一种可能性。所以我一直说别抱太大期待，能不能做起来还得看你自己。",
+   "tags": [
+    "外贸培训",
+    "外贸获客",
+    "报课",
+    "答疑",
+    "B端获客",
+    "外贸运营",
+    "外贸干货",
+    "出海",
+    "外贸创业",
+    "学习方法"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T4|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "报课别指望",
+   "一定拿结果"
+  ],
+  "cover_emphasis": [
+   "一定拿结果"
+  ],
+  "topic_line_1": [
+   {
+    "text": "报课别指望",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "一定拿结果",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "报课别指望一定拿结果",
+   "title_xhs": "报课别指望一定拿到结果",
+   "short_title": "别指望结果",
+   "body": "我们这帮做外贸获客培训的，卖的其实就是一种可能性。所以我一直说别抱太大期待，能不能做起来还得看你自己。",
+   "tags": [
+    "外贸培训",
+    "外贸获客",
+    "报课",
+    "答疑",
+    "B端获客",
+    "外贸运营",
+    "外贸干货",
+    "出海",
+    "外贸创业",
+    "学习方法"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "广告投中国",
+   "效果不太行"
+  ],
+  "cover_emphasis": [
+   "效果不太行"
+  ],
+  "topic_line_1": [
+   {
+    "text": "广告投中国",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "效果不太行",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "广告投中国，效果不太行",
+   "title_xhs": "广告投中国，效果真的不太行",
+   "short_title": "效果不太行",
+   "body": "广交会期间投周边五公里十公里，有学员反馈几乎没效果。因为真正在这边的老外本来就不多，人群样本太小。",
+   "tags": [
+    "外贸",
+    "F^B广告",
+    "广告投放",
+    "广交会",
+    "询盘",
+    "投放成本",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "投中国广告",
+   "效果很差"
+  ],
+  "cover_emphasis": [
+   "效果很差"
+  ],
+  "topic_line_1": [
+   {
+    "text": "投中国广告",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "效果很差",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "投中国广告效果很差",
+   "title_xhs": "投中国广告，效果很差",
+   "short_title": "效果很差",
+   "body": "广交会期间投周边五公里十公里，有学员反馈几乎没效果。因为真正在这边的老外本来就不多，人群样本太小。",
+   "tags": [
+    "外贸",
+    "F^B广告",
+    "广告投放",
+    "广交会",
+    "询盘",
+    "投放成本",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "广交会周边",
+   "投放没效果"
+  ],
+  "cover_emphasis": [
+   "投放没效果"
+  ],
+  "topic_line_1": [
+   {
+    "text": "广交会周边",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "投放没效果",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "广交会周边投放没效果",
+   "title_xhs": "广交会周边投放，几乎没效果",
+   "short_title": "几乎没效果",
+   "body": "广交会期间投周边五公里十公里，有学员反馈几乎没效果。因为真正在这边的老外本来就不多，人群样本太小。",
+   "tags": [
+    "外贸",
+    "F^B广告",
+    "广告投放",
+    "广交会",
+    "询盘",
+    "投放成本",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T5|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "投中国广告",
+   "基本白烧"
+  ],
+  "cover_emphasis": [
+   "基本白烧"
+  ],
+  "topic_line_1": [
+   {
+    "text": "投中国广告",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "基本白烧",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "投中国广告基本白烧",
+   "title_xhs": "投中国广告，基本是白烧钱",
+   "short_title": "基本白烧",
+   "body": "广交会期间投周边五公里十公里，有学员反馈几乎没效果。因为真正在这边的老外本来就不多，人群样本太小。",
+   "tags": [
+    "外贸",
+    "F^B广告",
+    "广告投放",
+    "广交会",
+    "询盘",
+    "投放成本",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T6|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "要通行密钥了",
+   "赶紧去绑"
+  ],
+  "cover_emphasis": [
+   "赶紧去绑"
+  ],
+  "topic_line_1": [
+   {
+    "text": "要通行密钥了",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "赶紧去绑",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "F^B 要通行密钥了，赶紧去绑",
+   "title_xhs": "F^B 要通行密钥了，十月底前绑好",
+   "short_title": "赶紧去绑",
+   "body": "F^B 十月 28 号之后要求所有账号都做通行密钥。我试着用 iPhone 绑定成功了，全程手机得开着梯子，不然过不去。",
+   "tags": [
+    "通行密钥",
+    "F^B",
+    "账号安全",
+    "指纹浏览器",
+    "登录验证",
+    "B端获客",
+    "外贸工具",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 25.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow",
+  "insert_image": {
+   "file": "G:\\0 视频未剪辑\\1023\\通行密钥.png",
+   "at_text": "截图",
+   "duration": 2.0
+  }
+ },
+ "T6|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "都要通行密钥",
+   "手把手教你"
+  ],
+  "cover_emphasis": [
+   "手把手教你"
+  ],
+  "topic_line_1": [
+   {
+    "text": "都要通行密钥",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "手把手教你",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "都要通行密钥了，手把手教你",
+   "title_xhs": "都要通行密钥了，手把手教你绑",
+   "short_title": "手把手教你",
+   "body": "F^B 十月 28 号之后要求所有账号都做通行密钥。我试着用 iPhone 绑定成功了，全程手机得开着梯子，不然过不去。",
+   "tags": [
+    "通行密钥",
+    "F^B",
+    "账号安全",
+    "指纹浏览器",
+    "登录验证",
+    "B端获客",
+    "外贸工具",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 25.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow",
+  "insert_image": {
+   "file": "G:\\0 视频未剪辑\\1023\\通行密钥.png",
+   "at_text": "截图",
+   "duration": 2.0
+  }
+ },
+ "T6|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "通行密钥",
+   "不绑就登不了"
+  ],
+  "cover_emphasis": [
+   "不绑就登不了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "通行密钥",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "不绑就登不了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "通行密钥不绑就登不了",
+   "title_xhs": "通行密钥不绑，可能就登不上",
+   "short_title": "不绑登不上",
+   "body": "F^B 十月 28 号之后要求所有账号都做通行密钥。我试着用 iPhone 绑定成功了，全程手机得开着梯子，不然过不去。",
+   "tags": [
+    "通行密钥",
+    "F^B",
+    "账号安全",
+    "指纹浏览器",
+    "登录验证",
+    "B端获客",
+    "外贸工具",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 25.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow",
+  "insert_image": {
+   "file": "G:\\0 视频未剪辑\\1023\\通行密钥.png",
+   "at_text": "截图",
+   "duration": 2.0
+  }
+ },
+ "T6|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "通行密钥",
+   "现在就得绑"
+  ],
+  "cover_emphasis": [
+   "现在就得绑"
+  ],
+  "topic_line_1": [
+   {
+    "text": "通行密钥",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "现在就得绑",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "通行密钥现在就得绑",
+   "title_xhs": "通行密钥，现在就得绑好",
+   "short_title": "现在就得绑",
+   "body": "F^B 十月 28 号之后要求所有账号都做通行密钥。我试着用 iPhone 绑定成功了，全程手机得开着梯子，不然过不去。",
+   "tags": [
+    "通行密钥",
+    "F^B",
+    "账号安全",
+    "指纹浏览器",
+    "登录验证",
+    "B端获客",
+    "外贸工具",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 25.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow",
+  "insert_image": {
+   "file": "G:\\0 视频未剪辑\\1023\\通行密钥.png",
+   "at_text": "截图",
+   "duration": 2.0
+  }
+ },
+ "T7|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "主页别绑进",
+   "资产管理"
+  ],
+  "cover_emphasis": [
+   "资产管理"
+  ],
+  "topic_line_1": [
+   {
+    "text": "主页别绑进",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "资产管理",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "主页别绑进资产管理",
+   "title_xhs": "主页别绑进资产管理，会卡死",
+   "short_title": "别绑进去",
+   "body": "公共主页和 INS 账号，别绑进 BM 里面。BM 一封，主页就拿不出来了，卡死在里面很麻烦。",
+   "tags": [
+    "公共主页",
+    "F^B",
+    "BM",
+    "账号安全",
+    "INS",
+    "W^A",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "主页别绑进",
+   "后台就对了"
+  ],
+  "cover_emphasis": [
+   "后台就对了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "主页别绑进",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "后台就对了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "主页别绑进后台就对了",
+   "title_xhs": "主页别绑进后台，不然卡死",
+   "short_title": "别绑后台",
+   "body": "公共主页和 INS 账号，别绑进 BM 里面。BM 一封，主页就拿不出来了，卡死在里面很麻烦。",
+   "tags": [
+    "公共主页",
+    "F^B",
+    "BM",
+    "账号安全",
+    "INS",
+    "W^A",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "绑错就被限",
+   "主页要外挂"
+  ],
+  "cover_emphasis": [
+   "主页要外挂"
+  ],
+  "topic_line_1": [
+   {
+    "text": "绑错就被限",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "主页要外挂",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "绑错就被限，主页要外挂",
+   "title_xhs": "绑错就被限，主页得挂外面",
+   "short_title": "主页要外挂",
+   "body": "公共主页和 INS 账号，别绑进 BM 里面。BM 一封，主页就拿不出来了，卡死在里面很麻烦。",
+   "tags": [
+    "公共主页",
+    "F^B",
+    "BM",
+    "账号安全",
+    "INS",
+    "W^A",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T7|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "主页绑定",
+   "想清楚再动"
+  ],
+  "cover_emphasis": [
+   "想清楚再动"
+  ],
+  "topic_line_1": [
+   {
+    "text": "主页绑定",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "想清楚再动",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "主页绑定想清楚再动",
+   "title_xhs": "主页绑定，想清楚再动手",
+   "short_title": "想清楚再动",
+   "body": "公共主页和 INS 账号，别绑进 BM 里面。BM 一封，主页就拿不出来了，卡死在里面很麻烦。",
+   "tags": [
+    "公共主页",
+    "F^B",
+    "BM",
+    "账号安全",
+    "INS",
+    "W^A",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "太干货了",
+   "只吸引同行"
+  ],
+  "cover_emphasis": [
+   "只吸引同行"
+  ],
+  "topic_line_1": [
+   {
+    "text": "太干货了",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "只吸引同行",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "太干货了，只吸引同行",
+   "title_xhs": "讲太干货，其实只吸引同行",
+   "short_title": "只吸引同行",
+   "body": "视频讲太干货，其实只吸引得到同行。短视频是做给算法看的，算法认了你，你的客户才可能刷到。",
+   "tags": [
+    "短视频",
+    "干货",
+    "算法",
+    "流量",
+    "外贸获客",
+    "粉丝群",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "讲太干货",
+   "只吸引同行"
+  ],
+  "cover_emphasis": [
+   "只吸引同行"
+  ],
+  "topic_line_1": [
+   {
+    "text": "讲太干货",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "只吸引同行",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "讲太干货只吸引同行",
+   "title_xhs": "讲太干货，只吸引得到同行",
+   "short_title": "太干货了",
+   "body": "视频讲太干货，其实只吸引得到同行。短视频是做给算法看的，算法认了你，你的客户才可能刷到。",
+   "tags": [
+    "短视频",
+    "干货",
+    "算法",
+    "流量",
+    "外贸获客",
+    "粉丝群",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "干货太多",
+   "客户反而跑"
+  ],
+  "cover_emphasis": [
+   "客户反而跑"
+  ],
+  "topic_line_1": [
+   {
+    "text": "干货太多",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "客户反而跑",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "干货太多，客户反而跑",
+   "title_xhs": "干货太多，客户反而看不下去",
+   "short_title": "客户反而跑",
+   "body": "视频讲太干货，其实只吸引得到同行。短视频是做给算法看的，算法认了你，你的客户才可能刷到。",
+   "tags": [
+    "短视频",
+    "干货",
+    "算法",
+    "流量",
+    "外贸获客",
+    "粉丝群",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ },
+ "T8|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板（本轮无配人像照）",
+  "cover_title": [
+   "短视频要",
+   "讲给算法听"
+  ],
+  "cover_emphasis": [
+   "讲给算法听"
+  ],
+  "topic_line_1": [
+   {
+    "text": "短视频要",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "讲给算法听",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "seo": "SEO",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "youtube": "油管",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "短视频要讲给算法听",
+   "title_xhs": "短视频其实要讲给算法听",
+   "short_title": "讲给算法听",
+   "body": "视频讲太干货，其实只吸引得到同行。短视频是做给算法看的，算法认了你，你的客户才可能刷到。",
+   "tags": [
+    "短视频",
+    "干货",
+    "算法",
+    "流量",
+    "外贸获客",
+    "粉丝群",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "外贸运营"
+   ]
+  },
+  "cover_at": 40.0,
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "subtitle_style": "B_stronger_shadow"
+ }
+}

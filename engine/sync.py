@@ -73,6 +73,12 @@ FILES = [
     '_1022_add_dahao.py',
     '_1022_make_mirror.py',
     '_1022_schedule.py',
+    # 2026-10-23：1023 批次（8 选题 × 4 账号）
+    '_1023_jobs.py',
+    '_1023_specs.json',
+    '_1023_specs_src.py',
+    '_1023_schedule.py',
+    '_1023_insert.py',
     '_0923_specs.json',
     '_0924_specs.json',
     '_0930_specs.json',
