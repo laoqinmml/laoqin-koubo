@@ -364,6 +364,20 @@ def cmd_build(a):
             # 2026-10-15：顶层 publishArgs.horizontalCover 只给抖音写（视频号已取消，见上）。
             if pk == 'douyin':
                 payload['publishArgs']['horizontalCover'] = form['horizontalCover']
+            # 2026-10-23 用户再次强调「以后视频号不要给横屏封面」→ 这里加**硬校验**，
+            # 任何路径只要让视频号带上横版封面，直接在 build 阶段报错，不允许静默写出。
+            if pk == 'sph':
+                bad_keys = []
+                if 'horizontalCover' in payload['publishArgs']:
+                    bad_keys.append('publishArgs.horizontalCover')
+                if 'horizontalCover' in af:
+                    bad_keys.append('accountForms[].horizontalCover')
+                cv = payload['publishArgs'].get('cover') or {}
+                if not (cv.get('width', 0) < cv.get('height', 1)):
+                    bad_keys.append('cover 不是竖版(%sx%s)' % (cv.get('width'), cv.get('height')))
+                if bad_keys:
+                    raise SystemExit(
+                        f"{j['key']} 视频号不允许横屏封面，但 payload 里出现了：{', '.join(bad_keys)}")
             fp = os.path.join(OUT, f"payload-{j['topic']}-{j['acct']}-{info['cli']}.json")
             io.open(fp, 'w', encoding='utf-8', newline='\n').write(
                 json.dumps(payload, ensure_ascii=False, indent=1))
