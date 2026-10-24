@@ -79,6 +79,7 @@ FILES = [
     '_1023_specs_src.py',
     '_1023_schedule.py',
     '_1023_insert.py',
+    '_1023_reschedule.py',
     '_0923_specs.json',
     '_0924_specs.json',
     '_0930_specs.json',
