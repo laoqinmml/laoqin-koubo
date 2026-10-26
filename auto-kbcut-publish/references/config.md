@@ -127,6 +127,19 @@
   重算定时 → 发布 → 拿新 publishId 后立刻去平台删旧 → 回填 `superseded_publishIds` →
   删完之前批次记录里必须留未闭环待办。**
 
+- **★★★ 2026-10-26：判重门禁已硬接进 `_0923_publish.py`，不再靠「记得跑」**（1023 又踩一次，72 组重复）
+  - `cmd_run(mode='publish')` 提交前**自动**跑 `_precheck_publish.py`，退出码非 0 **直接终止**，
+    日志留 `[门禁] ❌ … 已终止发布`；找不到门禁脚本则退出码 9，**拒绝无判重发布**。
+  - 换版重发/重排的**唯一正式通道**：`$env:DSH_SUPERSEDE='<旧tid1>,<旧tid2>'`（转发成 `--supersede`）。
+  - 逃生口 `DSH_ALLOW_DUPES=1` **只允许**在「用户明确同意 + 马上人工删旧」时用，事后批次记录必须留待办。
+  - 1023 复盘：重排时**手动清了 `_steps.json`**（等于把本地去重门也关了）又**没跑门禁** →
+    旧排期照发。根因不是平台，是**两道门都只是「可选择跑」**。
+- **`publish delete` 能力边界（2026-10-26 实测）**
+  - 抖音 / 小红书 / B站 / 快手 / YouTube 的**待发**任务可删：
+    `yxer publish delete from-record <tid> --index 1` 返回 `ok:true`，任务变 `fail`，到点不再发；
+  - **视频号删不掉**（调用失败，任务仍是 success 且在队列）→ 只能去蚁小二 UI 手删；
+  - 已发布作品也能删（DELETE `/tasks/<id>/publish`），幽灵任务除外（403）。
+
 ## 发布结果检查与提醒（2026-09-09 确认）
 
 - 正式 `publish` 拿到任务 ID 后，必须用 `yxer query records` / `yxer query details <task_set_id>` 回查任务状态，不能只看 CLI 提交成功。

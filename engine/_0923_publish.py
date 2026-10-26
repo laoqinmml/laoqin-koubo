@@ -599,6 +599,38 @@ def cmd_run(a, mode):
         log.flush()
 
     say(f'===== mode={mode} 任务 {len(mf)} =====')
+    # ── 2026-10-26：判重门禁**硬接进引擎**，不再靠「记得手跑」 ──────────────
+    # 背景：1023 重排时我手动清了 _steps.json 里的记录绕过本地去重门，没跑
+    # `_precheck_publish.py`，结果旧排期照发 → 72 组重复。那道门 10-12 就写好了，
+    # 规则也说「不是 0 就不准 publish」，问题在**没人强制**。现在强制。
+    if mode == 'publish' and os.environ.get('DSH_ALLOW_DUPES') != '1':
+        gate = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            'laoqin-koubo', 'auto-kbcut-publish', 'scripts', '_precheck_publish.py')
+        if not os.path.exists(gate):
+            say(f'   [门禁] !! 找不到 {gate}，拒绝在无判重门禁的情况下发布')
+            log.close()
+            raise SystemExit(9)
+        say('   [门禁] 跑判重检查 _precheck_publish.py …')
+        gargs = [sys.executable, gate, '--batch', BATCH, '--steps', STEPS]
+        # 换版重发/重排的**正式通道**：把旧 taskSetId 声明作废，门禁才会放行。
+        # 例：$env:DSH_SUPERSEDE='<旧tid1>,<旧tid2>'
+        _sup = [x for x in (os.environ.get('DSH_SUPERSEDE') or '').split(',') if x.strip()]
+        for _s in _sup:
+            gargs += ['--supersede', _s.strip()]
+        if _sup:
+            say('   [门禁] 已声明 %d 个旧任务作废（DSH_SUPERSEDE）' % len(_sup))
+        gr = subprocess.run(gargs,
+                            capture_output=True, text=True, encoding='utf-8', errors='replace')
+        if gr.returncode != 0:
+            tail = (gr.stdout or '')[-1200:]
+            say(f'   [门禁] ❌ 判重未通过（退出码 {gr.returncode}）→ 已终止发布')
+            for ln in tail.splitlines()[-12:]:
+                say('        ' + ln)
+            say('        确认要重发，请先把旧任务删掉；只有在你确认会人工删旧时，'
+                '才可临时用 DSH_ALLOW_DUPES=1 跳过。')
+            log.close()
+            raise SystemExit(gr.returncode)
+        say('   [门禁] ✓ 判重通过')
     if mode in ('publish', 'dry'):
         # 2026-10-15：账号 ID 实测放在最前面 —— 本地 validate/dry 查不出「ID 不在实时列表」，
         # 只有真正提交时平台才拒，所以必须在提交之前拦下来。
