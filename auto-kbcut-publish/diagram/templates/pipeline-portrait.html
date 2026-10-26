@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Pipeline diagram — portrait</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "TitleSans";
+        src: url("fonts/NotoSansSC-VF.ttf");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "FounderBody";
+        src: url("fonts/ChillDuanHeiSongBold.otf");
+        font-weight: 700;
+        font-display: block;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      :root {
+        --accent: #e4502a;
+        --line: #d65a33;
+        --bg: #f2efe9;
+        --ink: #14171c;
+        --card: #1c2331;
+        --muted: #8a8f98;
+      }
+
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: var(--bg);
+        font-family: "TitleSans", "FounderBody", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .title { position: absolute; left: 90px; top: 120px; width: 900px; }
+      .kicker {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 8px;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      #titleText {
+        margin-top: 20px;
+        font-family: "FounderBody", "TitleSans", sans-serif;
+        font-size: 64px;
+        line-height: 1.12;
+        letter-spacing: -0.5px;
+        color: var(--ink);
+      }
+      .rule {
+        width: 120px;
+        height: 4px;
+        margin-top: 26px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+
+      .item { position: absolute; left: 90px; width: 900px; height: 150px; }
+      .card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 150px;
+        height: 150px;
+        border-radius: 34px;
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 16px 36px rgba(20, 23, 28, 0.14);
+      }
+      .card .num {
+        position: absolute;
+        top: 14px;
+        left: 20px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.42);
+      }
+      .card .abbr {
+        font-size: 60px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: #ffffff;
+      }
+      .card.accent { background: var(--accent); }
+      .card.accent .num { color: rgba(255, 255, 255, 0.62); }
+
+      .copy { position: absolute; left: 200px; top: 0; width: 700px; }
+      .copy .label {
+        font-family: "FounderBody", "TitleSans", sans-serif;
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.3px;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .copy .sub {
+        margin-top: 14px;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      .connector {
+        position: absolute;
+        left: 163px;
+        width: 3px;
+        background: var(--line);
+        transform-origin: top center;
+      }
+
+      .play {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card.end { padding-bottom: 14px; }
+      .play svg { display: block; margin-left: 4px; }
+      .bar {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        height: 5px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.16);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 3px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div class="title">
+        <div class="kicker" id="kicker"></div>
+        <h1 id="titleText"></h1>
+        <div class="rule"></div>
+      </div>
+      <div id="flow"></div>
+    </div>
+
+    <script>
+      const DIAGRAM = __DIAGRAM_JSON__;
+    </script>
+    <script>
+      const LEFT = 90;
+      const TOP = 440;
+      const ROW = 240;
+      const CARD = 150;
+
+      const root = document.getElementById("root");
+      if (DIAGRAM.transparent) {
+        document.documentElement.style.background = "transparent";
+        document.body.style.background = "transparent";
+        root.style.background = "transparent";
+      }
+      if (DIAGRAM.accent) root.style.setProperty("--accent", DIAGRAM.accent);
+      if (DIAGRAM.accent) root.style.setProperty("--line", DIAGRAM.line || DIAGRAM.accent);
+      if (DIAGRAM.background) root.style.setProperty("--bg", DIAGRAM.background);
+
+      document.getElementById("kicker").textContent = DIAGRAM.kicker || "";
+      const titleEl = document.getElementById("titleText");
+      titleEl.textContent = DIAGRAM.title || "";
+      if (!DIAGRAM.title) {
+        titleEl.style.display = "none";
+        document.querySelector(".rule").style.display = "none";
+      }
+      if (!DIAGRAM.kicker) document.getElementById("kicker").style.display = "none";
+
+      const esc = (s) =>
+        String(s ?? "").replace(/[&<>"]/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;",
+        }[c]));
+
+      const steps = DIAGRAM.steps || [];
+      const items = steps.map((s) => ({ ...s, isEnd: false }));
+      if (DIAGRAM.end) items.push({ ...DIAGRAM.end, isEnd: true });
+
+      const flow = document.getElementById("flow");
+      const itemEls = [];
+
+      items.forEach((it, i) => {
+        const y = TOP + i * ROW;
+        const el = document.createElement("div");
+        el.className = "item";
+        el.dataset.i = i;
+        el.style.top = y + "px";
+
+        const isAccent = !it.isEnd && (it.accent ?? (i === steps.length - 1));
+        const cardInner = it.isEnd
+          ? '<div class="play"><svg width="18" height="22" viewBox="0 0 20 24" fill="none">' +
+            '<path d="M20 12L0 24V0L20 12Z" fill="#14171C"/></svg></div>' +
+            '<div class="bar"><i></i></div>'
+          : '<span class="num">' + esc(it.num) + "</span>" +
+            '<span class="abbr">' + esc(it.abbr) + "</span>";
+
+        el.innerHTML =
+          '<div class="card' + (isAccent ? " accent" : "") + (it.isEnd ? " end" : "") + '">' + cardInner + "</div>" +
+          '<div class="copy">' +
+          '<div class="label">' + esc(it.name) + "</div>" +
+          (it.sub ? '<div class="sub">' + esc(it.sub) + "</div>" : "") +
+          "</div>";
+        flow.appendChild(el);
+        itemEls.push(el);
+
+        if (i < items.length - 1) {
+          const c = document.createElement("div");
+          c.className = "connector";
+          c.dataset.i = i;
+          c.style.top = y + CARD + 10 + "px";
+          c.style.height = ROW - CARD - 20 + "px";
+          flow.appendChild(c);
+        }
+      });
+
+      // ---------------- 时间轴 ----------------
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set([".kicker", "#titleText"], { opacity: 0, y: 16 });
+      gsap.set(".rule", { opacity: 0, scaleX: 0 });
+      gsap.set(".item", { opacity: 0, y: 20 });
+      gsap.set(".connector", { scaleY: 0 });
+      gsap.set(".bar i", { scaleX: 0 });
+      gsap.set(".play", { scale: 1 });
+
+      tl.to(".kicker", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.15)
+        .to("#titleText", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25)
+        .to(".rule", { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.55);
+
+      const START = 0.9;
+      const STEP = 0.5;
+      itemEls.forEach((el, i) => {
+        const t = START + i * STEP;
+        if (i > 0) {
+          tl.to('.connector[data-i="' + (i - 1) + '"]',
+            { scaleY: 1, duration: 0.32, ease: "power2.inOut" }, t - 0.24);
+        }
+        tl.to(el, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t);
+      });
+
+      const tEnd = START + (itemEls.length - 1) * STEP;
+      if (DIAGRAM.end) {
+        tl.to(".item:last-child .play", {
+          scale: 1.08, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1,
+        }, tEnd + 0.55)
+          .to(".item:last-child .bar i", { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, tEnd + 0.6);
+      }
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

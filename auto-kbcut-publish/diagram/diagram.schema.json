@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KB Cut diagram spec",
+  "type": "object",
+  "required": ["steps"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "type": "string", "enum": ["pipeline"], "default": "pipeline" },
+    "aspect": { "type": "string", "enum": ["16:9", "9:16"], "default": "16:9" },
+    "title": { "type": "string", "maxLength": 24 },
+    "kicker": { "type": "string", "maxLength": 24 },
+    "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "background": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "transparent": { "type": "boolean", "default": false },
+    "slug": { "type": "string" },
+    "duration": { "type": "number", "minimum": 3, "maximum": 20 },
+    "steps": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "num": { "type": "string", "maxLength": 4 },
+          "abbr": { "type": "string", "maxLength": 4 },
+          "name": { "type": "string", "maxLength": 18 },
+          "sub": { "type": "string", "maxLength": 24 },
+          "accent": { "type": "boolean" }
+        }
+      }
+    },
+    "end": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 8 },
+        "sub": { "type": "string", "maxLength": 24 }
+      }
+    }
+  }
+}

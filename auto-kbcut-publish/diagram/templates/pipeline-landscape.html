@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Pipeline diagram — landscape</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "TitleSans";
+        src: url("fonts/NotoSansSC-VF.ttf");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "FounderBody";
+        src: url("fonts/ChillDuanHeiSongBold.otf");
+        font-weight: 700;
+        font-display: block;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      :root {
+        --accent: #e4502a;
+        --line: #d65a33;
+        --bg: #f2efe9;
+        --ink: #14171c;
+        --card: #1c2331;
+        --muted: #8a8f98;
+      }
+
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: var(--bg);
+        font-family: "TitleSans", "FounderBody", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .title { position: absolute; left: 120px; top: 104px; }
+      .kicker {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 9px;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      #titleText {
+        margin-top: 20px;
+        font-family: "FounderBody", "TitleSans", sans-serif;
+        font-size: 56px;
+        line-height: 1.08;
+        letter-spacing: -0.5px;
+        color: var(--ink);
+      }
+      .rule {
+        width: 132px;
+        height: 4px;
+        margin-top: 26px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+
+      .incoming,
+      .connector {
+        position: absolute;
+        top: 473px;
+        height: 3px;
+        background: var(--line);
+        transform-origin: left center;
+      }
+      .incoming { left: 0; }
+
+      .item { position: absolute; top: 400px; text-align: center; }
+      .card {
+        position: relative;
+        width: 100%;
+        height: 150px;
+        border-radius: 34px;
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 18px 40px rgba(20, 23, 28, 0.14);
+      }
+      .card .num {
+        position: absolute;
+        top: 15px;
+        left: 21px;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.42);
+      }
+      .card .abbr {
+        font-size: 62px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: #ffffff;
+      }
+      .card.accent { background: var(--accent); }
+      .card.accent .num { color: rgba(255, 255, 255, 0.62); }
+
+      .item .label {
+        margin-top: 26px;
+        font-family: "FounderBody", "TitleSans", sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .item .sub {
+        margin-top: 10px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 2.6px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      /* 终点卡：播放键 + 进度条 */
+      .card.end {
+        height: 170px;
+        border-radius: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 16px;
+        box-shadow: 0 18px 40px rgba(20, 23, 28, 0.16);
+      }
+      .play {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .play svg { display: block; margin-left: 4px; }
+      .bar {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        bottom: 24px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.16);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 3px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+      .item.is-end { top: 390px; }
+      .item.is-end .label { margin-top: 16px; font-size: 42px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="title">
+        <div class="kicker" id="kicker"></div>
+        <h1 id="titleText"></h1>
+        <div class="rule"></div>
+      </div>
+      <div class="incoming" id="incoming"></div>
+      <div id="flow"></div>
+    </div>
+
+    <script>
+      const DIAGRAM = __DIAGRAM_JSON__;
+    </script>
+    <script>
+      const W = 1920;
+      const CARD = 150;
+      const END_W = 300;
+      const GAP_X = 150;
+
+      const root = document.getElementById("root");
+      if (DIAGRAM.transparent) {
+        document.documentElement.style.background = "transparent";
+        document.body.style.background = "transparent";
+        root.style.background = "transparent";
+      }
+      if (DIAGRAM.accent) root.style.setProperty("--accent", DIAGRAM.accent);
+      if (DIAGRAM.accent) root.style.setProperty("--line", DIAGRAM.line || DIAGRAM.accent);
+      if (DIAGRAM.background) root.style.setProperty("--bg", DIAGRAM.background);
+
+      document.getElementById("kicker").textContent = DIAGRAM.kicker || "";
+      const titleEl = document.getElementById("titleText");
+      titleEl.textContent = DIAGRAM.title || "";
+      if (!DIAGRAM.title) {
+        titleEl.style.display = "none";
+        document.querySelector(".rule").style.display = "none";
+      }
+      if (!DIAGRAM.kicker) document.getElementById("kicker").style.display = "none";
+
+      const esc = (s) =>
+        String(s ?? "").replace(/[&<>"]/g, (c) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;",
+        }[c]));
+
+      // 名字越长字号越小，避免两张卡的标题撞在一起
+      const labelSize = (name) => {
+        const n = String(name || "").length;
+        if (n <= 6) return 38;
+        if (n <= 10) return 31;
+        return 25;
+      };
+
+      const steps = DIAGRAM.steps || [];
+      const items = steps.map((s) => ({ ...s, isEnd: false }));
+      if (DIAGRAM.end) items.push({ ...DIAGRAM.end, isEnd: true });
+
+      const widths = items.map((it) => (it.isEnd ? END_W : CARD));
+      const total = widths.reduce((a, b) => a + b, 0) + GAP_X * (items.length - 1);
+      let x = (W - total) / 2;
+      const startX = x;
+
+      const flow = document.getElementById("flow");
+      const incoming = document.getElementById("incoming");
+      if (startX > 24) {
+        incoming.style.width = startX + "px";
+      } else {
+        incoming.style.display = "none";
+      }
+
+      const itemEls = [];
+      items.forEach((it, i) => {
+        const w = widths[i];
+        const el = document.createElement("div");
+        el.className = "item" + (it.isEnd ? " is-end" : "");
+        el.dataset.i = i;
+        el.style.left = x + "px";
+        el.style.width = w + "px";
+
+        if (it.isEnd) {
+          el.innerHTML =
+            '<div class="card end">' +
+            '<div class="play"><svg width="20" height="24" viewBox="0 0 20 24" fill="none">' +
+            '<path d="M20 12L0 24V0L20 12Z" fill="#14171C"/></svg></div>' +
+            '<div class="bar"><i></i></div>' +
+            "</div>" +
+            '<div class="label">' + esc(it.name) + "</div>" +
+            (it.sub ? '<div class="sub">' + esc(it.sub) + "</div>" : "");
+        } else {
+          // 没标 accent 时，默认把最后一步标成强调色
+          const isAccent = it.accent ?? (i === steps.length - 1);
+          el.innerHTML =
+            '<div class="card' + (isAccent ? " accent" : "") + '">' +
+            '<span class="num">' + esc(it.num) + "</span>" +
+            '<span class="abbr">' + esc(it.abbr) + "</span>" +
+            "</div>" +
+            '<div class="label" style="font-size:' + labelSize(it.name) + 'px">' + esc(it.name) + "</div>" +
+            (it.sub ? '<div class="sub">' + esc(it.sub) + "</div>" : "");
+        }
+        flow.appendChild(el);
+        itemEls.push(el);
+
+        x += w;
+        if (i < items.length - 1) {
+          const c = document.createElement("div");
+          c.className = "connector";
+          c.dataset.i = i;
+          c.style.left = x + "px";
+          c.style.width = GAP_X + "px";
+          flow.appendChild(c);
+          x += GAP_X;
+        }
+      });
+
+      // ---------------- 时间轴 ----------------
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set([".kicker", "#titleText"], { opacity: 0, y: 16 });
+      gsap.set(".rule", { opacity: 0, scaleX: 0 });
+      gsap.set(".item", { opacity: 0, y: 24, scale: 0.96 });
+      gsap.set(".connector, #incoming", { scaleX: 0 });
+      gsap.set(".bar i", { scaleX: 0 });
+      gsap.set(".play", { scale: 1 });
+
+      tl.to(".kicker", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.15)
+        .to("#titleText", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25)
+        .to(".rule", { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.55)
+        .to("#incoming", { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.75);
+
+      const START = 0.95;
+      const STEP = 0.5;
+      itemEls.forEach((el, i) => {
+        const t = START + i * STEP;
+        if (i > 0) {
+          tl.to('.connector[data-i="' + (i - 1) + '"]',
+            { scaleX: 1, duration: 0.32, ease: "power2.inOut" }, t - 0.24);
+        }
+        tl.to(el, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, t);
+      });
+
+      const tEnd = START + (itemEls.length - 1) * STEP;
+      if (DIAGRAM.end) {
+        tl.to(".is-end .play", {
+          scale: 1.08, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1,
+        }, tEnd + 0.55)
+          .to(".is-end .bar i", { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, tEnd + 0.6);
+      }
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "kind": "pipeline",
+  "slug": "pipeline-5",
+  "aspect": "16:9",
+  "kicker": "The Pipeline",
+  "title": "五个环节，一条流水线",
+  "accent": "#E4502A",
+  "steps": [
+    { "num": "02", "abbr": "Wh", "name": "Whisper", "sub": "Transcribe" },
+    { "num": "03", "abbr": "Vu", "name": "video-use", "sub": "Rough cut" },
+    { "num": "04", "abbr": "Sc", "name": "shotcraft", "sub": "Package" },
+    { "num": "05", "abbr": "Rm", "name": "Remotion", "sub": "Render", "accent": true }
+  ],
+  "end": { "name": "成片", "sub": "Final cut" }
+}

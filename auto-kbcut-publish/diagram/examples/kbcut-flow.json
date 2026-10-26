@@ -1,0 +1,14 @@
+{
+  "kind": "pipeline",
+  "slug": "kbcut-flow",
+  "aspect": "9:16",
+  "kicker": "KB Cut",
+  "title": "一条口播片的三个环节",
+  "accent": "#E4502A",
+  "steps": [
+    { "num": "01", "abbr": "转", "name": "火山转写", "sub": "Word-level timing" },
+    { "num": "02", "abbr": "剪", "name": "去气口 · 剪废话", "sub": "Rough cut" },
+    { "num": "03", "abbr": "包", "name": "HyperFrames 包装", "sub": "Package", "accent": true }
+  ],
+  "end": { "name": "成片", "sub": "Final cut" }
+}

@@ -4,3 +4,8 @@
 node_modules/
 __pycache__/
 .DS_Store
+
+# 动效示意图的生成物：只提交模板与示例，不提交渲染中间件
+auto-kbcut-publish/diagram/out/
+auto-kbcut-publish/diagram/**/build/
+auto-kbcut-publish/diagram/**/preview/

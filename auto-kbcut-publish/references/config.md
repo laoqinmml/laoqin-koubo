@@ -1484,3 +1484,36 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 - 哔哩哔哩 / YouTube 两个字段都填 16:9（横屏平台）。
 - 发布前核对：`yxer query records --limit 80 --json` 里每条任务的 `coverUrl` 文件名应含 **`_3-4_`（抖音 / 小红书 / 视频号 / 快手）**或 `_16-9_`（哔哩哔哩 / YouTube）；对不上就重发。脚本 `E:\DSH\自动剪辑DS\_covcheck.py [平台]` 可直接列出。
 
+## 动效示意图（2026-10-26 新增）
+
+### 启动必问
+
+每次任务开头先问用户「这次要不要带动效示意图」：
+
+1. 不要（`motion_graphics: none`）
+2. 片中插片（`insert`，全屏 3–8 秒，旁白继续）
+3. 片内叠加（`overlay`，输出透明卡片 webm，人工/后期叠在画面上，当前不做自动定位）
+
+触发语已说明时不重复问；未确认不得开剪。**这是全自动模式唯一例外。**
+
+### 目录与命令
+
+- 工具：`laoqin-koubo/auto-kbcut-publish/diagram/`
+- 字段：`diagram/diagram.schema.json`；示例：`diagram/examples/*.json`
+- 出快照：`node .../diagram/make-diagram.cjs --spec <项目>/工作文件/diagram.json --preview`
+- 渲染：`node .../diagram/make-diagram.cjs --spec ... --out <项目>/工作文件/diagram/<slug>`
+- 插入：`node .../diagram/make-diagram.cjs --spec ... --insert-into <raw.mp4> --at <秒> --output <...>`
+
+### 规则
+
+- 每条最多 2 张；单张 3–8 秒；插入点在句末，且不早于第 3 秒（hook 区）。
+- 插入必须在 4 Mbps 压缩之前（raw → 插入 → 压缩），否则二次压缩会糊掉细线小字。
+- 只画流程 / 对比 / 清单 / 三步法；不搬整段文案；4 Mbps 下禁止 1px 细线、浅灰小字、细描边。
+- 9:16 底部留 19% 平台安全区；全屏插片期间字幕被盖住，口播必须自洽。
+- 渲染走 HyperFrames；透明模式输出 webm（alpha），最终仍要合成进 mp4 再交付。
+
+### 已知限制
+
+- 目前只有 `pipeline` 模板（横向 16:9 / 纵向 9:16）；对比图、清单图需新增模板。
+- 字体依赖 founder-interview 预设；换风格要同时换模板里的 `@font-face`。
+- 尚未接进 `_0923_batch.py` 的 stage；当前按「渲染后、压缩前」由 Agent 调用。
