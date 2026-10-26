@@ -30,6 +30,7 @@
 """
 import argparse
 import glob
+import hashlib
 import io
 import json
 import os
@@ -60,6 +61,7 @@ BROKER = os.path.join(DS, '_render_broker.py')
 SEMANTIC = os.path.join(DS, '_0921_srt_semantic.py')
 QC = os.path.join(DS, '_0921_qc_srt.py')
 PRECHECK = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\scripts\precheck.cjs')
+MOTION = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\motion\make-motion.cjs')
 ENV = r'C:\Users\NBAMA\Documents\自动剪辑\.env'
 
 TERMS = {'skill': 'Skill', 'github': 'GitHub', 'ai': 'AI', 'api': 'API',
@@ -417,6 +419,7 @@ def stage_init(j):
         'template_source': os.path.join(STYLE, 'founder-interview', template_name),
         'template_copy': os.path.join(W, 'template.html'),
         'packaging_mode': packaging,
+        'motion_graphics': str(s.get('motion_graphics') or 'none').lower(),
         'cover_source': os.path.join(STYLE, 'founder-interview-dark', 'cover.html'),
         'cover_template_source': os.path.join(STYLE, 'founder-interview-dark', 'cover.html'),
         'cover_copy': os.path.join(W, 'cover.html'),
@@ -758,6 +761,59 @@ def stage_qc(j):
     keep = [l for l in (r.stdout or '').splitlines()
             if any(k in l for k in ('偏置', '判定', '行首虚词', '切词', '超长', '孤行', '差异大'))]
     print(f"  {j['key']}: " + ' | '.join(x.strip() for x in keep))
+
+
+def _file_md5(p):
+    h = hashlib.md5()
+    with open(p, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def stage_motion(j):
+    """把 motion_plan.json 里的示意图合成进口播优化版（包装前）。
+
+    字幕由包装层最后叠加，所以图先进入底图，字幕会自然压在图上面、不消失。
+    原片备份为 `_口播优化版_无图.mp4`；重跑本阶段时始终从备份重建，避免二次叠图。
+    重剪后 `口播优化版` 的哈希会变，此时自动刷新备份，不会把旧的无图版当新底图。
+    """
+    W = work_dir(j)
+    plan = os.path.join(W, 'motion_plan.json')
+    src = os.path.join(W, f"{j['stem']}_口播优化版.mp4")
+    backup = os.path.join(W, f"{j['stem']}_口播优化版_无图.mp4")
+    marker = os.path.join(W, f"{j['stem']}_motion.done.json")
+    if not os.path.exists(plan):
+        print(f"  {j['key']}: 无 motion_plan.json，跳过")
+        return
+    if not os.path.exists(src):
+        raise SystemExit(f"缺口播优化版：{src}")
+    # 老项目的 frame.md 是初始化时的旧副本，缺 DIAGRAM_WINDOWS_JSON；
+    # 跑示意图前刷新成当前预设，package 才能通过占位符契约。
+    shutil.copyfile(os.path.join(STYLE, 'founder-interview', 'frame.md'),
+                    os.path.join(W, 'frame.md'))
+
+    already = False
+    if os.path.exists(marker):
+        try:
+            with io.open(marker, encoding='utf-8') as f:
+                already = json.load(f).get('output_md5') == _file_md5(src)
+        except Exception:
+            already = False
+    if not already:
+        shutil.copyfile(src, backup)
+    out = os.path.join(W, f"{j['stem']}_口播优化版_带图.mp4")
+    r = run(['node', MOTION,
+             '--plan', plan,
+             '--base', backup,
+             '--out', out,
+             '--choices', os.path.join(W, 'input_choices.json')])
+    if r.returncode:
+        raise SystemExit(f"示意图合成失败：{j['key']}")
+    os.replace(out, src)
+    with io.open(marker, 'w', encoding='utf-8') as f:
+        json.dump({'output_md5': _file_md5(src), 'plan': plan}, f, ensure_ascii=False)
+    print(f"  {j['key']}: 示意图已合成（{os.path.getsize(src) // 1024 // 1024} MB）")
 
 
 def stage_package(j):
@@ -1354,7 +1410,8 @@ def stage_accounts(j):
 STAGES = {
     'gaps': stage_gaps, 'stutters': stage_stutters,
     'init': stage_init, 'recut': stage_recut, 'audit': stage_audit,
-    'wordfix': stage_wordfix, 'srt': stage_srt, 'qc': stage_qc, 'package': stage_package,
+    'wordfix': stage_wordfix, 'srt': stage_srt, 'qc': stage_qc,
+    'motion': stage_motion, 'package': stage_package,
     'covers': stage_covers, 'preview': stage_preview, 'render': stage_render,
     'bgm': stage_bgm,
     'postcheck': stage_postcheck, 'materials': stage_materials, 'rename': stage_rename,

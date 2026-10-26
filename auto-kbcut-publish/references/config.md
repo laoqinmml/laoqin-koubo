@@ -1484,45 +1484,49 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 - 哔哩哔哩 / YouTube 两个字段都填 16:9（横屏平台）。
 - 发布前核对：`yxer query records --limit 80 --json` 里每条任务的 `coverUrl` 文件名应含 **`_3-4_`（抖音 / 小红书 / 视频号 / 快手）**或 `_16-9_`（哔哩哔哩 / YouTube）；对不上就重发。脚本 `E:\DSH\自动剪辑DS\_covcheck.py [平台]` 可直接列出。
 
-## 动效版与动效示意图（2026-10-26 新增）
+## 随片示意图（2026-10-26 重做）
 
-### 启动必问：先选版本，再选示意图
+### 启动必问
 
-每次任务开头先问用户「这次要哪个版本」：
+每次任务开头先问用户：
 
-1. 静态版（`packaging_mode: static`，现状）
-2. 动效版（`packaging_mode: motion`：字幕逐行上浮、标题错开、黄线画出、身份栏姓名/资历错开）
-3. 动效版 + 示意图（`packaging_mode: motion` + `motion_graphics: insert`）
+1. 不要（`motion_graphics: none`）
+2. 要（`auto`，推荐）：按内容挑 1–2 处，3–8 秒动效示意图；**字幕不动**
 
 触发语已说明时不重复问；未确认不得开剪。**这是全自动模式唯一例外。**
 
-### 动效版实现
+### 分层原则
 
-- 模板：`kbcut-style/assets/frame-presets/founder-interview/template-motion.html`，与 `template.html` 同占位符、同版面、同字体，只改 GSAP 进场。
-- spec：每条写 `"packaging_mode": "motion"`；`_0923_batch.py` init 复制动效模板，并写入 `input_choices.packaging_mode`。
-- `make-package.cjs` 读到 `packaging_mode=motion` 自动切换模板，摘要打印「包装模式 动效版」，`build-report.json` 记 `packaging_mode`。
-- 已有项目补出成片：`make-package.cjs ... --template "<kbcut-style>/assets/frame-presets/founder-interview/template-motion.html"`。
-- 动效规则：字幕 220ms 逐行上浮（行间 60ms）、标题两行错开 + 黄线 340ms 画出、身份栏 70ms 错开；不循环、不加转场/滤镜，人物画面不动。
+```
+底图（含示意图） → 话题锁 / 身份栏（窗口内让位） → 字幕（最后叠，永不动）
+```
 
-### 示意图（仅版本 3）
+所以示意图必须在**包装前**合成进底图；包装后插会盖住字幕和标题。
 
-- 工具：`laoqin-koubo/auto-kbcut-publish/diagram/`
-- 字段：`diagram/diagram.schema.json`；示例：`diagram/examples/*.json`
-- 出快照：`node .../diagram/make-diagram.cjs --spec <项目>/工作文件/diagram.json --preview`
-- 渲染：`node .../diagram/make-diagram.cjs --spec ... --out <项目>/工作文件/diagram/<slug>`
-- 插入：`node .../diagram/make-diagram.cjs --spec ... --insert-into <raw.mp4> --at <秒> --output <...>`
+### 实现
 
-### 示意图规则
+- 候选：`node auto-kbcut-publish/motion/plan-motion.cjs --srt <srt> --max 2` → `motion_candidates.json`（只筛时刻，不写文案）。
+- 编导：写 `<项目>/工作文件/motion_plan.json`，每条含 `at` / `duration` / `source_line` / `reason` / `spec`。
+- 合成：`node auto-kbcut-publish/motion/make-motion.cjs --plan <plan> --base <口播优化版.mp4> --out <带图.mp4> --choices <input_choices.json>`。它会逐张渲染、按 PTS 平移、顺序 overlay，并把 `diagram_windows` 写回 choices。
+- 引擎：`_0923_batch.py --stage motion`（自动备份 `_口播优化版_无图.mp4`，重跑从备份重建）→ `--stage package`。
+- 包装：模板读 `diagram_windows`，窗口内隐藏话题锁/身份栏并显示字幕暗底；字幕保持不动。
 
-- 每条最多 2 张；单张 3–8 秒；插入点在句末，且不早于第 3 秒（hook 区）。
-- 插入必须在 4 Mbps 压缩之前（raw → 插入 → 压缩），否则二次压缩会糊掉细线小字。
-- 只画流程 / 对比 / 清单 / 三步法；不搬整段文案；4 Mbps 下禁止 1px 细线、浅灰小字、细描边。
-- 9:16 底部留 19% 平台安全区；全屏插片期间字幕被盖住，口播必须自洽。
-- 渲染走 HyperFrames；透明模式输出 webm（alpha），最终仍要合成进 mp4 再交付。
+### 图型
+
+- `pipeline`：流程 / 步骤，2–6 步；`stepGap` 可把落卡对齐到每个重音（默认 0.5s）。
+- `contrast`：左右对比，两个大数字/标签。
+- `list`：清单（模板待补）。
+
+### 规则
+
+- 每条 1–2 张，单张 3–8 秒，起点不早于第 3 秒，落在句子边界。
+- 图的内容必须和正在说的那句对得上；文案自己提炼，不搬整句字幕。
+- 浅色图必须让字幕暗底生效；出片前抽帧确认「图 + 字幕同时可见」且字幕可读。
+- 4 Mbps 交付档下禁止 1px 细线、浅灰小字、细描边。
 
 ### 已知限制
 
-- 目前只有 `pipeline` 模板（横向 16:9 / 纵向 9:16）；对比图、清单图需新增模板。
-- 动效模板只做了 founder-interview 一套；换风格要同时补 `template-motion.html`。
-- `template-motion.html` 是 `template.html` 的完整副本（只改 GSAP 与一条关键词下划线）。改静态版的版面、字体、占位符时，必须同步动效版，否则两版会漂移。
-- 示意图尚未接进 `_0923_batch.py` 的 stage；当前按「渲染后、压缩前」由 Agent 调用。
+- `list` 模板未做；竖屏 `contrast` 未做（竖屏 `pipeline` 可用）。
+- 新增图型要同时加模板和 `make-diagram.cjs` 的 `kind` 分支。
+- `motion` stage 串行渲染；批量时建议像 render 一样拆 4 组并行。
+- 上一版的 `template-motion.html`（字幕动效）保留在预设里，但**不再作为动效版本入口**；字幕动画不做。

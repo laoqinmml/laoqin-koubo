@@ -112,6 +112,33 @@ function renderTopicTitle(value) {
 }
 
 /**
+ * Normalize diagram windows for the packaging template.
+ * Accepts {start, end} or {at, duration}; returns sorted, clamped windows.
+ * 这些时间段里话题锁/身份栏让位，字幕继续压在最上层。
+ */
+function normalizeDiagramWindows(list, totalDuration) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      let start = Number(item.start);
+      let end = Number(item.end);
+      if (!Number.isFinite(start) || !Number.isFinite(end)) {
+        start = Number(item.at);
+        const duration = Number(item.duration);
+        end = Number.isFinite(duration) ? start + duration : NaN;
+      }
+      if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return null;
+      start = Math.max(0, start);
+      end = Math.min(Number(totalDuration) || end, end);
+      if (end - start < 0.5) return null;
+      return { start: Number(start.toFixed(3)), end: Number(end.toFixed(3)) };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.start - b.start);
+}
+
+/**
  * Normalize annotation segments for the packaging template.
  * Each item: {start, end, text} or {start, end, lines: string[]}.
  */
@@ -443,6 +470,23 @@ function main() {
     content.topic_title_lines ??
     [content.topic_line_1, content.topic_line_2].filter(Boolean);
 
+  const diagramWindows = normalizeDiagramWindows(
+    choices.diagram_windows || choices.diagram_windows_json || [],
+    durationSeconds,
+  );
+  if (diagramWindows.length > 0) {
+    for (let i = 1; i < diagramWindows.length; i += 1) {
+      if (diagramWindows[i].start < diagramWindows[i - 1].end) {
+        fail(
+          "diagram_windows overlap",
+          `${diagramWindows[i - 1].start}-${diagramWindows[i - 1].end} 与 ` +
+            `${diagramWindows[i].start}-${diagramWindows[i].end} 重叠；` +
+            "两个示意图窗口不能叠在一起，请合并或错开。",
+        );
+      }
+    }
+  }
+
   const html = fillTemplate(template, {
     COMPOSITION_ID,
     COMPOSITION_WIDTH: String(width),
@@ -470,6 +514,7 @@ function main() {
     // JSON.stringify is the escaping boundary: newlines, quotes and non-ASCII
     // all become valid JS source here, so the data can never break the script.
     CAPTION_SEGMENTS_JSON: JSON.stringify(captions.segments),
+    DIAGRAM_WINDOWS_JSON: JSON.stringify(diagramWindows),
     ANNOTATION_SEGMENTS_JSON: JSON.stringify(
       renderAnnotationSegments(content.annotation_segments || content.annotations || []),
     ),
@@ -510,6 +555,7 @@ function main() {
     source_media: source,
     aspect_ratio: choices.aspect_ratio,
     packaging_mode: packagingMode,
+    diagram_windows: diagramWindows,
     shot_profile: shotProfileName,
     layout_vars: vars,
     captions: {

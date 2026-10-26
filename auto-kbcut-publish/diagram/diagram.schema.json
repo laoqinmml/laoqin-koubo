@@ -2,10 +2,10 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "KB Cut diagram spec",
   "type": "object",
-  "required": ["steps"],
+  "required": ["kind"],
   "additionalProperties": false,
   "properties": {
-    "kind": { "type": "string", "enum": ["pipeline"], "default": "pipeline" },
+    "kind": { "type": "string", "enum": ["pipeline", "contrast"], "default": "pipeline" },
     "aspect": { "type": "string", "enum": ["16:9", "9:16"], "default": "16:9" },
     "title": { "type": "string", "maxLength": 24 },
     "kicker": { "type": "string", "maxLength": 24 },
@@ -14,6 +14,8 @@
     "transparent": { "type": "boolean", "default": false },
     "slug": { "type": "string" },
     "duration": { "type": "number", "minimum": 3, "maximum": 20 },
+    "startDelay": { "type": "number", "minimum": 0, "maximum": 5 },
+    "stepGap": { "type": "number", "minimum": 0.2, "maximum": 3 },
     "steps": {
       "type": "array",
       "minItems": 2,
@@ -39,6 +41,38 @@
         "name": { "type": "string", "maxLength": 8 },
         "sub": { "type": "string", "maxLength": 24 }
       }
+    },
+    "left": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "tag": { "type": "string", "maxLength": 8 },
+        "value": { "type": "string", "maxLength": 6 },
+        "label": { "type": "string", "maxLength": 10 },
+        "sub": { "type": "string", "maxLength": 24 }
+      }
+    },
+    "right": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "tag": { "type": "string", "maxLength": 8 },
+        "value": { "type": "string", "maxLength": 6 },
+        "label": { "type": "string", "maxLength": 10 },
+        "sub": { "type": "string", "maxLength": 24 }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "pipeline" } } },
+      "then": { "required": ["steps"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "contrast" } } },
+      "then": { "required": ["left", "right"] }
+    }
+  ]
 }

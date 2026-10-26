@@ -266,8 +266,8 @@
         .to("#titleText", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25)
         .to(".rule", { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.55);
 
-      const START = 0.9;
-      const STEP = 0.5;
+      const START = Number(DIAGRAM.startDelay) || 0.9;
+      const STEP = Number(DIAGRAM.stepGap) || 0.5;
       itemEls.forEach((el, i) => {
         const t = START + i * STEP;
         if (i > 0) {

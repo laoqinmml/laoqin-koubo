@@ -98,29 +98,42 @@ const spec = readJson(specPath);
 if (args.aspect) spec.aspect = args.aspect;
 
 const kind = spec.kind || "pipeline";
-if (kind !== "pipeline") fail("暂只支持 kind=pipeline，收到：" + kind);
+if (!["pipeline", "contrast"].includes(kind)) {
+  fail("kind 只支持 pipeline / contrast，收到：" + kind);
+}
 
 const aspect = spec.aspect || "16:9";
 if (!["16:9", "9:16"].includes(aspect)) fail("aspect 只支持 16:9 / 9:16，收到：" + aspect);
 
-if (!Array.isArray(spec.steps) || spec.steps.length < 2) fail("steps 至少 2 个");
-if (spec.steps.length > 6) fail("steps 最多 6 个，多了在画面上读不完");
-
-for (const [i, s] of spec.steps.entries()) {
-  if (!s || !s.name) fail("steps[" + i + "] 缺少 name");
+const portrait = aspect === "9:16";
+if (kind === "contrast" && portrait) {
+  fail("contrast 目前只支持 16:9；竖屏请先用 list / pipeline");
 }
 
-const portrait = aspect === "9:16";
-const startAt = portrait ? 0.9 : 0.95;
-const gap = 0.5;
-const itemCount = spec.steps.length + (spec.end ? 1 : 0);
+let tEnd;
+let autoDuration;
 
-const tEnd = startAt + (itemCount - 1) * gap;
-const autoDuration = Math.max(
-  portrait ? 5 : 5,
-  Math.ceil((tEnd + (spec.end ? 2.1 : 1.1)) * 2) / 2
-);
+if (kind === "pipeline") {
+  if (!Array.isArray(spec.steps) || spec.steps.length < 2) fail("steps 至少 2 个");
+  if (spec.steps.length > 6) fail("steps 最多 6 个，多了在画面上读不完");
+  for (const [i, s] of spec.steps.entries()) {
+    if (!s || !s.name) fail("steps[" + i + "] 缺少 name");
+  }
+  const startAt = portrait ? 0.9 : 0.95;
+  const gap = 0.5;
+  const itemCount = spec.steps.length + (spec.end ? 1 : 0);
+  tEnd = startAt + (itemCount - 1) * gap;
+  autoDuration = Math.max(5, Math.ceil((tEnd + (spec.end ? 2.1 : 1.1)) * 2) / 2);
+} else {
+  // contrast：左右两个大数字/标签的对比，4.5 秒足够读完
+  if (!spec.left || !spec.right) fail("contrast 需要 left / right 两个对象");
+  if (!spec.left.label || !spec.right.label) fail("contrast 的 left/right 都需要 label");
+  tEnd = 2.2;
+  autoDuration = 4.5;
+}
+
 const duration = Number(spec.duration || autoDuration);
+if (!(duration >= 3)) fail("duration 至少 3 秒");
 
 // ---------- 路径 ----------
 const slug = String(spec.slug || "diagram").replace(/[^\w.\-\u4e00-\u9fa5]+/g, "-");
@@ -133,6 +146,7 @@ const fontCandidates = [
   args.fonts,
   process.env.KBCUT_FONTS_DIR,
   path.join(REPO_ROOT, "kbcut-style", "assets", "frame-presets", "founder-interview", "fonts"),
+  "C:/Users/NBAMA/.agents/skills/kbcut-style/assets/frame-presets/founder-interview/fonts",
   "C:/Users/NBAMA/.codex/skills/kbcut-style/assets/frame-presets/founder-interview/fonts",
   "C:/Users/NBAMA/.agents/skills/kbcut-style/assets/frame-presets/founder-interview/fonts",
 ];
@@ -153,7 +167,10 @@ const gsap = findFirst(
 fs.copyFileSync(gsap, path.join(buildDir, "gsap.min.js"));
 
 // ---------- 模板 ----------
-const templateName = portrait ? "pipeline-portrait.html" : "pipeline-landscape.html";
+const templateName =
+  kind === "contrast"
+    ? "contrast-landscape.html"
+    : (portrait ? "pipeline-portrait.html" : "pipeline-landscape.html");
 const templatePath = path.join(__dirname, "templates", templateName);
 if (!fs.existsSync(templatePath)) fail("模板缺失：" + templatePath);
 

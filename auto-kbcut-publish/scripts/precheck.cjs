@@ -233,6 +233,13 @@ function checkProject(project) {
   }
   add(scope, '关闭关键词高亮 ["__none__"]', JSON.stringify((ch.package_content || {}).caption_emphasis) === '["__none__"]', JSON.stringify((ch.package_content || {}).caption_emphasis));
 
+  // 随片示意图：只有 motion_graphics=auto 才要求窗口；窗口由 make-motion 写回。
+  if ((ch.motion_graphics || 'none') === 'auto') {
+    const wins = Array.isArray(ch.diagram_windows) ? ch.diagram_windows : [];
+    add(scope, '随片示意图窗口已写回（motion_graphics=auto）', wins.length > 0,
+      wins.length ? wins.map((w) => `${w.start}-${w.end}`).join(' / ') : '缺 diagram_windows，先跑 --stage motion');
+  }
+
   // 2026-10-26：动效版 / 静态版必须与模板对得上，防止 init 写了 motion 却发静态模板。
   {
     const mode = ch.packaging_mode || 'static';

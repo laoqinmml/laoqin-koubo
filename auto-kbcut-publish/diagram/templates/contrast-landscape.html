@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Contrast diagram — landscape</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "TitleSans";
+        src: url("fonts/NotoSansSC-VF.ttf");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "FounderBody";
+        src: url("fonts/ChillDuanHeiSongBold.otf");
+        font-weight: 700;
+        font-display: block;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      :root {
+        --accent: #e4502a;
+        --bg: #f2efe9;
+        --ink: #14171c;
+        --card: #1c2331;
+        --muted: #8a8f98;
+      }
+
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: var(--bg);
+        font-family: "TitleSans", "FounderBody", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .title { position: absolute; left: 120px; top: 104px; }
+      .kicker {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 9px;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+      #titleText {
+        margin-top: 20px;
+        font-family: "FounderBody", "TitleSans", sans-serif;
+        font-size: 56px;
+        line-height: 1.08;
+        letter-spacing: -0.5px;
+        color: var(--ink);
+      }
+      .rule {
+        width: 132px;
+        height: 4px;
+        margin-top: 26px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+
+      .panel {
+        position: absolute;
+        top: 320px;
+        width: 700px;
+        height: 380px;
+        border-radius: 42px;
+        padding: 42px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+      }
+      #panel-left { left: 210px; background: var(--card); }
+      #panel-right { left: 1010px; background: var(--accent); }
+
+      .tag {
+        position: absolute;
+        top: 40px;
+        left: 48px;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      #panel-right .tag { color: rgba(255, 255, 255, 0.72); }
+
+      .value {
+        font-size: 160px;
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -5px;
+        color: #ffffff;
+        transform-origin: left bottom;
+      }
+      .label {
+        margin-top: 20px;
+        font-family: "FounderBody", "TitleSans", sans-serif;
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: #ffffff;
+      }
+      .sub {
+        margin-top: 12px;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      #panel-left .value { color: rgba(255, 255, 255, 0.35); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="__DURATION__"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="title">
+        <div class="kicker" id="kicker"></div>
+        <h1 id="titleText"></h1>
+        <div class="rule"></div>
+      </div>
+
+      <div class="panel" id="panel-left">
+        <div class="tag" id="tag-left"></div>
+        <div class="value" id="value-left"></div>
+        <div class="label" id="label-left"></div>
+        <div class="sub" id="sub-left"></div>
+      </div>
+
+      <div class="panel" id="panel-right">
+        <div class="tag" id="tag-right"></div>
+        <div class="value" id="value-right"></div>
+        <div class="label" id="label-right"></div>
+        <div class="sub" id="sub-right"></div>
+      </div>
+    </div>
+
+    <script>
+      const DIAGRAM = __DIAGRAM_JSON__;
+    </script>
+    <script>
+      const root = document.getElementById("root");
+      if (DIAGRAM.transparent) {
+        document.documentElement.style.background = "transparent";
+        document.body.style.background = "transparent";
+        root.style.background = "transparent";
+      }
+      if (DIAGRAM.accent) root.style.setProperty("--accent", DIAGRAM.accent);
+      if (DIAGRAM.background) root.style.setProperty("--bg", DIAGRAM.background);
+
+      document.getElementById("kicker").textContent = DIAGRAM.kicker || "";
+      const titleEl = document.getElementById("titleText");
+      titleEl.textContent = DIAGRAM.title || "";
+      if (!DIAGRAM.title) {
+        titleEl.style.display = "none";
+        document.querySelector(".rule").style.display = "none";
+      }
+      if (!DIAGRAM.kicker) document.getElementById("kicker").style.display = "none";
+
+      const set = (id, v) => {
+        const el = document.getElementById(id);
+        el.textContent = v || "";
+        if (!v) el.style.display = "none";
+      };
+      const left = DIAGRAM.left || {};
+      const right = DIAGRAM.right || {};
+
+      set("tag-left", left.tag);
+      set("value-left", left.value);
+      set("label-left", left.label);
+      set("sub-left", left.sub);
+
+      set("tag-right", right.tag);
+      set("value-right", right.value);
+      set("label-right", right.label);
+      set("sub-right", right.sub);
+
+      // 没有数字时把 label 放大，避免上半部分空着
+      if (!left.value) document.getElementById("label-left").style.fontSize = "76px";
+      if (!right.value) document.getElementById("label-right").style.fontSize = "76px";
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set([".kicker", "#titleText"], { opacity: 0, y: 16 });
+      gsap.set(".rule", { opacity: 0, scaleX: 0 });
+      gsap.set("#panel-left", { opacity: 0, x: -40, scale: 0.98 });
+      gsap.set("#panel-right", { opacity: 0, x: 40, scale: 0.98 });
+      gsap.set(["#value-left", "#value-right"], { opacity: 0, scale: 0.92 });
+      gsap.set(["#label-left", "#label-right", "#sub-left", "#sub-right"], {
+        opacity: 0, y: 10,
+      });
+
+      tl.to(".kicker", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.15)
+        .to("#titleText", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25)
+        .to(".rule", { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.55)
+        .to("#panel-left", { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.7)
+        .to("#panel-right", { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.85)
+        .to("#value-left", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 1.0)
+        .to("#value-right", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 1.15)
+        .to("#label-left", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.2)
+        .to("#sub-left", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.3)
+        .to("#label-right", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.35)
+        .to("#sub-right", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 1.45);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -119,7 +119,7 @@ components:
 templates:
   package:
     file: "template.html"
-    placeholders: [TOPIC_LINE_1, TOPIC_LINE_2, SPEAKER_NAME, SPEAKER_CREDENTIALS, CAPTION_SEGMENTS_JSON]
+    placeholders: [TOPIC_LINE_1, TOPIC_LINE_2, SPEAKER_NAME, SPEAKER_CREDENTIALS, CAPTION_SEGMENTS_JSON, DIAGRAM_WINDOWS_JSON]
   cover:
     file: "cover.html"
     placeholders: [COVER_TITLE_LINES]

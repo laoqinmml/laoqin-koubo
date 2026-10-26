@@ -227,6 +227,25 @@
         z-index: 200;
       }
 
+      /* 示意图期间给白字幕一层暗底，保证浅色图上也能读。 */
+      #caption-scrim {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34%;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.45) 45%,
+          rgba(0, 0, 0, 0.72) 100%
+        );
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        z-index: 190;
+      }
+
       #captions-container, #captions-container .caption-line {
         font-family: "HXDCaption", "FounderBody", sans-serif;
       }
@@ -426,6 +445,7 @@
           </div>
         </div>
 
+        <div id="caption-scrim"></div>
         <div id="captions-container"></div>
 
       </div>
@@ -434,6 +454,8 @@
     <script>
       // Injected by make-package.cjs via JSON.stringify — already escaped.
       const captionSegments = {{CAPTION_SEGMENTS_JSON}};
+      // 示意图窗口：这些时间段里话题锁/身份栏让位，字幕照常压在最上层。
+      const diagramWindows = {{DIAGRAM_WINDOWS_JSON}};
 
       /*
         Build caption DOM.
@@ -559,6 +581,22 @@
         });
 
         tl.set(caption, { autoAlpha: 0 }, segment.end);
+      });
+
+      // 示意图窗口：同一套让位逻辑，字幕始终保持不动。
+      diagramWindows.forEach((w) => {
+        const start = Number(w.start);
+        const end = Number(w.end);
+        if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return;
+        const hideAt = Math.max(0, start - 0.12);
+        const backAt = end + 0.05;
+        tl.set("#topic-lockup", { autoAlpha: 0 }, hideAt);
+        tl.set("#topic-lockup", { autoAlpha: 1 }, backAt);
+        tl.set("#speaker-credentials", { autoAlpha: 0 }, hideAt);
+        const credBack = compositionIsPortrait && end >= 6 ? 0 : 1;
+        tl.set("#speaker-credentials", { autoAlpha: credBack }, backAt);
+        tl.to("#caption-scrim", { autoAlpha: 1, duration: 0.18, ease: "power2.out" }, hideAt);
+        tl.to("#caption-scrim", { autoAlpha: 0, duration: 0.22, ease: "power2.in" }, end);
       });
 
       window.__timelines["{{COMPOSITION_ID}}"] = tl;
