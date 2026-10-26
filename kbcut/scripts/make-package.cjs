@@ -339,7 +339,26 @@ function main() {
   const choicesPath = path.resolve(args["input-choices"]);
   const choices = readJson(choicesPath);
 
-  const { framePath, templatePath, fontDir } = resolveStyleFiles(choices, args, "package", "template.html");
+  let { framePath, templatePath, fontDir } = resolveStyleFiles(choices, args, "package", "template.html");
+
+  /*
+    动效版（2026-10-26）
+    --------------------
+    packaging_mode=motion 时优先用同目录的 template-motion.html；
+    --template 显式指定时以命令行为准，方便单独试版。
+    动效只改元素进场，不改版面、字体、文案与时长。
+  */
+  if (!args.template && choices.packaging_mode === "motion") {
+    const motionPath = path.join(path.dirname(templatePath), "template-motion.html");
+    if (!fs.existsSync(motionPath)) {
+      fail(
+        `style "${choices.style_id}" has no template-motion.html`,
+        `expected at ${motionPath}. Add the motion template to the preset, or set packaging_mode=static.`,
+      );
+    }
+    templatePath = motionPath;
+  }
+  const packagingMode = path.basename(templatePath) === "template-motion.html" ? "motion" : "static";
   const frame = parseFrameMd(fs.readFileSync(framePath, "utf8"));
   const template = fs.readFileSync(templatePath, "utf8");
 
@@ -490,6 +509,7 @@ function main() {
     composition: { width, height, duration_seconds: Number(durationSeconds.toFixed(3)) },
     source_media: source,
     aspect_ratio: choices.aspect_ratio,
+    packaging_mode: packagingMode,
     shot_profile: shotProfileName,
     layout_vars: vars,
     captions: {
@@ -510,6 +530,7 @@ function main() {
   console.log(`  画幅      ${width}×${height} (${choices.aspect_ratio})`);
   console.log(`  时长      ${durationSeconds.toFixed(2)}s`);
   console.log(`  字幕      ${captions.segments.length} 段，每行上限 ${maxChars} 字`);
+  console.log(`  包装模式  ${packagingMode === "motion" ? "动效版" : "静态版"}`);
   console.log(
     `  关键词    ${captions.keywordSource === "explicit" ? "指定" : "自动提取"}：` +
       `${captions.keywords.slice(0, 8).join("、") || "(无)"}`,

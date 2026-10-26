@@ -399,8 +399,13 @@ def stage_init(j):
     local_src = os.path.join(W, f"{j['stem']}_原始素材{ext}")
     if not os.path.exists(local_src) or os.path.getsize(local_src) != os.path.getsize(j['src']):
         shutil.copyfile(j['src'], local_src)
+    packaging = str(s.get('packaging_mode') or 'static').lower()
+    if packaging not in ('static', 'motion'):
+        raise SystemExit(f"packaging_mode 只支持 static / motion，收到：{packaging}")
+    template_name = 'template-motion.html' if packaging == 'motion' else 'template.html'
     for name in ('frame.md', 'template.html', 'gsap.min.js'):
-        shutil.copyfile(os.path.join(STYLE, 'founder-interview', name), os.path.join(W, name))
+        src_name = template_name if name == 'template.html' else name
+        shutil.copyfile(os.path.join(STYLE, 'founder-interview', src_name), os.path.join(W, name))
     shutil.copyfile(os.path.join(STYLE, 'founder-interview-dark', 'cover.html'),
                     os.path.join(W, 'cover.html'))
 
@@ -409,8 +414,9 @@ def stage_init(j):
         'style_id': 'founder-interview',
         'frame_source': os.path.join(STYLE, 'founder-interview', 'frame.md'),
         'frame_copy': os.path.join(W, 'frame.md'),
-        'template_source': os.path.join(STYLE, 'founder-interview', 'template.html'),
+        'template_source': os.path.join(STYLE, 'founder-interview', template_name),
         'template_copy': os.path.join(W, 'template.html'),
+        'packaging_mode': packaging,
         'cover_source': os.path.join(STYLE, 'founder-interview-dark', 'cover.html'),
         'cover_template_source': os.path.join(STYLE, 'founder-interview-dark', 'cover.html'),
         'cover_copy': os.path.join(W, 'cover.html'),

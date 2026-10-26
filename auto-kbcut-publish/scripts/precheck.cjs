@@ -233,6 +233,22 @@ function checkProject(project) {
   }
   add(scope, '关闭关键词高亮 ["__none__"]', JSON.stringify((ch.package_content || {}).caption_emphasis) === '["__none__"]', JSON.stringify((ch.package_content || {}).caption_emphasis));
 
+  // 2026-10-26：动效版 / 静态版必须与模板对得上，防止 init 写了 motion 却发静态模板。
+  {
+    const mode = ch.packaging_mode || 'static';
+    const tpl = path.basename(ch.template_source || '');
+    add(scope, '包装版本与模板一致（motion ↔ template-motion.html）',
+      (mode === 'motion') === (tpl === 'template-motion.html'),
+      `${mode} / ${tpl || '模板缺失'}`);
+    const reportPath = path.join(work, 'hyperframes', 'package', 'build-report.json');
+    if (mode === 'motion' && fs.existsSync(reportPath)) {
+      let rp = {};
+      try { rp = JSON.parse(fs.readFileSync(reportPath, 'utf8')); } catch (e) { rp = {}; }
+      add(scope, '动效版成片包记录 packaging_mode=motion',
+        rp.packaging_mode === 'motion', rp.packaging_mode || '未记录');
+    }
+  }
+
   // 2026-09-21 用户规范（最高优先）：字幕一律「白色填充 + 半透明投影」，禁止任何黑色描边。
   // 只看**生效的 CSS**：先剥掉 HTML 注释与内嵌的 frame.md 文档块，
   // 否则 frame.md 里描述规范的示例文本（含 "-webkit-text-stroke: ..." 字样）会误报。

@@ -1484,19 +1484,27 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 - 哔哩哔哩 / YouTube 两个字段都填 16:9（横屏平台）。
 - 发布前核对：`yxer query records --limit 80 --json` 里每条任务的 `coverUrl` 文件名应含 **`_3-4_`（抖音 / 小红书 / 视频号 / 快手）**或 `_16-9_`（哔哩哔哩 / YouTube）；对不上就重发。脚本 `E:\DSH\自动剪辑DS\_covcheck.py [平台]` 可直接列出。
 
-## 动效示意图（2026-10-26 新增）
+## 动效版与动效示意图（2026-10-26 新增）
 
-### 启动必问
+### 启动必问：先选版本，再选示意图
 
-每次任务开头先问用户「这次要不要带动效示意图」：
+每次任务开头先问用户「这次要哪个版本」：
 
-1. 不要（`motion_graphics: none`）
-2. 片中插片（`insert`，全屏 3–8 秒，旁白继续）
-3. 片内叠加（`overlay`，输出透明卡片 webm，人工/后期叠在画面上，当前不做自动定位）
+1. 静态版（`packaging_mode: static`，现状）
+2. 动效版（`packaging_mode: motion`：字幕逐行上浮、标题错开、黄线画出、身份栏姓名/资历错开）
+3. 动效版 + 示意图（`packaging_mode: motion` + `motion_graphics: insert`）
 
 触发语已说明时不重复问；未确认不得开剪。**这是全自动模式唯一例外。**
 
-### 目录与命令
+### 动效版实现
+
+- 模板：`kbcut-style/assets/frame-presets/founder-interview/template-motion.html`，与 `template.html` 同占位符、同版面、同字体，只改 GSAP 进场。
+- spec：每条写 `"packaging_mode": "motion"`；`_0923_batch.py` init 复制动效模板，并写入 `input_choices.packaging_mode`。
+- `make-package.cjs` 读到 `packaging_mode=motion` 自动切换模板，摘要打印「包装模式 动效版」，`build-report.json` 记 `packaging_mode`。
+- 已有项目补出成片：`make-package.cjs ... --template "<kbcut-style>/assets/frame-presets/founder-interview/template-motion.html"`。
+- 动效规则：字幕 220ms 逐行上浮（行间 60ms）、标题两行错开 + 黄线 340ms 画出、身份栏 70ms 错开；不循环、不加转场/滤镜，人物画面不动。
+
+### 示意图（仅版本 3）
 
 - 工具：`laoqin-koubo/auto-kbcut-publish/diagram/`
 - 字段：`diagram/diagram.schema.json`；示例：`diagram/examples/*.json`
@@ -1504,7 +1512,7 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 - 渲染：`node .../diagram/make-diagram.cjs --spec ... --out <项目>/工作文件/diagram/<slug>`
 - 插入：`node .../diagram/make-diagram.cjs --spec ... --insert-into <raw.mp4> --at <秒> --output <...>`
 
-### 规则
+### 示意图规则
 
 - 每条最多 2 张；单张 3–8 秒；插入点在句末，且不早于第 3 秒（hook 区）。
 - 插入必须在 4 Mbps 压缩之前（raw → 插入 → 压缩），否则二次压缩会糊掉细线小字。
@@ -1515,5 +1523,5 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 ### 已知限制
 
 - 目前只有 `pipeline` 模板（横向 16:9 / 纵向 9:16）；对比图、清单图需新增模板。
-- 字体依赖 founder-interview 预设；换风格要同时换模板里的 `@font-face`。
-- 尚未接进 `_0923_batch.py` 的 stage；当前按「渲染后、压缩前」由 Agent 调用。
+- 动效模板只做了 founder-interview 一套；换风格要同时补 `template-motion.html`。
+- 示意图尚未接进 `_0923_batch.py` 的 stage；当前按「渲染后、压缩前」由 Agent 调用。

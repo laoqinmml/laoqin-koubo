@@ -1,0 +1,567 @@
+<!doctype html>
+<!--@template-doc
+  founder-interview — KB Cut HyperFrames packaging template.
+
+  This file is the executable form of frame.md. It is filled by
+  $kbcut/scripts/make-package.cjs and must never be hand-edited per video.
+
+  Placeholder contract
+  --------------------
+  Content placeholders map 1:1 to the `Content Inputs` section of frame.md:
+    {{TOPIC_LINE_1}}        HTML fragment, mixed-weight spans
+    {{TOPIC_LINE_2}}        HTML fragment, mixed-weight spans
+    {{SPEAKER_NAME}}        plain text
+    {{SPEAKER_CREDENTIALS}} HTML fragment, 2-4 <div class="credential"> lines
+    {{CAPTION_SEGMENTS_JSON}} JSON array; carries caption_segments + caption_highlights
+
+  Reserved technical placeholders (not part of Content Inputs):
+    {{COMPOSITION_ID}} {{COMPOSITION_WIDTH}} {{COMPOSITION_HEIGHT}}
+    {{DURATION_SECONDS}} {{VIDEO_SRC}}
+    {{FONT_BODY_NORMAL}} {{FONT_BODY_BOLD}}
+    {{LAYOUT_VARS}}         CSS custom properties: crop plan + shot profile
+
+  Layout law
+  ----------
+  Every position in this template resolves through a CSS custom property
+  injected by {{LAYOUT_VARS}}. Per-video adjustment changes those numbers only.
+  Do not hard-code a position, and do not restructure the DOM per video.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{COMPOSITION_WIDTH}}, height={{COMPOSITION_HEIGHT}}" />
+    <title>KB Cut — founder-interview</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "FounderBody";
+        src: url("{{FONT_BODY_NORMAL}}");
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "FounderBody";
+        src: url("{{FONT_BODY_BOLD}}");
+        font-weight: 700;
+        font-display: block;
+      }
+      /*
+        Declared so the renderer accepts the fallback in the font stack. It has
+        no downloadable file; local() is the sanctioned form for an
+        OS-bundled face. FounderBody above is what actually renders.
+      */
+      @font-face {
+        font-family: "Noto Serif CJK SC";
+        src: local("Noto Serif CJK SC");
+      }
+      @font-face {
+        font-family: "HXDCaption";
+        src: url("{{FONT_CAPTION_NORMAL}}");
+        font-weight: 400 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "TitleSansExtra";
+        src: url("{{FONT_TITLE_SANS}}");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "FounderCoverTitle";
+        src: url("{{FONT_COVER_TITLE}}");
+        font-weight: 400;
+        font-display: block;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000000;
+      }
+
+      /*
+        Layout variables. frame.md `spacing` supplies the style baseline;
+        make-package.cjs overrides per aspect ratio, then per shot profile.
+      */
+      #root {
+        {{LAYOUT_VARS}}
+
+        position: relative;
+        width: {{COMPOSITION_WIDTH}}px;
+        height: {{COMPOSITION_HEIGHT}}px;
+        overflow: hidden;
+        container-type: size;
+        font-family: "FounderBody", "Noto Serif CJK SC", serif;
+        font-kerning: none;
+        letter-spacing: 0;
+      }
+
+      /* Opaque ground: guards against a white flash at the first composited frame. */
+      #stage-ground {
+        position: absolute;
+        inset: 0;
+        background: #000000;
+        z-index: 0;
+      }
+
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* ---------- Layer 0: footage ---------- */
+      /*
+        Crop is object-fit/object-position only. No filter, no blend mode,
+        no color transform — the filmed person's grade must survive untouched.
+        object-position carries the crop anchor:
+          50% 0%   keep headroom, cut the bottom
+          50% 50%  centered
+          50% 100% cut the headroom
+      */
+      #footage {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: var(--video-anchor-x) var(--video-anchor-y);
+        transform: scale(var(--video-scale));
+        transform-origin: var(--video-anchor-x) var(--video-anchor-y);
+        z-index: 1;
+      }
+
+      /* ---------- Layers 1+2: upper-left text column ---------- */
+      /*
+        Topic lockup and credentials share one flow column rather than each
+        carrying an absolute top. A taller topic (three lines, a bigger type
+        scale) pushes the credentials down instead of colliding with them, so
+        the pair cannot overlap at any aspect ratio or shot profile.
+        --credentials-gap is the tunable; frame.md's credentials-top is the
+        resulting position for a normal two-line topic, not a hard coordinate.
+      */
+      #upper-left-column {
+        position: absolute;
+        left: var(--safe-x);
+        top: var(--title-top);
+        z-index: 100;
+      }
+
+      #topic-lockup {
+        max-width: var(--title-max-width);
+      }
+
+      .topic-line {
+        color: #ffffff;
+        line-height: 0.98;
+        margin: 0;
+        /* 2026-09-18 用户规则：一行放不下时换行（不要一路向右顶到人脸）。
+           换行只发生在各语义段之间（span 保持 nowrap，不切半句）；
+           单段长度由发文规则约束：线 1 每段 ≤10 字、线 2 每段 ≤15 字。 */
+        overflow-wrap: break-word;
+      }
+
+      #topic-lockup #topic-line-1 {
+        font-size: var(--title-size);
+      }
+
+      #topic-line-2 {
+        font-size: var(--title-size);
+        margin-top: var(--title-gap);
+      }
+
+      #topic-rule {
+        width: var(--title-rule-width);
+        height: var(--title-rule-height);
+        background: rgba(255, 210, 31, 0.82);
+        margin-top: var(--title-gap);
+      }
+
+      .t-strong {
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .t-light {
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.76);
+      }
+      .t-accent {
+        font-weight: 700;
+        color: #ffd21f;
+      }
+
+      .topic-line span {
+        white-space: nowrap;
+      }
+
+      #speaker-credentials {
+        margin-top: var(--credentials-gap);
+        max-width: var(--credentials-max-width);
+      }
+
+      #speaker-name {
+        font-size: var(--speaker-name-size);
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.1;
+      }
+
+      .credential {
+        font-size: var(--speaker-detail-size);
+        font-weight: 400;
+        color: #ffffff;
+        line-height: 1.18;
+      }
+
+      /* ---------- Layer 3: live captions ---------- */
+      /*
+        The band is anchored at its BOTTOM edge: one line sits on
+        --caption-zone-bottom, a second line grows upward into the band.
+        That keeps the platform-UI reserve intact no matter how the line wraps.
+      */
+      #captions-container {
+        position: absolute;
+        left: 50%;
+        margin-left: calc(var(--caption-max-width) / -2);
+        width: var(--caption-max-width);
+        top: var(--caption-zone-top);
+        height: calc(var(--caption-zone-bottom) - var(--caption-zone-top));
+        z-index: 200;
+      }
+
+      #captions-container, #captions-container .caption-line {
+        font-family: "HXDCaption", "FounderBody", sans-serif;
+      }
+
+      /* Captions overlap rather than stack: hidden siblings must not hold layout. */
+      .caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        text-align: center;
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      .caption-line {
+        /* 2026-09-22：必须是 block。inline-block 会让一条字幕的**多行并排**显示，
+           观众看到的是一长行（实测 17 字挤成一行）。block 才能上下堆叠成两行。 */
+        display: block;
+        font-size: var(--caption-size);
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.2;
+        background: none;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.40), 0 0 3px rgba(0, 0, 0, 0.40);
+      }
+
+      .chunk {
+        display: inline;
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .chunk.emphasis {
+        font-size: inherit;
+        font-weight: 400;
+        color: #ffd21f;
+        /* 动效版：关键词下方一条同色细线，由 GSAP 从左扫到右。
+           不改变字重、不加底板、不加描边，保持静态版的干净。 */
+        background-image: linear-gradient(currentColor, currentColor);
+        background-repeat: no-repeat;
+        background-position: 0 96%;
+        background-size: 0% 0.09em;
+      }
+
+      /* ---------- Layer 4: progress ---------- */
+      /*
+        Sits just under the caption band so the two read as one group, and
+        above the platform UI reserve because it is derived from
+        --caption-zone-bottom rather than from the frame edge.
+      */
+
+      #topic-lockup .topic-line {
+        font-family: "TitleSansExtra", "FounderBody", sans-serif;
+        font-weight: 900;
+      }
+      #topic-lockup .t-strong,
+      #topic-lockup .t-light,
+      #topic-lockup .t-accent {
+        font-weight: 900;
+      }
+
+      #speaker-credentials,
+      #speaker-name,
+      .credential {
+        font-family: "TitleSansExtra", "FounderBody", sans-serif;
+      }
+
+      #topic-lockup #topic-line-1 {
+        font-family: "FounderCoverTitle", "TitleSansExtra", sans-serif;
+        font-weight: 400;
+      }
+      #topic-lockup #topic-line-1 .t-strong,
+      #topic-lockup #topic-line-1 .t-light,
+      #topic-lockup #topic-line-1 .t-accent {
+        font-weight: 400;
+      }
+    </style>
+    <style>
+      #topic-lockup #topic-line-1 {
+        font-size: calc(var(--title-size) * 1.5) !important;
+        color: #ffffff !important;
+      }
+      #topic-lockup #topic-line-1 .t-strong,
+      #topic-lockup #topic-line-1 .t-light,
+      #topic-lockup #topic-line-1 .t-accent {
+        color: #ffffff !important;
+      }
+    </style>
+
+    <style>
+      /* Vertical (portrait): no topic lockup. Keep only the IP intro on
+         the left on a dark translucent panel. The block is raised by half
+         of its own height (translateY(-100%) from the --ip-top anchor),
+         so its bottom edge lands at the anchor instead of its center. */
+      @media (orientation: portrait) {
+        #topic-lockup { display: none; }
+        /*
+          Portrait side-margin law (user-confirmed 2026-09-15): the IP block and
+          the caption band stay at least 8cqw clear of the left and right edges.
+          max()/min() make the floor structural — retuning --safe-x or
+          --caption-max-width in frame.md can add margin, never remove it.
+        */
+        #upper-left-column {
+          top: var(--ip-top, 70%);
+          left: max(var(--safe-x), 8cqw);
+          transform: translateY(-100%);
+        }
+        #captions-container {
+          --caption-safe-width: min(var(--caption-max-width), 84cqw);
+          margin-left: calc(var(--caption-safe-width) / -2);
+          width: var(--caption-safe-width);
+        }
+        #speaker-credentials {
+          margin-top: 0;
+          background: rgba(0, 0, 0, 0.5);
+          padding: 1.0cqh 1.2cqw;
+          border-radius: 0.5cqw;
+          width: max-content;
+          max-width: var(--credentials-max-width);
+        }
+        /*
+          字幕字形（2026-09-21 用户两次确认，最高优先）：
+          字体 = 后现代体 `HXDCaption`（不是思源黑体），白色填充 + 40% 透明度深色投影。
+          黑色描边（2026-09-15 ~ 2026-09-21 使用过）已废除；禁止任何
+          `-webkit-text-stroke` / 描边式描字，也禁止改成不透明重投影。
+        */
+        .caption-line {
+          color: #ffffff;
+          -webkit-text-stroke: 0;
+          paint-order: normal;
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.40), 0 0 3px rgba(0, 0, 0, 0.40);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="{{COMPOSITION_ID}}"
+      data-start="0"
+      data-width="{{COMPOSITION_WIDTH}}"
+      data-height="{{COMPOSITION_HEIGHT}}"
+      data-duration="{{DURATION_SECONDS}}"
+    >
+      <div id="stage-ground"></div>
+
+      <!--
+        The video is the clip itself. Wrapping it in another timed element
+        makes the framework lose ownership of playback and the footage freezes
+        in the render.
+      -->
+      <video
+        id="footage"
+        class="clip"
+        src="{{VIDEO_SRC}}"
+        data-start="0"
+        data-duration="{{DURATION_SECONDS}}"
+        data-track-index="0"
+        muted
+        playsinline
+      ></video>
+
+      <!--
+        The spoken audio. HyperFrames requires a SEPARATE <audio> element even
+        when the source file is the same: the <video> above is muted and only
+        carries picture, so without this the render comes out silent. It stays
+        a direct child of the root because a timed wrapper would take playback
+        ownership away from the framework.
+      -->
+      <audio
+        id="footage-audio"
+        src="{{VIDEO_SRC}}"
+        data-start="0"
+        data-duration="{{DURATION_SECONDS}}"
+        data-track-index="10"
+        data-volume="1"
+      ></audio>
+
+      <div
+        id="overlay"
+        class="clip"
+        data-start="0"
+        data-duration="{{DURATION_SECONDS}}"
+        data-track-index="1"
+      >
+        <div id="upper-left-column">
+          <div id="topic-lockup">
+            <div class="topic-line" id="topic-line-1">{{TOPIC_LINE_1}}</div>
+            <div id="topic-rule"></div>
+            <div class="topic-line" id="topic-line-2">{{TOPIC_LINE_2}}</div>
+          </div>
+
+          <div id="speaker-credentials">
+            <div id="speaker-name">{{SPEAKER_NAME}}</div>
+            <div id="speaker-details">{{SPEAKER_CREDENTIALS}}</div>
+          </div>
+        </div>
+
+        <div id="captions-container"></div>
+
+      </div>
+    </div>
+
+    <script>
+      // Injected by make-package.cjs via JSON.stringify — already escaped.
+      const captionSegments = {{CAPTION_SEGMENTS_JSON}};
+
+      /*
+        Build caption DOM.
+
+        Each segment becomes one absolutely-positioned .caption holding one
+        .caption-line per wrapped line, holding one .chunk per reveal token.
+        No <br> is used — HyperFrames bans it in body text.
+      */
+      const captionsContainer = document.getElementById("captions-container");
+
+      captionSegments.forEach((segment, index) => {
+        const caption = document.createElement("div");
+        caption.className = "caption";
+        caption.id = "caption-" + index;
+
+        segment.lines.forEach((line) => {
+          const lineEl = document.createElement("div");
+          lineEl.className = "caption-line";
+          // Chunks are inline runs of one sentence, not competing text blocks.
+          // Their boxes touch by design as the line flows left to right.
+          lineEl.setAttribute("data-layout-allow-overlap", "");
+          line.forEach((chunk) => {
+            const span = document.createElement("span");
+            span.className = chunk.emphasis ? "chunk emphasis" : "chunk";
+            span.textContent = chunk.text;
+            lineEl.appendChild(span);
+          });
+          caption.appendChild(lineEl);
+        });
+
+        captionsContainer.appendChild(caption);
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      /*
+        动效版（2026-10-26）
+        --------------------
+        与静态版的差别只在“元素怎么进场”，版面、字体、位置、字幕文案都不变：
+        - 标题两行错开上浮，黄线从左往右画出来；
+        - 身份栏姓名先到、资历随后；
+        - 每条字幕逐行上浮（行间 50ms），关键词黄线从左扫到右。
+        所有动效都在 0.4s 内收干净，不循环、不呼吸、不加转场。
+      */
+      const compositionIsPortrait =
+        Number("{{COMPOSITION_WIDTH}}") < Number("{{COMPOSITION_HEIGHT}}");
+
+      // 标题：第一行先落，黄线画出来，第二行再跟。
+      tl.set("#topic-lockup", { autoAlpha: 1 }, 0);
+      tl.fromTo(
+        "#topic-line-1",
+        { autoAlpha: 0, y: 16, scale: 0.985 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 0.42, ease: "power3.out" },
+        0,
+      );
+      tl.fromTo(
+        "#topic-rule",
+        { scaleX: 0, transformOrigin: "left center" },
+        { scaleX: 1, duration: 0.34, ease: "power2.inOut" },
+        0.12,
+      );
+      tl.fromTo(
+        "#topic-line-2",
+        { autoAlpha: 0, y: 12, scale: 0.985 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" },
+        0.18,
+      );
+
+      // 身份栏：姓名先到，资历逐行跟上。
+      // 横屏常驻；竖屏只在 2-6 秒出现（与原版一致）。
+      const credentialTargets = ["#speaker-name", "#speaker-details"];
+      if (compositionIsPortrait) {
+        tl.set("#speaker-credentials", { autoAlpha: 0 }, 0);
+        tl.set("#speaker-credentials", { autoAlpha: 1 }, 2);
+        tl.fromTo(
+          credentialTargets,
+          { autoAlpha: 0, y: 8 },
+          { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.07, ease: "power2.out" },
+          2.05,
+        );
+        tl.to("#speaker-credentials", { autoAlpha: 0, duration: 0.3 }, 6);
+      } else {
+        tl.fromTo(
+          credentialTargets,
+          { autoAlpha: 0, y: 8 },
+          { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.07, ease: "power2.out" },
+          0.2,
+        );
+      }
+
+      /*
+        字幕：逐行上浮。
+        每条字幕独立计时，行与行错开 50ms；关键词的黄线在 140ms 后从左扫到右。
+        字幕仍然整句显示，不做逐字打字机、不做卡拉OK。
+      */
+      captionSegments.forEach((segment, index) => {
+        const caption = document.getElementById("caption-" + index);
+        const lines = caption.querySelectorAll(".caption-line");
+
+        tl.set(caption, { autoAlpha: 1 }, segment.start);
+        tl.fromTo(
+          lines,
+          { autoAlpha: 0, y: 22, scale: 0.98, transformOrigin: "50% 100%" },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.22,
+            stagger: 0.06,
+            ease: "power3.out",
+          },
+          segment.start,
+        );
+
+        caption.querySelectorAll(".chunk.emphasis").forEach((chunk, i) => {
+          tl.fromTo(
+            chunk,
+            { backgroundSize: "0% 0.09em" },
+            { backgroundSize: "100% 0.09em", duration: 0.28, ease: "power2.out" },
+            segment.start + 0.14 + i * 0.04,
+          );
+        });
+
+        tl.set(caption, { autoAlpha: 0 }, segment.end);
+      });
+
+      window.__timelines["{{COMPOSITION_ID}}"] = tl;
+    </script>
+  </body>
+</html>
