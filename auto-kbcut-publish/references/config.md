@@ -1524,4 +1524,5 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 
 - 目前只有 `pipeline` 模板（横向 16:9 / 纵向 9:16）；对比图、清单图需新增模板。
 - 动效模板只做了 founder-interview 一套；换风格要同时补 `template-motion.html`。
+- `template-motion.html` 是 `template.html` 的完整副本（只改 GSAP 与一条关键词下划线）。改静态版的版面、字体、占位符时，必须同步动效版，否则两版会漂移。
 - 示意图尚未接进 `_0923_batch.py` 的 stage；当前按「渲染后、压缩前」由 Agent 调用。
