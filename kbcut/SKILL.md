@@ -543,6 +543,27 @@ python C:\Users\NBAMA\.codex\skills\ffmpeg-hdr-color\scripts\hdrcolor.py \
 - 第 8 步肤色验收以此 SDR 转码版为色彩基准，不要拿 HLG 源直出观感当基准。
 - 非 HLG 的普通 SDR 素材不转换，维持“只缩放/裁切、不加滤镜调色”的默认规则。
 
+#### 5.4 改 SRT 之前先备份原件（必做）
+
+断行返工、错别字批量替换、按画幅重排字数这类操作都是**原地覆盖** `复核转写/<stem>_口播优化版.srt`。修补脚本必须每次从**同一份原始断行**重算，否则会在已经改坏的文件上二次加工（越修越乱、行数不可复现）。所以动手改 SRT 之前、以及任何 `fix_split` / `repair_srt` 类脚本开头，先备份：
+
+```bash
+python $KBCUT/scripts/backup_srt.py <工作目录>
+# 需要从头重算时，把原件还原回去（覆盖工件）
+python $KBCUT/scripts/backup_srt.py <工作目录> --restore
+```
+
+落位规则（**备份必须留在项目内部**）：
+
+```
+<工作目录>/复核转写/<stem>_口播优化版.srt   ← 工件，会被反复覆盖
+<工作目录>/_srt备份/<stem>_口播优化版.srt   ← 原件，只写一次，永不覆盖
+```
+
+- 备份目录是 `复核转写` 的**兄弟目录** `_srt备份`，不是它的下一层：修补脚本用 `os.listdir(复核转写)` 取第一个 `.srt` 当原稿，备份放进 `复核转写` 会被当成原稿。
+- 脚本**天然幂等**：备份已存在就跳过并提示「保留原件」，重复跑不会把已经修过的版本存成「原件」。
+- **禁止在批次目录旁另建 `MMDD_bak_srts/`**。备份放项目内，项目改名、搬移、归档、删除时备份一起走；放外面会留下游离文件夹，且改名后与项目名脱节。历史遗留的 `E:\自动剪辑\{MMDD}_bak_srts` 已于 2026-10-27 清理（早期两次误做全量拷贝，占了 7.5 GB）。
+
 ### 6. 使用 HyperFrames 包装
 
 包装版由脚本从风格模板生成，**不是每条视频现场手写 HTML**。风格预设的 `template.html` 已经固化了 DOM 结构、字体、颜色、层级和字幕动效；每条视频变化的只有文案、字幕数据和一组 CSS 变量。
@@ -743,6 +764,7 @@ node $KBCUT/scripts/make-publish.cjs \
 - `scripts/make_timed_srt_words.py`：用词级时间戳把断行文本对齐成字幕 SRT（替代按字数比例分摊）。
 - `scripts/make_timed_srt_snapped.py`：**本机首选的断行对齐器**（本地定制）——AI 只给分段点，字幕文本取自逐词稿，从机制上避免上游对齐器在文本非子序列时静默丢行。
 - `scripts/make_captions_from_asr.py`：由逐词稿全量生成字幕（去语气词 + jieba 词边界断行 + 词级时间戳），首选做法。
+- `scripts/backup_srt.py`：改 SRT 前把原件备份到 `工作文件/_srt备份/`，`--restore` 还原；幂等，不覆盖最早的原件。
 - `scripts/lib/common.cjs`：两个生成器共用的契约校验、布局级联、字体复制与占位符填充。
 - `scripts/lib/frame_md.cjs`：`frame.md` frontmatter 读取与占位符收集，无第三方依赖。
 - `scripts/lib/captions.cjs`：SRT 解析、中文断行、显现分块与关键词强调。
