@@ -611,26 +611,41 @@ def cmd_run(a, mode):
             log.close()
             raise SystemExit(9)
         say('   [门禁] 跑判重检查 _precheck_publish.py …')
-        gargs = [sys.executable, gate, '--batch', BATCH, '--steps', STEPS]
-        # 换版重发/重排的**正式通道**：把旧 taskSetId 声明作废，门禁才会放行。
-        # 例：$env:DSH_SUPERSEDE='<旧tid1>,<旧tid2>'
-        _sup = [x for x in (os.environ.get('DSH_SUPERSEDE') or '').split(',') if x.strip()]
-        for _s in _sup:
-            gargs += ['--supersede', _s.strip()]
-        if _sup:
-            say('   [门禁] 已声明 %d 个旧任务作废（DSH_SUPERSEDE）' % len(_sup))
-        gr = subprocess.run(gargs,
-                            capture_output=True, text=True, encoding='utf-8', errors='replace')
-        if gr.returncode != 0:
-            tail = (gr.stdout or '')[-1200:]
-            say(f'   [门禁] ❌ 判重未通过（退出码 {gr.returncode}）→ 已终止发布')
-            for ln in tail.splitlines()[-12:]:
-                say('        ' + ln)
-            say('        确认要重发，请先把旧任务删掉；只有在你确认会人工删旧时，'
-                '才可临时用 DSH_ALLOW_DUPES=1 跳过。')
-            log.close()
-            raise SystemExit(gr.returncode)
-        say('   [门禁] ✓ 判重通过')
+        # 判重只看**本次要提交的这批任务**（mf）。旧版把整个 `_steps.json` 丢给门禁，
+        # 于是「同一批里其他已发布的任务」也被当成重发嫌疑 → 逐条检查必然不过（1027 踩到）。
+        # 做法：把本次涉及的 key 单独写一个临时 steps 文件给门禁。
+        _keys = {f"{m['key']}|{m['platform']}" for m in mf}
+        _prior = {k: v for k, v in state.items()
+                  if isinstance(v, dict) and 'steps' in v and k in _keys}
+        if not _prior:
+            say('   [门禁] 本次提交的任务都没有历史记录（首提），跳过判重')
+            gargs = None
+        else:
+            _tmp_steps = os.path.join(OUT, '_steps_gate.json')
+            io.open(_tmp_steps, 'w', encoding='utf-8', newline='\n').write(
+                json.dumps(_prior, ensure_ascii=False, indent=1))
+            say('   [门禁] 只查本次 %d 条（其中 %d 条有历史）' % (len(_keys), len(_prior)))
+            gargs = [sys.executable, gate, '--batch', BATCH, '--steps', _tmp_steps]
+        if gargs is not None:
+            # 换版重发/重排的**正式通道**：把旧 taskSetId 声明作废，门禁才会放行。
+            # 例：$env:DSH_SUPERSEDE='<旧tid1>,<旧tid2>'
+            _sup = [x for x in (os.environ.get('DSH_SUPERSEDE') or '').split(',') if x.strip()]
+            for _s in _sup:
+                gargs += ['--supersede', _s.strip()]
+            if _sup:
+                say('   [门禁] 已声明 %d 个旧任务作废（DSH_SUPERSEDE）' % len(_sup))
+            gr = subprocess.run(gargs,
+                                capture_output=True, text=True, encoding='utf-8', errors='replace')
+            if gr.returncode != 0:
+                tail = (gr.stdout or '')[-1200:]
+                say(f'   [门禁] ❌ 判重未通过（退出码 {gr.returncode}）→ 已终止发布')
+                for ln in tail.splitlines()[-12:]:
+                    say('        ' + ln)
+                say('        确认要重发，请先把旧任务删掉；只有在你确认会人工删旧时，'
+                    '才可临时用 DSH_ALLOW_DUPES=1 跳过。')
+                log.close()
+                raise SystemExit(gr.returncode)
+            say('   [门禁] ✓ 判重通过')
     if mode in ('publish', 'dry'):
         # 2026-10-15：账号 ID 实测放在最前面 —— 本地 validate/dry 查不出「ID 不在实时列表」，
         # 只有真正提交时平台才拒，所以必须在提交之前拦下来。

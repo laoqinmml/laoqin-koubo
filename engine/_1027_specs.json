@@ -1,0 +1,698 @@
+{
+ "T1|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面用 IMG_7338 人像生图",
+  "cover_title": [
+   "外贸不是你",
+   "救命稻草"
+  ],
+  "cover_emphasis": [
+   "救命稻草"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸不是你",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "救命稻草",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸真不是你翻身的救命稻草",
+   "title_xhs": "外贸真不是普通人翻身的救命稻草",
+   "short_title": "不是救命稻草",
+   "body": "外贸真不是你翻身的救命稻草。这个粉丝 36 岁、手里几十个外债、上着夜班，我跟他说的很直白，先把债搞定，真想学就去找家外贸公司实习。",
+   "tags": [
+    "外贸",
+    "翻身",
+    "负债",
+    "外贸创业",
+    "外贸培训",
+    "劝退",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "普通人"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "photo": "G:\\0 视频未剪辑\\1027\\大号\\IMG_7338.JPG",
+  "cover3x4": "imagegen",
+  "cover3x4_fallback": "template",
+  "insert_images": [
+   {
+    "file": "G:\\0 视频未剪辑\\1027\\2d55c42ecfbbe5a301f8af0d96f40768.png",
+    "duration": 2.0
+   },
+   {
+    "file": "G:\\0 视频未剪辑\\1027\\58d17c0541905b3d6fd17bf693c23918.png",
+    "duration": 2.0
+   }
+  ],
+  "insert_at": "两张截图"
+ },
+ "T1|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "别靠外贸翻身",
+   "先想清楚"
+  ],
+  "cover_emphasis": [
+   "先想清楚"
+  ],
+  "topic_line_1": [
+   {
+    "text": "别靠外贸翻身",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先想清楚",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸不是你翻身的救命稻草",
+   "title_xhs": "外贸不是你翻身的救命稻草，别指望",
+   "short_title": "别当救命稻草",
+   "body": "外贸真不是你翻身的救命稻草。这个粉丝 36 岁、手里几十个外债、上着夜班，我跟他说的很直白，先把债搞定，真想学就去找家外贸公司实习。",
+   "tags": [
+    "外贸",
+    "翻身",
+    "负债",
+    "外贸创业",
+    "外贸培训",
+    "劝退",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "普通人"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "insert_images": [
+   {
+    "file": "G:\\0 视频未剪辑\\1027\\2d55c42ecfbbe5a301f8af0d96f40768.png",
+    "duration": 2.0
+   },
+   {
+    "file": "G:\\0 视频未剪辑\\1027\\58d17c0541905b3d6fd17bf693c23918.png",
+    "duration": 2.0
+   }
+  ],
+  "insert_at": "两张截图"
+ },
+ "T1|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "人到中年",
+   "外贸帮不了"
+  ],
+  "cover_emphasis": [
+   "外贸帮不了"
+  ],
+  "topic_line_1": [
+   {
+    "text": "人到中年",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "外贸帮不了",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "人到中年想翻身，外贸帮不了你",
+   "title_xhs": "人到中年想翻身，外贸帮不了你",
+   "short_title": "外贸帮不了你",
+   "body": "外贸真不是你翻身的救命稻草。这个粉丝 36 岁、手里几十个外债、上着夜班，我跟他说的很直白，先把债搞定，真想学就去找家外贸公司实习。",
+   "tags": [
+    "外贸",
+    "翻身",
+    "负债",
+    "外贸创业",
+    "外贸培训",
+    "劝退",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "普通人"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template",
+  "insert_images": [
+   {
+    "file": "G:\\0 视频未剪辑\\1027\\2d55c42ecfbbe5a301f8af0d96f40768.png",
+    "duration": 2.0
+   },
+   {
+    "file": "G:\\0 视频未剪辑\\1027\\58d17c0541905b3d6fd17bf693c23918.png",
+    "duration": 2.0
+   }
+  ],
+  "insert_at": "两张截图"
+ },
+ "T2|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面用 IMG_7338 人像生图",
+  "cover_title": [
+   "外贸做多久",
+   "才能赚钱"
+  ],
+  "cover_emphasis": [
+   "才能赚钱"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸做多久",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "才能赚钱",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸做多久才能赚到钱",
+   "title_xhs": "外贸做多久才能赚到钱，三个项目讲清",
+   "short_title": "多久才能赚钱",
+   "body": "外贸做多久能赚到钱，我拿手头三个项目说。卷帘那个项目真正赚钱差不多半年起，但前面那一年你得熬得住，生意不是线性的。",
+   "tags": [
+    "外贸",
+    "外贸赚钱",
+    "外贸创业",
+    "项目复盘",
+    "义乌",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "生意"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "photo": "G:\\0 视频未剪辑\\1027\\大号\\IMG_7338.JPG",
+  "cover3x4": "imagegen",
+  "cover3x4_fallback": "template"
+ },
+ "T2|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "多久能赚到",
+   "第一桶金"
+  ],
+  "cover_emphasis": [
+   "第一桶金"
+  ],
+  "topic_line_1": [
+   {
+    "text": "多久能赚到",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "第一桶金",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸干多久才能赚到钱",
+   "title_xhs": "外贸干多久才能赚到钱，一年起步",
+   "short_title": "干多久能赚钱",
+   "body": "外贸做多久能赚到钱，我拿手头三个项目说。卷帘那个项目真正赚钱差不多半年起，但前面那一年你得熬得住，生意不是线性的。",
+   "tags": [
+    "外贸",
+    "外贸赚钱",
+    "外贸创业",
+    "项目复盘",
+    "义乌",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "生意"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template"
+ },
+ "T2|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "外贸多久",
+   "能见到钱"
+  ],
+  "cover_emphasis": [
+   "能见到钱"
+  ],
+  "topic_line_1": [
+   {
+    "text": "外贸多久",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "能见到钱",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸做多长时间才能赚钱",
+   "title_xhs": "外贸做多长时间才能赚钱，三个项目",
+   "short_title": "做多久才赚钱",
+   "body": "外贸做多久能赚到钱，我拿手头三个项目说。卷帘那个项目真正赚钱差不多半年起，但前面那一年你得熬得住，生意不是线性的。",
+   "tags": [
+    "外贸",
+    "外贸赚钱",
+    "外贸创业",
+    "项目复盘",
+    "义乌",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "生意"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template"
+ },
+ "T2|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "三个项目",
+   "讲清周期"
+  ],
+  "cover_emphasis": [
+   "讲清周期"
+  ],
+  "topic_line_1": [
+   {
+    "text": "三个项目",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "讲清周期",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "外贸多久才能赚到钱",
+   "title_xhs": "外贸多久才能赚到钱，三个项目讲",
+   "short_title": "多久能赚到钱",
+   "body": "外贸做多久能赚到钱，我拿手头三个项目说。卷帘那个项目真正赚钱差不多半年起，但前面那一年你得熬得住，生意不是线性的。",
+   "tags": [
+    "外贸",
+    "外贸赚钱",
+    "外贸创业",
+    "项目复盘",
+    "义乌",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "生意"
+   ]
+  },
+  "cover_at": 45.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template"
+ },
+ "T3|大号": {
+  "account_note": "保留拍摄原始开头；不加 BGM；3:4 封面用 IMG_7338 人像生图",
+  "cover_title": [
+   "风控又紧了",
+   "这三点注意"
+  ],
+  "cover_emphasis": [
+   "这三点注意"
+  ],
+  "topic_line_1": [
+   {
+    "text": "风控又紧了",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "这三点注意",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.5,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "F^B 风控又紧了，这三点注意",
+   "title_xhs": "F^B 风控又紧了，这三点必须注意",
+   "short_title": "这三点要注意",
+   "body": "F^B 现在的风控，最严的是 BM。主页和 INS 账号别把所有权放进去，一旦 BM 被封就全卡死，只能等封了再哭。",
+   "tags": [
+    "F^B",
+    "风控",
+    "BM",
+    "账号安全",
+    "绿通号",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "广告投放"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "photo": "G:\\0 视频未剪辑\\1027\\大号\\IMG_7338.JPG",
+  "cover3x4": "imagegen",
+  "cover3x4_fallback": "template"
+ },
+ "T3|小号1": {
+  "account_note": "保留拍摄原始开头；BGM 小号1 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "账号风控严",
+   "别踩这三坑"
+  ],
+  "cover_emphasis": [
+   "别踩这三坑"
+  ],
+  "topic_line_1": [
+   {
+    "text": "账号风控严",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "别踩这三坑",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.4,
+   "pause_keep": 0.8
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "F^B 风控又变严了，这三点要注意",
+   "title_xhs": "F^B 风控又变严了，这三点要留意",
+   "short_title": "这三点要留意",
+   "body": "F^B 现在的风控，最严的是 BM。主页和 INS 账号别把所有权放进去，一旦 BM 被封就全卡死，只能等封了再哭。",
+   "tags": [
+    "F^B",
+    "风控",
+    "BM",
+    "账号安全",
+    "绿通号",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "广告投放"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template"
+ },
+ "T3|小号2": {
+  "account_note": "保留拍摄原始开头；BGM 小号2 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "风控越来越严",
+   "先看这三条"
+  ],
+  "cover_emphasis": [
+   "先看这三条"
+  ],
+  "topic_line_1": [
+   {
+    "text": "风控越来越严",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "先看这三条",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.6,
+   "pause_keep": 0.6
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "F^B 风控又严了，这三点得看",
+   "title_xhs": "F^B 风控又严了，这三点别踩",
+   "short_title": "这三点别踩坑",
+   "body": "F^B 现在的风控，最严的是 BM。主页和 INS 账号别把所有权放进去，一旦 BM 被封就全卡死，只能等封了再哭。",
+   "tags": [
+    "F^B",
+    "风控",
+    "BM",
+    "账号安全",
+    "绿通号",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "广告投放"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template"
+ },
+ "T3|企业号": {
+  "account_note": "保留拍摄原始开头；BGM 企业号 −28dB；3:4 封面走模板",
+  "cover_title": [
+   "风控这三条",
+   "一定要看"
+  ],
+  "cover_emphasis": [
+   "一定要看"
+  ],
+  "topic_line_1": [
+   {
+    "text": "风控这三条",
+    "weight": "strong"
+   }
+  ],
+  "topic_line_2": [
+   {
+    "text": "一定要看",
+    "weight": "accent"
+   }
+  ],
+  "auto_opts": {
+   "pause_trim_min": 1.3,
+   "pause_keep": 0.7
+  },
+  "terms_extra": {
+   "fb": "F^B",
+   "facebook": "F^B",
+   "whatsapp": "W^A",
+   "what's app": "W^A",
+   "whatapp": "W^A",
+   "google": "谷^哥",
+   "谷歌": "谷^哥",
+   "ins": "INS",
+   "b端": "B端",
+   "c端": "C端"
+  },
+  "copy": {
+   "title": "F^B 风控又紧了，这三点务必注意",
+   "title_xhs": "F^B 风控又紧了，这三点务必留意",
+   "short_title": "务必注意这三点",
+   "body": "F^B 现在的风控，最严的是 BM。主页和 INS 账号别把所有权放进去，一旦 BM 被封就全卡死，只能等封了再哭。",
+   "tags": [
+    "F^B",
+    "风控",
+    "BM",
+    "账号安全",
+    "绿通号",
+    "外贸获客",
+    "B端获客",
+    "外贸干货",
+    "出海",
+    "广告投放"
+   ]
+  },
+  "cover_at": 40.0,
+  "subtitle_style": "B_stronger_shadow",
+  "cover3x4": "template",
+  "cover3x4_fallback": "template"
+ }
+}

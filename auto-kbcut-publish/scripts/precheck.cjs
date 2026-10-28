@@ -729,6 +729,15 @@ function checkProject(project) {
       // 一到两句就够，不用写太长」。所以下限从 100 字放宽到 40 字，上限仍是 160。
       add(scope, `${p}：正文 40–160 字`, body && Number(body) >= 40 && Number(body) <= 160, body ? body + ' 字' : '缺失');
       add(scope, `${p}：10 个标签`, tags === '10' || (block.match(/#[^\s#]+/g) || []).length === 10, tags ? tags + ' 个' : '缺失');
+      // 2026-10-28 用户：「检测一下短标题，是不是有些太短了，少于6个字」→ 视频号的短标题
+      // 是独立字段（`short_title`，只有 sph 用），太短在视频号那边展示会显得空，卡 ≥6 字（≤16）。
+      if (p === '视频号') {
+        // 物料里的写法是 `**短标题（6 字）** 不是救命稻草`，要取**粗体标记后面**那句
+        const st = (block.match(/\*\*短标题(?:（[^）]*）)?\*\*\s*(.+)/) || [])[1];
+        const stLen = st ? st.trim().length : 0;
+        add(scope, '视频号：短标题 6–16 字', stLen >= 6 && stLen <= 16,
+          st ? `${st.trim()}（${stLen} 字）` : '缺失');
+      }
     }
     add(scope, '至少一个平台文案块', present.length > 0, present.join('/'));
 

@@ -80,6 +80,13 @@ FILES = [
     '_1023_schedule.py',
     '_1023_insert.py',
     '_1023_reschedule.py',
+    # 2026-10-27：1027 批次（3 选题 × 账号）
+    '_1027_jobs.py',
+    '_1027_specs.json',
+    '_1027_specs_src.py',
+    '_1027_schedule.py',
+    '_1027_insert.py',
+    '_1027_rename.py',
     '_0923_specs.json',
     '_0924_specs.json',
     '_0930_specs.json',
