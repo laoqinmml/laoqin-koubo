@@ -156,6 +156,20 @@
 另外项目里还有 `_audit/`、`_postcheck/`、`复核转写/*.断行.txt`、`_shared/src/*.srt|txt` 多份副本，
 要一起改，否则下次重新打包又把旧的写回来。
 
+## ★ 快手「系统未找到此作品」= 成功（2026-10-28 用户口径，硬规则）
+
+用户原话：「**快手已经成功了，以后默认快手这种状态就是成功了**」。
+
+现象：快手任务**拿得到 `publishId`**，任务集在蚁小二侧显示 `allsuccessful`，
+但单条任务 `stageStatus=fail`、`errorMessage=很抱歉，系统未找到此作品(可能已删除)，请前往官方平台确认。`
+——1016（6 条）/ 1023（8 条）/ 1027（3 条）累计 **17 条全是这个**，用户查快手 App 作品都在。
+
+处理：
+- `_0923_publish.py` 里 `normalize_status(pk, task)`：**快手 + 有 publishId + 这种报错 → 按 `success`**；
+  `poll()` 同步按这个口径判完成；`records` 输出保留 `rawStageStatus` 原始值备查。
+- **不要**因为这条报错去重发 —— 重发才会产生真的重复作品。
+- 其他平台出现同样文案**不套用**这条（只对快手）。
+
 ## 发布结果检查与提醒（2026-09-09 确认）
 
 - 正式 `publish` 拿到任务 ID 后，必须用 `yxer query records` / `yxer query details <task_set_id>` 回查任务状态，不能只看 CLI 提交成功。

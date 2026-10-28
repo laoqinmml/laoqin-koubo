@@ -446,6 +446,23 @@ def task_set_id(rec):
     return d.get('taskSetId') if isinstance(d, dict) else None
 
 
+def normalize_status(pk, task):
+    """把平台侧状态归一化。
+
+    ★ 2026-10-28 用户口径：「快手已经成功了，以后默认快手这种状态就是成功了」。
+    快手（目前只有大号发）拿得到 publishId，但蚁小二回查固定报
+    「很抱歉，系统未找到此作品(可能已删除)」——1016 / 1023 / 1027 累计 17 条全这样，
+    用户到快手 App 确认作品**其实在**。所以「有 publishId 的快手失败」一律按成功算，
+    不再计入失败、也不再触发重发。
+    """
+    st = task.get('stageStatus') or ''
+    err = task.get('errorMessage') or ''
+    pid = task.get('publishId')
+    if pk == '快手' and pid and (st == 'fail' or '系统未找到此作品' in err):
+        return 'success'
+    return st
+
+
 def poll(tid, every=10, limit=None):
     """只做**提交确认**用的短轮询：大文件（100~270MB）上传远超任何合理窗口，
     长等只会把整批拖成几小时。真正的成功判定统一在 `records` 子命令里按 publishId 回查
@@ -469,7 +486,9 @@ def poll(tid, every=10, limit=None):
     while time.time() - t0 < limit:
         j = yx('query', 'details', tid, '--json')
         tasks = ((j.get('data') or {}).get('tasks') or [])
-        st = [t.get('stageStatus') for t in tasks]
+        # 快手「系统未找到此作品」但已有 publishId → 按成功（2026-10-28 用户口径，见 normalize_status）
+        st = [('success' if (t.get('publishId') and '系统未找到此作品' in (t.get('errorMessage') or ''))
+               else t.get('stageStatus')) for t in tasks]
         if tasks and all(x in ('success', 'fail') for x in st):
             return st
         time.sleep(every)
@@ -781,7 +800,8 @@ def cmd_records(a):
         if tid:
             j = yx('query', 'details', tid, '--json')
             for t in ((j.get('data') or {}).get('tasks') or []):
-                d.update({'stageStatus': t.get('stageStatus'), 'stages': t.get('stages'),
+                d.update({'stageStatus': normalize_status(m['platform'], t),
+                          'rawStageStatus': t.get('stageStatus'), 'stages': t.get('stages'),
                           'publishId': t.get('publishId'),
                           'errorMessage': t.get('errorMessage'), 'openUrl': t.get('openUrl')})
         rows.append(d)
