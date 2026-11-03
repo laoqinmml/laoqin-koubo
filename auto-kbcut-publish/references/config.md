@@ -498,6 +498,11 @@ E:\自动剪辑\0921\0921_企业号_MVI_4424_KBcut_投放技巧已经开源\
 > - 压字统一走 `scripts/cover_build.py --aspect 3:4|4:3`，版式见 [cover-layout.md](cover-layout.md)。
 > - `input_choices.cover_3x4_mode` / `cover_4x3_mode` 写 `aibase`；`precheck` 对 `aibase` 跳过模板几何门。
 > - **不再抽帧出封面、不再让模型把标题画进画面**；下文「生图封面（3:4）执行细节」只在**重出底图**时才用得上。
+>
+> **接线（2026-11-03）**：`_0923_batch.py --stage covers` 默认就走这条路（`cover_route=aibase`），
+> 在 `aibase_covers()` 里调 `cover_build.py` 出两版，一次两条，不再抽帧。
+> spec 字段：`cover_title`（竖版 1–2 行，必填）、`cover_title_wide`（横版 1–3 行，不写复用 `cover_title`）。
+> 真要临时切回老路线，spec 里写 `cover_route: imagegen` 或 `template`。
 
 **封面标题必须紧扣口播的核心主题思想**（2026-10-09 用户规则，点名 小号1 / 小号2 / **企业号**）：
 

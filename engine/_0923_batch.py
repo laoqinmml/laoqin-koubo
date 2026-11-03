@@ -62,6 +62,10 @@ SEMANTIC = os.path.join(DS, '_0921_srt_semantic.py')
 QC = os.path.join(DS, '_0921_qc_srt.py')
 PRECHECK = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\scripts\precheck.cjs')
 MOTION = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\motion\make-motion.cjs')
+# 2026-11-03 用户规则：所有账号统一用同一套 AI 底图（竖 3:4 + 横 4:3），只换标题。
+SKILL = r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish'
+COVER_BUILD = os.path.join(SKILL, 'scripts', 'cover_build.py')
+COVER_BASES = os.path.join(SKILL, 'assets', 'cover-base')
 ENV = r'C:\Users\NBAMA\Documents\自动剪辑\.env'
 
 TERMS = {'skill': 'Skill', 'github': 'GitHub', 'ai': 'AI', 'api': 'API',
@@ -876,6 +880,36 @@ def pick_pose(j, s):
     return i + 1, poses[i]
 
 
+def fetch_image(url, out, proxy=''):
+    """拉生图结果图。requests 优先（可走代理），curl 兜底。
+
+    2026-11-03 实测：接口有时**只回 url、不回 b64**，而下载域名走 curl 会被拒
+    （本机 curl 是 Schannel 版，受限环境下连不上；带不带代理都一样），
+    于是「生图成功」被误判成失败、退回模板封面。这里改成 requests 下载。
+    """
+    try:
+        import requests
+        s = requests.Session()
+        s.trust_env = False
+        kw = {'timeout': 180}
+        if proxy:
+            kw['proxies'] = {'http': proxy, 'https': proxy}
+        r = s.get(url, **kw)
+        if r.status_code == 200 and len(r.content) > 10000:
+            io.open(out, 'wb').write(r.content)
+            return r.content
+        print(f'     · requests 下载 HTTP {r.status_code} / {len(r.content)}B')
+    except Exception as e:                       # noqa: BLE001
+        print(f'     · requests 下载异常：{e}')
+    cmd = ['curl.exe', '-sS', '-L', '--connect-timeout', '20', '--max-time', '180']
+    if proxy:
+        cmd += ['-x', proxy]
+    run(cmd + ['-o', out, url], timeout=300)
+    if os.path.exists(out) and os.path.getsize(out) > 10000:
+        return io.open(out, 'rb').read()
+    return None
+
+
 def imagegen_cover(j, title, out_png, W, spec=None):
     """gpt-image-2 图生图出 3:4 封面（失败返回 False，由调用方回退模板）。"""
     tpl_path = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\references'
@@ -951,9 +985,7 @@ def imagegen_cover(j, title, out_png, W, spec=None):
         import base64
         raw = base64.b64decode(item['b64_json'])
     elif item.get('url'):
-        rr = run(['curl.exe', '-sS', '-L', item['url'], '-o', os.path.join(W, '_gen_raw.png')])
-        if os.path.exists(os.path.join(W, '_gen_raw.png')):
-            raw = io.open(os.path.join(W, '_gen_raw.png'), 'rb').read()
+        raw = fetch_image(item['url'], os.path.join(W, '_gen_raw.png'), proxy)
     if not raw:
         print('     !! 生图无图像数据：' + json.dumps(d, ensure_ascii=False)[:300])
         return False
@@ -975,11 +1007,54 @@ def imagegen_cover(j, title, out_png, W, spec=None):
     return ok
 
 
+def aibase_covers(j, s, D):
+    """2026-11-03 用户规则：所有账号（大号/小号1/小号2/企业号）统一用同一套 AI 底图，
+    竖版 3:4 两行、横版 4:3 三行，只换标题。底图本身不带任何文字，字由 cover_build.py 压。
+
+    spec 字段：
+      cover_title        竖版用的 1-2 行（必填）
+      cover_title_wide   横版用的 1-3 行；不写就复用 cover_title
+    """
+    stem = j['stem']
+    base_lines = [str(t).strip() for t in (s.get('cover_title') or []) if str(t).strip()]
+    wide_lines = [str(t).strip() for t in (s.get('cover_title_wide') or []) if str(t).strip()] or base_lines
+    if not base_lines:
+        raise SystemExit(f"{j['key']} 没有 cover_title，出不了封面")
+
+    jobs = [
+        ('3:4', base_lines[:2], os.path.join(COVER_BASES, 'portrait_3x4.png'),
+         f"{stem}_3-4_封面.png", 1080, 1440),
+        ('4:3', wide_lines[:3], os.path.join(COVER_BASES, 'landscape_4x3.png'),
+         f"{stem}_4-3_封面.png", 1440, 1080),
+    ]
+    for aspect, lines, base, png, w, h in jobs:
+        if not os.path.exists(base):
+            raise SystemExit(f"缺封面底图 {base}（技能 assets/cover-base/ 下应有）")
+        out = os.path.join(D, png)
+        cmd = [sys.executable, COVER_BUILD, '--aspect', aspect,
+               '--base', base, '--out', out, '--line1', lines[0]]
+        for i, ln in enumerate(lines[1:], start=2):
+            cmd += [f'--line{i}', ln]
+        r = run(cmd, timeout=300)
+        if r.returncode != 0:
+            raise SystemExit(f"{j['key']} {aspect} 封面压字失败："
+                             + ((r.stderr or r.stdout or '')[-500:]))
+        print(f"     ✓ {png} {w}×{h}（AI 底图 {' / '.join(lines)}）")
+
+
 def stage_covers(j):
     s = spec_for(j)
     W, D = work_dir(j), deliv_dir(j)
     os.makedirs(D, exist_ok=True)
     ch = json.load(io.open(os.path.join(W, 'input_choices.json'), encoding='utf-8-sig'))
+
+    # 2026-11-03：默认走「同一套 AI 底图 + 压字」，所有账号一致。
+    # 老路线（imagegen / template）保留：spec 里写 cover_route 显式切回去即可。
+    if str(s.get('cover_route') or 'aibase').lower() == 'aibase':
+        ch['cover_3x4_mode'] = ch['cover_4x3_mode'] = 'aibase'
+        json.dump(ch, io.open(os.path.join(W, 'input_choices.json'), 'w', encoding='utf-8', newline='\n'),
+                  ensure_ascii=False, indent=2)
+        return aibase_covers(j, s, D)
     dark = os.path.join(STYLE, 'founder-interview-dark', 'cover.html')
     ch['cover_source'] = ch['cover_template_source'] = dark
     ch['cover_copy'] = os.path.join(W, 'cover.html')
