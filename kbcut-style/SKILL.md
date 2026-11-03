@@ -31,7 +31,7 @@ description: 选择、列出、解析或安装 KB Cut 使用的 HyperFrames `fra
 
 ## 内置风格
 
-- `founder-interview` / `创始人访谈`：创始人、老师、顾问、专家口播采访。上方固定话题与资历，正文与正常文字使用 `ChillDuanHeiSongMedium`，需要加粗时切到 `ChillDuanHeiSongBold`，封面标题使用 `优设标题黑`；封面使用同一风格文件中的独立封面规则，默认提炼 6-8 个汉字、3 行排版，并采用 100% 羽化镜面蒙版形成中心聚焦。
+- `founder-interview` / `创始人访谈`：创始人、老师、顾问、专家口播采访。上方固定话题与资历，正文与正常文字使用 `ChillDuanHeiSongMedium`，需要加粗时切到 `ChillDuanHeiSongBold`，封面标题使用 `优设标题黑`；封面使用同一风格文件中的独立封面规则，默认提炼 12-16 个汉字（两行各 6-8 字、三行各 4-6 字）、3 行排版，并采用 100% 羽化镜面蒙版形成中心聚焦。
 
 ## 解析优先级
 

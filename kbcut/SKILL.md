@@ -659,7 +659,7 @@ node $KBCUT/scripts/make-cover.cjs \
   --png <工作目录>/交付文件/<stem>_<aspect>_封面.png
 ```
 
-也可以用 `--background <已选好的静帧.png>` 替代 `--video --at`。脚本负责：抽取干净静帧、按 6-8 字规则分成 3 行、套用 `frame.md` 的 `cover-spacing` 与 `cover-aspect-variants`、复制封面标题字体、生成组合并快照成 PNG。
+也可以用 `--background <已选好的静帧.png>` 替代 `--video --at`。脚本负责：抽取干净静帧、按 12-16 字规则分成 3 行、套用 `frame.md` 的 `cover-spacing` 与 `cover-aspect-variants`、复制封面标题字体、生成组合并快照成 PNG。
 
 封面与动态字幕使用同一份 `frame.md` 的字体来源和品牌约束，**但封面是独立组合，不复用包装布局**：它有自己的间距块、自己的画幅变体和自己的裁切锚点（`input_choices.json` 的 `cover` 字段）。任何情况下都不得把带字幕、资历栏或调试标记的包装帧当封面。
 
@@ -667,9 +667,9 @@ node $KBCUT/scripts/make-cover.cjs \
 
 标题字号不写死，由脚本按安全区推导：取"最长行塞进 `title-max-width`"和"所有行塞进 `title-block-max-height`"两个约束里更紧的那个，再受 `title-size-max` 封顶。控制台会打印实际字号和是哪个约束在起作用。觉得标题偏小时，改 `frame.md` 的标题块预算，而不是给某一条视频硬写一个字号——前者让这个风格的所有视频一起变。
 
-标题字数为 6-8 字、默认均分成 3 行。**不存在独立的"每行几字"规则**：6-8 字分 3 行本来就是每行 2-3 字，字号自适应。均分会把词切断时（比如「内容永远大于技术」被切成"内容永/远大于/技术"），在 `cover_title` 传数组按语义手工断行。控制台会打印实际分行结果，看到不对就改成数组。
+标题字数为 12-16 字、默认均分成 3 行。**不存在独立的"每行几字"规则**：12-16 字分 3 行本来就是每行 4-6 字，字号自适应。均分会把词切断时（比如「内容永远大于技术」被切成"内容永/远大于/技术"），在 `cover_title` 传数组按语义手工断行。控制台会打印实际分行结果，看到不对就改成数组。
 
-生成后必须检查无调试标记的干净 PNG，确认主标题完整落在安全区内、是白色大字、字数符合 6-8 字、背景明亮开放且无蒙版，才能判定封面完成。
+生成后必须检查无调试标记的干净 PNG，确认主标题完整落在安全区内、是白色大字、字数符合 12-16 字、背景明亮开放且无蒙版，才能判定封面完成。
 
 **标题压住人物是预期效果，不算失败。** 封面上文字是第一视觉，画面是衬托，这与片内字幕带绝不能遮脸的规则正好相反，不要混用同一套判断。白字落在画面亮部导致看不清时，换背景帧时间点或调 `cover.anchor`，不要加蒙版或描边。
 
@@ -807,6 +807,7 @@ node $KBCUT/scripts/make-publish.cjs \
 - 2026-09-16：Windows 下 `make-cover.cjs` 报 `hyperframes snapshot failed → spawnSync npx ENOENT`，封面 HTML 正常生成（标题、字号、落位都对）但 `--png` 不产出。根因是脚本内部用 `spawnSync("npx", …)` 调快照，而 Windows 上 `npx` 实际是 `npx.cmd`，不加 `shell: true` 时 Node 解析不到。处置：页面生成后用同一环境手动补跑 `npx hyperframes snapshot <输出目录> --at 0.5s`，再从 `<输出目录>\snapshots\` 取 `frame-*.png`。另注意 **snapshot 每次运行会清空自己的 `snapshots/` 目录**，要多张快照必须逐张跑完立刻取走，或分别输出到不同目录，否则只剩最后一张。
 - 2026-09-16：新增风格预设 `founder-interview-dark`。与 `founder-interview` 共用 `frame.md`、`template.html` 和全部字体，**只替换封面模板**：封面仍是整幅截图，上面加一层 50% 黑蒙版（`rgba(0,0,0,0.5)`），标题改为纯白、整体上下居中。用于背景明亮或杂乱、白字黑底更好读的场景。风格是按目录名自动发现的，新增预设只需在 `$kbcut-style/assets/frame-presets/` 下建同名目录并放齐 `frame.md` / `template.html` / `cover.html` / `gsap.min.js` / `fonts/`。
 - 2026-09-16：`make-cover.cjs` 会按 `frame.md` 校验封面标题字数（founder-interview 家族为 6–8 字）。超字数只告警不失败，但会挤压安全区：实测「WA自动回复 / 这三个最值钱」（12 字）字号被压到 13.07cqw，压到 8 字后回到 19.60cqw。写封面标题时先按预算字数提炼，别等告警。
+  **2026-11-03 更新：该口径作废，改成 12-16 字（两行各 6-8 字、三行各 4-6 字）。** 原因：8 字上限是风格预设的原始设定，实测 8 字撑不满画面宽 80%，且参考账号（印心道源，吴道源）的封面是 12-18 字，按 8 字卡会把正常封面全打成告警。同步改动：`frame.md`（两个 founder 预设）× 4 处、`make-cover.cjs` 告警阈值与提示、`precheck.cjs` 文案、`auto-kbcut-publish` 的 `SKILL.md` 与 `config.md`、`kbcut-style/SKILL.md`。
 - 2026-09-16：出双封面（16:9 + 3:4）时踩坑：`make-cover.cjs` 的画布尺寸取自 **`input_choices.width` / `input_choices.height`（也就是项目画幅）**，`cover.aspect_ratio` 只决定排版变体、不决定画布大小。只改 `cover.aspect_ratio` 再跑两遍，会得到两张**完全一样**的 1080×1920 PNG，文件名不同而已。要出真正的双封面，必须每次把 `width`/`height` 也改成目标比例（3:4 → 1080×1440、16:9 → 1920×1080），出完核对 PNG 实际尺寸再交付。
 - 2026-09-16：`make-cover.cjs` 按 **项目工作目录** 找字体（`<工作目录>/fonts/<FONT_COVER_TITLE>`），不是按风格预设目录找。新建项目时只复制 `frame.md` / `template.html` 而不带 `fonts/`，会直接失败在 `font file missing: <工作目录>\fonts\优设标题黑.ttf`。**复制风格必须整目录复制**（`frame.md`、`template.html`、`cover.html`、`gsap.min.js`、`fonts/`），`$kbcut-style --copy-to` 本来就是这么做的，手工建项目时别漏 `fonts/`。
 - 2026-09-16：给双封面命名时不要用 **`3:4` / `16:9` 这种带冒号的字符串做文件名**——冒号在 Windows 文件名里非法，写入会静默截断成 0 字节的废文件（`xxx_3:4_封面.png` → `xxx_3`），拼预览图时表现为「封面丢失」。文件名用 `3-4` / `16-9`，比例字符串只放进 `input_choices` 的 `cover.aspect_ratio`。

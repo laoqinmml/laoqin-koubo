@@ -106,15 +106,15 @@ components:
   cover-design:
     priority: "User's current explicit request > project .kbcut and cover/design principle files > this cover-design component > this frame's general layout rules > generic defaults."
     independence: "The cover is an independent HyperFrames composition, not a reused process frame, dynamic-caption frame, or debug frame."
-    title: "Extract the video's core idea into a 6-8 Chinese-character title broken into two whole lines on meaning; never stack raw subtitle sentences on the cover."
-    layout: "Landscape: line 1 on the left, line 2 on the right of the subject, both at 42cqh. Portrait: line 1 near the top edge, line 2 near the bottom edge, 80% width justified."
+    title: "Extract the video's core idea into a 12-16 Chinese-character title broken into two whole lines on meaning; never stack raw subtitle sentences on the cover."
+    layout: "Portrait (3:4): two lines stacked at the top, each justified edge-to-edge across the safe width, block ending just above the subject's hairline; the credential card sits under the chin with its left edge on the title's ink edge. Landscape (4:3): three lines stacked in the left column with the subject on the right; each line justified inside that column; the credential card sits directly under the title (~28px gap), all three left-aligned."
     typography: "Bundled 优设标题黑 cover-title face, primary weight 400, white. Font size is dynamic: make-cover derives the largest size that fits the longest line inside its side/band width and the title block height, capped by title-size-max. Longer or more text renders smaller automatically in both orientations."
     size-adaptation: "Never hard-code a cover title size for a given video. More characters or a longer line reduce the derived size; fewer characters allow a larger size, always bounded by the per-aspect title-max-width and title-size-max."
     word-integrity: "Pass cover_title as explicit whole lines and break on meaning. A complete word, term, number, or phrase must never be split across two lines; when a line is long the font shrinks instead of wrapping or cutting a word."
     subjectRelation: "The title is the cover's primary read and may sit over the filmed person's body or background, but keep the face visible: choose a background frame and cover anchor so lines stay in their side or edge zones instead of over the eyes, mouth, or head."
     copyLimit: "Do not add explanatory subtitles, labels, badges, or decorative copy unrelated to the core point."
     mask: "Do not darken the cover with a vignette or shadow. Keep the background clean and focus the composition through crop, spacing, and type placement instead."
-    verification: "Before delivery, inspect a clean PNG snapshot with no debug marks: the title sits fully inside the safe area, reads as white type, stays within 6-8 characters, keeps every line one complete word/term with no mid-word wrap, and does not cover the speaker's face."
+    verification: "Before delivery, inspect a clean PNG snapshot with no debug marks: the title sits fully inside the safe area, reads as white type, stays within 12-16 characters, keeps every line one complete word/term with no mid-word wrap, and does not cover the speaker's face."
 
 templates:
   package:
@@ -332,7 +332,7 @@ the room as its background, use clean footage or a clean still and compose it sp
 cover.
 
 Write the cover title after reading the whole clip and extracting its core idea. The Chinese main
-title is 6-8 characters total, broken into **two whole lines on meaning**. Landscape places line 1
+title is 12-16 characters total, broken into **two whole lines on meaning**. Landscape places line 1
 on the left and line 2 on the right; portrait places line 1 near the top edge and line 2 near the
 bottom edge. Pass the lines explicitly as `cover_title`; never let an even split cut a word. Do
 not pile raw subtitle sentences onto the cover, and do not create a claim that the source material
@@ -358,7 +358,7 @@ Use a bright, open cover composition: no vignette, no dark scrim, no shadow mask
 block. Focus the composition through crop, spacing, title placement, and line breaks instead.
 
 Before delivery, inspect a clean PNG snapshot with no debug marks. The cover passes when the title
-sits fully inside the safe area, reads as white type, follows the 6-8 character rule, keeps every
+sits fully inside the safe area, reads as white type, follows the 12-16 character rule, keeps every
 line one complete word/term with no mid-word wrap, does not cover the speaker's face, and the
 background stays bright and open with no scrim.
 
@@ -408,7 +408,7 @@ Cover template (`cover.html`) placeholders:
 
 | Field | Placeholder | Form |
 | --- | --- | --- |
-| `cover_title` | `{{COVER_TITLE_LINES}}` | 3 `<div class="cover-title-line">` lines, 3-4 characters each |
+| `cover_title` | `{{COVER_TITLE_LINES}}` | 3 `<div class="cover-title-line">` lines, 4-6 characters each (12-16 total) |
 | `cover_background` | — | supplied as `{{COVER_BACKGROUND_SRC}}`, a still extracted by `make-cover.cjs` |
 
 The cover stays an **independent composition**: it shares this preset's fonts, colors and

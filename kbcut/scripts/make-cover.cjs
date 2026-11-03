@@ -84,7 +84,7 @@ function splitTitle(title) {
  * Sizes are cqw (a share of composition width) while the height budget is cqh
  * (a share of composition height), so the vertical bound is resolved in pixels
  * and converted back. Deriving this is also what removes the old contradiction
- * between "6-8 characters total" and a fixed per-line count: the line length
+ * between "12-16 characters total" and a fixed per-line count: the line length
  * follows from the title, and the size follows from the line length.
  */
 function deriveTitleSize(lines, vars, width, height) {
@@ -210,9 +210,12 @@ function main() {
     String(coverRules.title || "") + String(coverRules.verification || ""),
   );
 
-  if (!freeformCover && (titleLength < 6 || titleLength > 8)) {
+  // 2026-11-03 用户口径：整块 12-16 字（两行各 6-8 字、三行各 4-6 字），两行字数尽量相等。
+  // 上限从 8 放到 16 —— 8 字是风格预设的原始设定，实测撑不满 80% 宽度，
+  // 参考账号（印心道源）的成片封面是 12-16 字，按 8 字卡会天天告警。
+  if (!freeformCover && (titleLength < 12 || titleLength > 16)) {
     console.warn(
-      `⚠ 封面标题 ${titleLength} 字，frame.md 规定 6-8 字。` +
+      `⚠ 封面标题 ${titleLength} 字，frame.md 规定 12-16 字。` +
         `字数超出会挤压安全区，请回到核心观点重新提炼。`,
     );
   }
@@ -265,17 +268,30 @@ function main() {
   // grows to roughly five CJK-width units (or a mix with latin/digits), squeeze
   // the title to 7cqw so the side text stays clear of the face zone.
   const cjk = new RegExp('[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]');
+  // ASCII 字符的**墨迹宽度**（除以汉字墨迹 0.92 归一成「汉字宽」单位）。
+  // 2026-11-03 重标定：旧版把大写一律按 0.79 估，但 I / J / L / T 这类窄字母实际只有
+  // 0.37~0.64，于是「AI先筛」「只对接A级」这种行字号被算大、墨迹只有 71%~74%，
+  // 3:4 两行等宽门判 FAIL。这里改成逐字符实测表（优设标题黑，1000px 下量 getbbox 宽）。
+  const ASCII_UNITS = {
+    A: 0.813, B: 0.839, C: 0.825, D: 0.839, E: 0.739, F: 0.760, G: 0.830, H: 0.839,
+    I: 0.401, J: 0.583, K: 0.817, L: 0.697, M: 0.964, N: 0.839, O: 0.822, P: 0.812,
+    Q: 0.783, R: 0.817, S: 0.797, T: 0.776, U: 0.839, V: 0.807, W: 0.974, X: 0.816,
+    Y: 0.785, Z: 0.816,
+    a: 0.655, b: 0.692, c: 0.692, d: 0.707, e: 0.682, f: 0.438, g: 0.724, h: 0.692,
+    i: 0.379, j: 0.450, k: 0.670, l: 0.379, m: 0.859, n: 0.692, o: 0.672, p: 0.727,
+    q: 0.682, r: 0.628, s: 0.650, t: 0.494, u: 0.692, v: 0.649, w: 0.722, x: 0.638,
+    y: 0.660, z: 0.597,
+    0: 0.803, 1: 0.420, 2: 0.795, 3: 0.766, 4: 0.750, 5: 0.803, 6: 0.795, 7: 0.683,
+    8: 0.804, 9: 0.799,
+  };
   function lineUnits(text) {
     let units = 0;
     for (const ch of String(text)) {
       if (cjk.test(ch)) units += 1;
       else if (/\s/.test(ch)) units += 0.35;
-      // 2026-10-10 实测修正：旧版所有拉丁/数字都按 0.62 算，但**大写拉丁**（FB/BM/API/MV 这类）
-      // 在这个超粗中文字体里实际约 0.79em —— 于是「FB开户」「获客选FB」这种行被排得过大，
-      // precheck 的 3:4「两行撑满 ≈80%」判 FAIL（实测 88.4% / 86.5%）。按大小写分开估：
-      // 大写 0.79、小写与数字 0.58（标定依据：两次实测反解均为 0.79）。
-      else if (/[A-Z]/.test(ch)) units += 0.79;
-      else if (/[0-9a-z]/.test(ch)) units += 0.58;
+      else if (ASCII_UNITS[ch] !== undefined) units += ASCII_UNITS[ch];
+      else if (/[A-Z]/.test(ch)) units += 0.80;
+      else if (/[0-9a-z]/.test(ch)) units += 0.67;
       else units += 0.45;
     }
     return units;
@@ -395,7 +411,7 @@ function main() {
     if (produced.length === 0) fail(`snapshot produced no PNG in ${staging}`);
     fs.copyFileSync(path.join(staging, produced[0]), png);
     console.log(`\n✓ 封面 PNG  ${png}`);
-    console.log("  交付前请检查：标题完整落在安全区内、白色大字、6-8 字、背景明亮无蒙版。");
+    console.log("  交付前请检查：标题完整落在安全区内、白色大字、12-16 字、背景明亮无蒙版。");
     console.log("  标题压住人物是预期效果，不算失败。");
   } else {
     console.log(`\n下一步：npx hyperframes snapshot ${outputDir} --at 0.5s -o <目录>`);

@@ -609,11 +609,11 @@ function checkProject(project) {
         add(scope, '3:4 两行撑满 ≈80% 宽', w.every((p) => p >= 78 && p <= 84), w.map((p) => p.toFixed(1) + '%').join(' / '));
         add(scope, '3:4 两行宽度一致（差 ≤45px）', spread <= 45, `${spread}px`);
         // 2026-10-12 更正：**「两行等宽」是软口径**，不是 precheck 该拦的硬门。
-        // 实测两行各 4–6 字、墨迹差 ≤4% 画面宽（≤45px）时视觉完全一致；
+        // 实测两行各 6–8 字、墨迹差 ≤4% 画面宽（≤45px）时视觉完全一致；
         // 各条标题字数本来就会略有差异（1 个汉字宽度），按硬门判会把正常封面判 FAIL。
         if (units.length === 2 && units[0] !== units[1]) {
           warn(scope, '3:4 两行字数一致（等宽排版口径）', false,
-            `${units[0]} 字 / ${units[1]} 字；两行各 4–6 字即可，字数相同更齐`);
+            `${units[0]} 字 / ${units[1]} 字；两行各 6–8 字即可，字数相同更齐`);
         }
         add(scope, '3:4 标题块垂直居中（偏差 ≤15px）', off <= 15, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
       }
