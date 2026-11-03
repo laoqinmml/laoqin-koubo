@@ -5,6 +5,21 @@
 **两张底图都由 gpt-image-2 图生图生成，画面里没有任何文字**；标题和身份栏是后期用 PIL 压上去的。
 所以同一张底图可以复用到多条视频，换标题不用重出图、不烧生图额度。
 
+## ★ 全账号共用一套底图（2026-11-03 用户规则）
+
+> 「后面的封面 不管大号小号企业号，都用同一套 AI 底图（横屏+竖屏），只是封面的标题不同。」
+
+| 画幅 | 底图 |
+|---|---|
+| 竖版 3:4（1080×1440） | `assets/cover-base/portrait_3x4.png` |
+| 横版 4:3（1440×1080） | `assets/cover-base/landscape_4x3.png` |
+
+- **不按账号分流**：大号 / 小号1 / 小号2 / 企业号，出的都是这两张底图 + 各自标题。
+- **不做抽帧封面**，也不再让模型把标题画进画面（会错字，且无法复用）。
+- `input_choices.cover_3x4_mode` / `cover_4x3_mode` 统一写 `aibase`。
+- 底图本身不用每条重生成；除非换人设 / 换衣 / 换季，才用 `cover-prompt-photography.md` 的提示词重出一套，
+  出完覆盖这两个文件即可（记得**去掉提示词里的标题文字段**）。
+
 ---
 
 ## 竖版 3:4（1080×1440）
@@ -65,18 +80,19 @@
 字体自动解析：先找 `kbcut-style/assets/frame-presets/founder-interview/fonts/`，
 再找 Windows 用户字体目录（阿里巴巴普惠体装在那里），都没有才报错；可用 `--font-*` 显式指定。
 
-示例底图（不含文字，可直接复用）在本机 `E:\DSH\自动剪辑DS\_1103_封面样张\`：
-`base_final.png`（竖版 1080×1440）、`base_wide.png`（横版 1440×1080）。
+示例底图（不含文字，可直接复用）已随技能进仓库：
+`assets/cover-base/portrait_3x4.png`（竖版 1080×1440）、`assets/cover-base/landscape_4x3.png`（横版 1440×1080）。
+本机另有一份样例在 `E:\DSH\自动剪辑DS\_1103_封面样张\`。
 
 ```powershell
 # 竖版 3:4（两行）
 & "<python>" auto-kbcut-publish/scripts/cover_build.py --aspect 3:4 `
-    --base base_final.png --out "out/竖版_3-4/新.png" `
+    --base auto-kbcut-publish/assets/cover-base/portrait_3x4.png --out "out/竖版.png" `
     --line1 "客户不回你" --line2 "是因为你不够专业"
 
 # 横版 4:3（三行）
 & "<python>" auto-kbcut-publish/scripts/cover_build.py --aspect 4:3 `
-    --base base_wide.png --out "out/横版_4-3/新.png" `
+    --base auto-kbcut-publish/assets/cover-base/landscape_4x3.png --out "out/横版.png" `
     --line1 "客户不回你" --line2 "不是嫌你贵" --line3 "是你不专业"
 ```
 

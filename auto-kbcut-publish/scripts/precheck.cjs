@@ -589,10 +589,10 @@ function checkProject(project) {
     // ②生图版（gpt-image-2 图生图，大号有单独人像照片时按 config.md 走这条）标题由模型画进画面，
     // 位置/宽度不受 cover.html 控制，那三条模板几何门对它天然不成立（还会把明亮背景误判成亮字）。
     // 因此按 input_choices.cover_3x4_mode 分流：生图只校验尺寸，并提示人工核验标题文字与身份。
-    const imagegen = String(ch.cover_3x4_mode || '').toLowerCase() === 'imagegen';
+    const imagegen = ['imagegen', 'aibase'].includes(String(ch.cover_3x4_mode || '').toLowerCase());
     if (imagegen) {
-      add(scope, '3:4 封面走生图（几何门跳过，需人工核验标题文字/身份）', true,
-        `cover_3x4_mode=imagegen；` + (() => { const g = portraitGeometry(c34); return g ? `亮带启发式实测 ${g.pct.map((p) => p.toFixed(1) + '%').join('/')}（仅供参考）` : '未识别到亮字'; })());
+      add(scope, '3:4 封面走生图/共用底图（几何门跳过，需人工核验标题文字/身份）', true,
+        `cover_3x4_mode=${ch.cover_3x4_mode}；` + (() => { const g = portraitGeometry(c34); return g ? `亮带启发式实测 ${g.pct.map((p) => p.toFixed(1) + '%').join('/')}（仅供参考）` : '未识别到亮字'; })());
     } else if (founderCover) {
       const g = portraitGeometry(c34);
       if (!g) add(scope, '3:4 封面标题几何', false, '未识别到亮字');
@@ -646,13 +646,13 @@ function checkProject(project) {
       // 被亮字启发式当成墨迹（实测把正常封面量成 94.8%、x0=0）——像素几何门对它不成立。
       // 因此 `cover_4x3_mode === 'imagegen'` 时：宽度门与居中门都降级为 WARN（读数留作参考），
       // 硬门改成「生图路线 + 需人工核验标题文字与人物身份」（与 3:4 生图版一模一样的口径）。
-      const ig43 = String(ch.cover_4x3_mode || '').toLowerCase() === 'imagegen';
+      const ig43 = ['imagegen', 'aibase'].includes(String(ch.cover_4x3_mode || '').toLowerCase());
       add(scope, '4:3 标题没有偏小（≥60%）', g.pct >= 60, `${g.pct.toFixed(1)}%`, 'WARN');
       if (ig43) {
         warn(scope, '4:3 单行标题宽度 82%~92% 画面宽（生图版仅参考）',
           g.pct >= 82 && g.pct <= 92, `整体 ${g.pct.toFixed(1)}%（x ${g.x0}..${g.x1}）`);
-        add(scope, '4:3 封面走生图（几何门跳过，需人工核验标题文字/人物身份）', true,
-          'cover_4x3_mode=imagegen');
+        add(scope, '4:3 封面走生图/共用底图（几何门跳过，需人工核验标题文字/人物身份）', true,
+          `cover_4x3_mode=${ch.cover_4x3_mode}`);
         warn(scope, '4:3 标题块垂直居中（生图版标题落顶部标题带，仅参考）',
           Math.abs(g.center - g.frameCenter) <= 20, `中心 ${g.center.toFixed(0)} vs ${g.frameCenter}`);
       } else {
