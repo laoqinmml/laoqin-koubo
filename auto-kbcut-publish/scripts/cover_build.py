@@ -37,8 +37,9 @@ ASPECTS = {
         card_top=0.645, name_px=38, det_px=22,
     ),
     "4:3": dict(
-        size=(1440, 1080), side=64, text_right=790, top=150,
-        budget=0.379, lines=3, sizing="perline", gap_max=0.0,
+        # 2026-11-04 用户：横版标题右侧别压到头发 → 文本列从 790 收到 730，字距封顶 0.12 字号
+        size=(1440, 1080), side=64, text_right=730, top=150,
+        budget=0.379, lines=3, sizing="perline", gap_max=0.12,
         card_top=0.545, name_px=34, det_px=20,
     ),
 }
@@ -144,9 +145,9 @@ class Cover:
             widths = [db.textlength(c, font=font) for c, _ in chars]
             natural = sum(widths)
             gap = (avail - natural) / max(1, len(chars) - 1)
-            if gap_max and gap > size * gap_max:      # 可选：字距封顶后整行居中
+            if gap_max and gap > size * gap_max:      # 字距封顶后改为左对齐，不整行居中
                 gap = size * gap_max
-                x = self.SIDE + (avail - natural - gap * (len(chars) - 1)) / 2
+                x = self.SIDE
             else:
                 x = self.SIDE
             last_gap = gap
