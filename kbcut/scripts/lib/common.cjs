@@ -239,8 +239,20 @@ function syncFontLink(fontDir, outputDir) {
   }
   fs.mkdirSync(outputDir, { recursive: true });
   if (process.platform === "win32") {
-    fs.symlinkSync(fontDir, target, "junction");
-    return;
+    // 2026-11-04：DSH 文件沙箱下建 junction 会 EPERM（package 阶段整条挂掉）。
+    // 建不了就退回逐文件复制，字体目录只有几 MB，成本可接受。
+    try {
+      fs.symlinkSync(fontDir, target, "junction");
+      return;
+    } catch (err) {
+      if (!["EPERM", "EACCES", "UNKNOWN", "ENOTSUP"].includes(err.code)) throw err;
+      fs.rmSync(target, { recursive: true, force: true });
+      fs.mkdirSync(target, { recursive: true });
+      for (const entry of fs.readdirSync(fontDir)) {
+        syncFile(path.join(fontDir, entry), path.join(target, entry));
+      }
+      return;
+    }
   }
   fs.mkdirSync(target, { recursive: true });
   for (const entry of fs.readdirSync(fontDir)) {

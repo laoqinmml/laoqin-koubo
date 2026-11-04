@@ -45,11 +45,11 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
 1. 扫描素材根目录 `G:\0 视频未剪辑`，只处理「日期命名且包含两个及以上账号子文件夹」的日期文件夹。
 2. 用 `processed.json` 做增量：只处理新增或变化的视频，跳过已处理且未变化的文件。
 3. 对每条新视频执行 KB Cut：
-   - 全自动：跳过交互门，直接写入 `input_choices.json`。风格 founder-interview；画幅按素材长宽比（竖屏 9:16、横屏 16:9）；**大号 3 秒钩子=保留拍摄时的原始开头顺序，不寻找、不前置金句**（`hook_strategy: preserve_original_opening`、`hook_reorder_authorized: false`）；**小号（小号1/小号2）一律「金句提前」**——从全文里挑最锋利、最可被引用的一句（观点句/反常识句/干货暴击句），把整句搬到片头当钩子，再从原开头继续（`hook_strategy: quote_first`、`hook_reorder_authorized: true for 小号`）；裁切=居中/自动；个人 IP=老秦。
+   - 全自动：跳过交互门，直接写入 `input_choices.json`。风格 founder-interview；画幅按素材长宽比（竖屏 9:16、横屏 16:9）；**所有账号一律保留拍摄时的原始开头，不寻找、不前置金句**（`hook_strategy: preserve_original_opening`、`hook_reorder_authorized: false`）；裁切=居中/自动；个人 IP=老秦。
    - 半自动：画幅仍按长宽比自动，但先确认风格、3 秒钩子策略、裁切锚点（复用 KB Cut 裁切对比图）。
    - 字幕：口播优化版复核转写后，按「AI剪口播 断行规则」（references/config.md 有完整版）做 AI 语义断行：每行 ≤16 字、一句一段、去标点、不拆动宾/偏正/介宾/数量词+名词/专名/“的”字结构，生成的字幕 SRT 再进包装；不要用纯字符切分。
 4. KB Cut 转写完成后，**每个平台都**先按 `xhs-copy-keyword-mining` 的规格（事实纪律、六大因子、关键词四维、封面 12–24 字 / 标题 3 个×16–20 字 / 正文 100–160 字 / 标签 10 个）起草封面文字、标题、正文与标签，再交给 human-writing 做「活人感」润色，生成发布物料，覆盖 KB Cut 默认文案。适用于小红书 / 抖音 / 视频号 / B站 / 快手 / YouTube 全部平台，不是只做小红书；平台自身限制更严时取更严的那条。
-5. 封面：账号子文件夹里有单独人物照片（png/jpg/heic）时，3:4 封面用 gpt-image-2 图生图（提示词模板见 [references/cover-prompt-photography.md](references/cover-prompt-photography.md)，两行标题替换为该视频自己的封面标题，生成图已含标题，直接交付）；16:9 封面仍用 KB Cut 抽帧 + 标题模板，不做生图。没有照片时两版都用 KB Cut 默认封面。
+5. 封面：**所有账号共用同一套 AI 底图**（`assets/cover-base/portrait_3x4.png` / `landscape_4x3.png`），标题与身份栏由 `scripts/cover_build.py` 后期压字，不再抽帧、不再让模型画字。底图按「大号当批拍的封面照片」图生图重出，**人物表情原样保留**（2026-11-04 用户要求「保持原有人物表情，不要用 AI 做表情变化」），细则见 [references/cover-layout.md](references/cover-layout.md)。
 6. 预览（每条 6 张图：2 个封面 + 4 张带字幕截图，按成片实际时长取点）：**半自动**在这里停一次，一次性交用户确认后才统一批量渲染（不要逐条确认逐条渲染）；**全自动**照常产出这些预览图并归档到 `工作文件/预览截图/`，但**不等待确认**，直接继续渲染。
 6.4 **随片示意图（仅 `motion_graphics=auto`）**：按 [motion/README.md](motion/README.md) 执行。
    - 先跑 `node auto-kbcut-publish/motion/plan-motion.cjs --srt "<项目>/复核转写/xxx.srt" --max 2` 出候选（只筛时刻，不写文案）。
@@ -89,14 +89,15 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
      旧作品删除清单必须写进批次记录，删完之前待办不能销。
   **幽灵任务**（蚁小二侧 `fail`、平台侧已收下并排期）CLI 删不掉，`publish delete` 会返回
   403「任务不是发布状态」，只能去平台创作后台手动删。
-- **钩子策略按账号分**（2026-09-30 用户要求：「小号 都要金句提前」）：
-  - **大号**：保留拍摄时的原始开头顺序，不前置金句。
-  - **小号（小号1 / 小号2）**：**必须把金句提到片头** —— 从复核转写里挑一句最锋利、最可被引用的话（观点句 / 反常识句 / 干货暴击句），**整句**（不能只截半句，前因后果要自洽）搬到片头当钩子，然后从原开头继续放，金句原来的位置直接跳过。实现方式：spec 里写 `hook_range: [开始秒, 结束秒]`，`_0923_batch.py --stage init` 会把该区间内**已保留的片段**整体提到 `edit_plan.json` 的 `segments` 最前面（区间内原本要删的填充音/长停顿仍然不进来）。
-  - 金句区间要**落在句子边界上**（金句前一句、后一句各自是完整句），否则剪出来会接不上。
-  - **金句接缝处的字幕必须换行**（2026-10-09 实拍发现）：搬过来的金句和正文之间没有停顿，
-    断行器会把两句话粘成一行（实测「…沟通效率是非常低的做外贸啊」）。引擎已自动处理
-    （`--stage srt` 算出接缝秒传给断行器的 `--break-at`），`precheck.cjs` 有同名门把关；
-    手里有旧片子出现这种串行，重跑 `srt → package → render` 即可修好。
+- **钩子：一律保留拍摄时的原始开头，禁止金句提前**（2026-10-13 用户「不要金句提前。以后都不要」；
+  2026-11-04 再次明确「全都不要金句开头」）：
+  - 所有账号（大号 / 小号1 / 小号2 / 企业号）都写 `hook_strategy: preserve_original_opening`、
+    `hook_reorder_authorized: false`，spec 里不要再写 `hook_range` / `hook_text`。
+  - 剪辑只做去气口、去废话、修口误、删重复，**不改变叙事顺序**。
+  - 各账号之间靠封面标题 / 话题锁 / 文案 / 气口档 / BGM 拉开差异。
+  - 旧规则「小号金句提前（2026-09-30）」「企业号写 `_hook_override.json` 显式授权」均已作废。
+  - `precheck.cjs` 的「金句接缝处字幕换行」门在没有前置金句（`seam == 0`）时自动跳过；
+    旧项目里仍带 `hook_range` 的，重新 `init` 后即按本规则走。
   - **断行器里两个「子串级」坑**（2026-10-10 实拍，已修，见 [references/config.md](references/config.md)）：
     ① 相邻拉丁 token 合并时**不能吃掉空格**（否则字幕出现 `BusinessManagerSuite`、
     `MadeinChina`、`Developer的accesstoken`）；② 术语表**只能整词匹配**
