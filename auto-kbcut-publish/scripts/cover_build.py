@@ -177,7 +177,9 @@ class Cover:
         lh_n, lh_d = npx * 1.22, dpx * 1.34
         h = pad_y * 2 + lh_n + gap1 + len(details) * lh_d + (len(details) - 1) * gap2
         w = tw + pad_x * 2
-        d.rounded_rectangle([x, top, x + w, top + h], radius=13, fill=(10, 10, 10, 246))
+        # 2026-11-04 用户：身份栏底板太黑，降到 30% 不透明度，黑色不再抢眼。
+        alpha = int(round(getattr(self, "card_alpha", 0.30) * 255))
+        d.rounded_rectangle([x, top, x + w, top + h], radius=13, fill=(10, 10, 10, alpha))
         cy = top + pad_y
         d.text((x + pad_x, cy), name, font=fn, fill=GOLD + (255,), anchor="la")
         cy += lh_n + gap1
@@ -202,6 +204,8 @@ def main():
     ap.add_argument("--name", default="老秦")
     ap.add_argument("--detail", action="append", default=None)
     ap.add_argument("--gap-max", type=float, default=None)
+    ap.add_argument("--card-alpha", type=float, default=0.30,
+                    help="身份栏底板不透明度，0~1；2026-11-04 用户定 0.30")
     ap.add_argument("--font-title", default="")
     ap.add_argument("--font-name", default="")
     ap.add_argument("--font-detail", default="")
@@ -221,6 +225,7 @@ def main():
     f_detail = a.font_detail or find_font("Alibaba-PuHuiTi-Medium.ttf")
 
     cov = Cover(a.aspect, f_title, f_name, f_detail, acc)
+    cov.card_alpha = max(0.0, min(1.0, a.card_alpha))
 
     base = Image.open(a.base).convert("RGBA")
     if base.size != (cov.W, cov.H):
