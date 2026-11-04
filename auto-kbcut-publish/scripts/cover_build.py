@@ -179,7 +179,7 @@ class Cover:
         h = pad_y * 2 + lh_n + gap1 + len(details) * lh_d + (len(details) - 1) * gap2
         w = tw + pad_x * 2
         # 2026-11-04 用户：身份栏底板太黑，降到 30% 不透明度，黑色不再抢眼。
-        alpha = int(round(getattr(self, "card_alpha", 0.30) * 255))
+        alpha = int(round(getattr(self, "card_alpha", 0.45) * 255))
         d.rounded_rectangle([x, top, x + w, top + h], radius=13, fill=(10, 10, 10, alpha))
         cy = top + pad_y
         d.text((x + pad_x, cy), name, font=fn, fill=GOLD + (255,), anchor="la")
@@ -205,8 +205,8 @@ def main():
     ap.add_argument("--name", default="老秦")
     ap.add_argument("--detail", action="append", default=None)
     ap.add_argument("--gap-max", type=float, default=None)
-    ap.add_argument("--card-alpha", type=float, default=0.30,
-                    help="身份栏底板不透明度，0~1；2026-11-04 用户定 0.30")
+    ap.add_argument("--card-alpha", type=float, default=0.45,
+                    help="身份栏底板不透明度，0~1；2026-11-04 用户定 0.45")
     ap.add_argument("--font-title", default="")
     ap.add_argument("--font-name", default="")
     ap.add_argument("--font-detail", default="")
