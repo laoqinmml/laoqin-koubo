@@ -57,7 +57,10 @@ SLOT_TIMES = os.environ.get(
 _t = [x.strip() for x in SLOT_TIMES if x.strip()]
 SLOTS = [x if '-' in x else f'{SLOT_DATE} {x}' for x in _t]
 PLAT_OFFSET = {'douyin': 0, 'xhs': 11, 'sph': 23}
-NO_SCHEDULE = ('bili', 'ks', 'youtube')      # 不吃平台侧定时 / 只走云发布
+# 2026-11-05 实测更正：快手 / 哔哩哔哩 / YouTube 的 payload 带上 scheduledTime 后，
+# 任务回执 isTimed 有值、stages=scheduled、publishId 正常 → 三个平台都能平台侧定时。
+# 旧口径（'bili','ks','youtube' 不吃定时、只能到点现场提交）已作废。
+NO_SCHEDULE = ()
 BILI_CATEGORY = ('1010', '知识')
 
 
