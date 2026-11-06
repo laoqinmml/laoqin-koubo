@@ -271,10 +271,15 @@
         display: block;
         font-size: var(--caption-size);
         font-weight: 400;
-        color: rgba(255, 255, 255, 0.88);
+        /* 2026-11-06 用户要求：字幕颜色固定纯白，投影加深（白底/网页录屏上也要看得清） */
+        color: #ffffff;
         line-height: 1.2;
         background: none;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.40), 0 0 3px rgba(0, 0, 0, 0.40);
+        text-shadow:
+          0 0 2px rgba(0, 0, 0, 0.95),
+          0 1px 3px rgba(0, 0, 0, 0.95),
+          0 2px 10px rgba(0, 0, 0, 0.85),
+          0 0 26px rgba(0, 0, 0, 0.55);
       }
 
       .chunk {
@@ -366,16 +371,19 @@
           max-width: var(--credentials-max-width);
         }
         /*
-          字幕字形（2026-09-21 用户两次确认，最高优先）：
-          字体 = 后现代体 `HXDCaption`（不是思源黑体），白色填充 + 40% 透明度深色投影。
-          黑色描边（2026-09-15 ~ 2026-09-21 使用过）已废除；禁止任何
-          `-webkit-text-stroke` / 描边式描字，也禁止改成不透明重投影。
+          字幕字形：字体 = 后现代体 `HXDCaption`（不是思源黑体）。
+          2026-11-06 用户口径更新：**颜色固定纯白**，投影加深（网页录屏/白底上也要清晰），
+          仍然禁止黑色描边（`-webkit-text-stroke` 保持 0）。
         */
         .caption-line {
           color: #ffffff;
           -webkit-text-stroke: 0;
           paint-order: normal;
-          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.40), 0 0 3px rgba(0, 0, 0, 0.40);
+          text-shadow:
+            0 0 2px rgba(0, 0, 0, 0.95),
+            0 1px 3px rgba(0, 0, 0, 0.95),
+            0 2px 10px rgba(0, 0, 0, 0.85),
+            0 0 26px rgba(0, 0, 0, 0.55);
         }
       }
     </style>
