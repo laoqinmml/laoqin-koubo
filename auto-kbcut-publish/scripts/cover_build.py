@@ -126,7 +126,7 @@ class Cover:
         return [int(s) for s in sizes]
 
     # ---------- 标题 ----------
-    def draw_title(self, base, lines, budget, gap_max=0.0):
+    def draw_title(self, base, lines, budget, gap_max=0.0, bottom=None):
         avail = self.TEXT_RIGHT - self.SIDE
         d = ImageDraw.Draw(base)
         lines_chars = [chars_of(split_parts(l)) for l in lines]
@@ -137,10 +137,14 @@ class Cover:
         body = Image.new("RGBA", (self.W, self.H), (0, 0, 0, 0))
         db = ImageDraw.Draw(body)
 
-        y = self.TOP
+        # 2026-11-13 用户「标题可以往下移一行，跟 IP 信息更靠近」：--anchor-bottom 时按块底对齐
+        lh_list = [s * 1.02 for s in sizes]
+        if bottom is None:
+            y = self.TOP
+        else:
+            y = max(self.TOP, bottom - sum(lh_list))
         last_gap = 0.0
-        for chars, size in zip(lines_chars, sizes):
-            lh = size * 1.02
+        for chars, size, lh in zip(lines_chars, sizes, lh_list):
             font = ImageFont.truetype(self.F_TITLE, size)
             widths = [db.textlength(c, font=font) for c, _ in chars]
             natural = sum(widths)
@@ -202,6 +206,9 @@ def main():
     ap.add_argument("--accent", default="", help="#RRGGBB，给 **关键词** 上色；空＝全白")
     ap.add_argument("--budget", type=float, default=None, help="标题块高度上限（占画高）")
     ap.add_argument("--card-top", type=float, default=None)
+    ap.add_argument("--anchor-bottom", action="store_true",
+                    help="标题块底边对齐身份栏上方 --title-gap 像素（4:3 用来把标题往下压）")
+    ap.add_argument("--title-gap", type=float, default=30.0)
     ap.add_argument("--name", default="老秦")
     ap.add_argument("--detail", action="append", default=None)
     ap.add_argument("--gap-max", type=float, default=None)
@@ -239,9 +246,11 @@ def main():
         base = base.crop((x, y, x + cov.W, y + cov.H))
 
     gap_max = cfg["gap_max"] if a.gap_max is None else a.gap_max
-    t = cov.draw_title(base, lines, cov.H * (a.budget if a.budget is not None else cfg["budget"]), gap_max)
     details = a.detail or ["8年外贸运营实操经验", "新能源头部企业外贸运营主管"]
     card_top = cov.H * (a.card_top if a.card_top is not None else cfg["card_top"])
+    t = cov.draw_title(base, lines,
+                       cov.H * (a.budget if a.budget is not None else cfg["budget"]),
+                       gap_max, bottom=(card_top - a.title_gap) if a.anchor_bottom else None)
     c = cov.draw_card(base, a.name, details, t["left"], card_top)
 
     if a.debug:

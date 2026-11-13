@@ -65,7 +65,10 @@ MOTION = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\motion\make-motion.
 # 2026-11-03 用户规则：所有账号统一用同一套 AI 底图（竖 3:4 + 横 4:3），只换标题。
 SKILL = r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish'
 COVER_BUILD = os.path.join(SKILL, 'scripts', 'cover_build.py')
-COVER_BASES = os.path.join(SKILL, 'assets', 'cover-base')
+# 底图目录可用环境变量覆盖（2026-11-10：DSH 的 workspace-write 沙箱不能写技能目录，
+# 每批把当批底图放在工作区内，指向它即可）。
+COVER_BASES = (os.environ.get('DSH_COVER_BASES')
+               or os.path.join(SKILL, 'assets', 'cover-base'))
 ENV = r'C:\Users\NBAMA\Documents\自动剪辑\.env'
 
 TERMS = {'skill': 'Skill', 'github': 'GitHub', 'ai': 'AI', 'api': 'API',
@@ -550,7 +553,10 @@ def stage_init(j):
 
 def stage_recut(j):
     W = work_dir(j)
-    r = run([PY, os.path.join(KBCUT, 'render_recut.py'), os.path.join(W, 'edit_plan.json')])
+    # DSH_RECUT_PY：沙箱下 chmod 被拒（tempfile.TemporaryDirectory 会 chmod 目录），
+    # 用包装器 _recut_ws.py 换成不 chmod 的临时目录实现。
+    recut_py = os.environ.get('DSH_RECUT_PY') or os.path.join(KBCUT, 'render_recut.py')
+    r = run([PY, recut_py, os.path.join(W, 'edit_plan.json')])
     out = os.path.join(W, f"{j['stem']}_口播优化版.mp4")
     if not os.path.exists(out):
         print('  ' + ((r.stdout or '') + (r.stderr or ''))[-400:])
@@ -1033,6 +1039,9 @@ def aibase_covers(j, s, D):
         out = os.path.join(D, png)
         cmd = [sys.executable, COVER_BUILD, '--aspect', aspect,
                '--base', base, '--out', out, '--line1', lines[0]]
+        if aspect == '4:3':
+            # 2026-11-13 用户：横版标题往下压，贴近身份栏（块底对齐 card_top 上方 30px）
+            cmd += ['--anchor-bottom']
         for i, ln in enumerate(lines[1:], start=2):
             cmd += [f'--line{i}', ln]
         r = run(cmd, timeout=300)
@@ -1253,9 +1262,11 @@ def stage_materials(j):
          f"- 封面标题：{' / '.join(s['cover_title'])}（{''.join(s['cover_title'])}）",
          f"- 来源素材：`{j['src']}`",
          '- 包装风格：founder-interview（片内）+ founder-interview-dark（封面）'
-         + ('；3:4 封面由 gpt-image-2 图生图（人物参考照片）'
-            if s.get('cover3x4') != 'template' and j['acct'] == '大号' else ''),
-         '- 字幕：后现代体，白色填充 + 40% 半透明投影（无描边）',
+         + ('；封面 = 共用 AI 底图 + cover_build 压字（本批底图由大号照片图生图）'
+            if str(s.get('cover_route') or 'aibase').lower() == 'aibase' else
+            ('；3:4 封面由 gpt-image-2 图生图（人物参考照片）'
+             if s.get('cover3x4') != 'template' and j['acct'] == '大号' else '')),
+         '- 字幕：后现代体，纯白 #fff + 多层加深投影（无描边；2026-11-06 用户规则）',
          '- 音画：响度 −23 LUFS；'
          + (f"**小号＝金句提前**：金句「{s.get('hook_text', '').split('（')[0]}」"
             f"已挪到片头（源 {s['hook_range'][0]}s–{s['hook_range'][1]}s），"
