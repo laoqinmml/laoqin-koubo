@@ -61,6 +61,10 @@ BROKER = os.path.join(DS, '_render_broker.py')
 SEMANTIC = os.path.join(DS, '_0921_srt_semantic.py')
 QC = os.path.join(DS, '_0921_qc_srt.py')
 PRECHECK = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\scripts\precheck.cjs')
+# 2026-11-18 用户要求「把重新检查字幕固定到烧录之前」：字幕文字门。
+# qc 只查偏置/切词/超长，查不出「外贸搜索 → 外贸SOHO」「必要 → 密钥」这类**词错**；
+# 字是烧进画面的，渲完再改要重渲两小时，所以必须在 render 之前卡住。
+SUBS_CHECK = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\scripts\check_subtitle_text.py')
 MOTION = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\motion\make-motion.cjs')
 # 2026-11-03 用户规则：所有账号统一用同一套 AI 底图（竖 3:4 + 横 4:3），只换标题。
 SKILL = r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish'
@@ -1164,7 +1168,50 @@ def measure(p):
     return json.loads(m.group(0)) if m else {}
 
 
+def subs_gate(j):
+    """烧录前的字幕文字门（2026-11-18 立，用户要求固定到 render 之前）。
+
+    `qc` 查的是时间/断行/超长，查不出**词本身写错了**。1118 批次实测：20 条里
+    46 处错字（外贸搜索→外贸SOHO、必要/这个药→密钥、注册→图册、5个→谷歌…），
+    qc 一条都没报出来，全靠人工通读；渲完再改就得重渲两小时。所以这里硬拦。
+    """
+    srt = os.path.join(work_dir(j), '复核转写', f"{j['stem']}_口播优化版.srt")
+    if not os.path.exists(srt):
+        raise SystemExit(f"{j['key']} 缺 SRT（{srt}），不能烧录")
+    r = run([PY, SUBS_CHECK, '--srt', srt, '--cap', str(cap_of(j)), '--quiet'], timeout=180)
+    out = ((r.stdout or '') + (r.stderr or '')).strip()
+    if out:
+        print('  ' + out.replace('\n', '\n  '))
+    if r.returncode != 0:
+        raise SystemExit(
+            f"{j['key']} 字幕文字门未过 —— 先改 复核转写/{j['stem']}_口播优化版.srt，"
+            f"再重跑 package，然后才能 render")
+    return True
+
+
+def stage_subsreview(j):
+    """打印整条字幕全文（供逐句通读）+ 跑文字门。
+
+    「通读」这一步机器替代不了：ASR 只给读音，同音词得靠上下文判断。
+    本阶段负责把全文摊开、把已知错法先筛一遍。
+    """
+    srt = os.path.join(work_dir(j), '复核转写', f"{j['stem']}_口播优化版.srt")
+    if not os.path.exists(srt):
+        raise SystemExit(f"{j['key']} 缺 SRT：{srt}")
+    print(f"  ── {j['stem']}_口播优化版.srt（每行上限 {cap_of(j)} 字）")
+    n = 0
+    for blk in io.open(srt, encoding='utf-8').read().strip().split('\n\n'):
+        ls = [l for l in blk.split('\n') if l.strip()]
+        if len(ls) < 3:
+            continue
+        n += 1
+        print(f'  {n:3d}. {ls[1].strip()}  {"".join(ls[2:])}')
+    print(f'  （共 {n} 段）')
+    subs_gate(j)
+
+
 def stage_render(j):
+    subs_gate(j)                      # ← 烧录前必须过字幕文字门
     W, D = work_dir(j), deliv_dir(j)
     pkg = os.path.join(W, 'hyperframes', 'package')
     raw = os.path.join(W, f"{j['stem']}_包装版_raw.mp4")
@@ -1498,7 +1545,8 @@ STAGES = {
     'init': stage_init, 'recut': stage_recut, 'audit': stage_audit,
     'wordfix': stage_wordfix, 'srt': stage_srt, 'qc': stage_qc,
     'motion': stage_motion, 'package': stage_package,
-    'covers': stage_covers, 'preview': stage_preview, 'render': stage_render,
+    'covers': stage_covers, 'preview': stage_preview,
+    'subsreview': stage_subsreview, 'render': stage_render,
     'bgm': stage_bgm,
     'postcheck': stage_postcheck, 'materials': stage_materials, 'rename': stage_rename,
     'precheck': stage_precheck, 'cleanup': stage_cleanup, 'status': stage_status,
