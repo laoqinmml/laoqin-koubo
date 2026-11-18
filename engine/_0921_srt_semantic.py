@@ -47,6 +47,11 @@ PROTECT_HEAD = ('做成', '打开', '读取', '输出', '拉取', '绑定', '筛
 WEAK_TAIL = set('了着过把被给让对从向以为所和与或而就都也还')
 # 可以安全收尾的虚词（语气词/句末助词）
 OK_TAIL = set('吧吗呢啊呀哦嘛的')
+# 2026-11-17：这些字符开头的下一行属于「接着上一行的名词/数量/后缀」，
+# 不该单独成行（实测「然后做到销售额 / 120万人民币」「…产品是汽配 / 类的有复购」）。
+# 只要并起来不超上限就并回上一行。
+CONT_HEAD = set('0123456789一二三四五六七八九十百千万亿%％'
+                '类们儿化性者型式法量期圈案位种套张条份批年月日块刀个元美欧')
 
 
 def load(path):
@@ -169,7 +174,8 @@ def split_tokens(toks, maxlen, joiner, break_at=()):
     """
     lines, cur, curlen = [], [], 0
     todo = sorted(break_at)
-    for t in toks:
+    n_toks = len(toks)
+    for idx, t in enumerate(toks):
         force = bool(todo) and t['s'] >= todo[0] - 1e-6
         if force:
             todo.pop(0)
@@ -182,15 +188,66 @@ def split_tokens(toks, maxlen, joiner, break_at=()):
             can_break = (head_txt[0] not in BAD_HEAD
                          and not any(head_txt.startswith(c) for c in PROTECT_HEAD))
             over = curlen + L > maxlen
-            pause_break = t['gap'] >= 0.55 and curlen >= 5
+            # 2026-11-06 用户口径：宁可让字幕和声音有一点时间差，也要保证每行是
+            # 完整句子/短语。断点落在**停顿的局部最大处**（比后一个停顿更明显）才断，
+            # 这样不会在「产品|图册」这种词中间的弱停顿上切开，而是等到一句话说完。
+            nxt_gap = toks[idx + 1]['gap'] if idx + 1 < n_toks else 0.0
+            pause_break = (t['gap'] >= 0.40 and curlen >= 4 and nxt_gap < t['gap'])
+            # 拉丁词/数字相邻时不要在中间断（B to B、WorkersD1Pages 这类）。
+            # 注意：中文也算 isalnum，所以必须限定 ASCII，否则中文句子永远不会断行。
+            if over and cur:
+                _tail, _head = cur[-1]['text'], t['text']
+                if (_tail and _head and _tail[-1].isascii() and _head[0].isascii()
+                        and _tail[-1].isalnum() and _head[0].isalnum()):
+                    over = False
             if over or (can_break and pause_break):
-                if (len(cur) > 1 and cur[-1]['text']
-                        and cur[-1]['text'][-1] in NO_BREAK_AFTER):
-                    moved = cur.pop()
-                    lines.append(cur)
-                    cur = [moved]
-                    curlen = len(moved['text'])
-                else:
+                broke = False
+                if over and len(cur) >= 3:
+                    # 2026-11-06：放不下时不要「就地断」，回看最近几个词边界，
+                    # 挑停顿最大（更接近一句话说完）的位置断，避免把
+                    # 「一本产品|图册」「成本只有一个|域名的费用」这类短语切成两半。
+                    lo = max(1, len(cur) - 4)
+                    best_k, best_gap = None, -1.0
+                    for k in range(lo, len(cur)):
+                        if len(''.join(x['text'] for x in cur[:k])) < 4:
+                            continue
+                        if cur[k]['gap'] > best_gap + 1e-9:
+                            best_k, best_gap = k, cur[k]['gap']
+                    if best_k and best_gap >= 0.30:
+                        moved_toks = cur[best_k:]
+                        lines.append(cur[:best_k])
+                        cur = list(moved_toks)
+                        curlen = sum(len(x['text']) for x in cur)
+                        broke = True
+                if not broke and over and len(cur) >= 3:
+                    # 2026-11-06：放不下时不要「就地断」，回看最近几个词边界，
+                    # 挑停顿最大（更接近一句话说完）的位置断，避免把
+                    # 「一本产品|图册」「成本只有一个|域名的费用」这类短语切成两半。
+                    lo = max(1, len(cur) - 4)
+                    best_k, best_gap = None, -1.0
+                    for k in range(lo, len(cur)):
+                        if len(''.join(x['text'] for x in cur[:k])) < 4:
+                            continue
+                        if cur[k]['gap'] > best_gap + 1e-9:
+                            best_k, best_gap = k, cur[k]['gap']
+                    if best_k and best_gap >= 0.30:
+                        moved_toks = cur[best_k:]
+                        lines.append(cur[:best_k])
+                        cur = list(moved_toks)
+                        curlen = sum(len(x['text']) for x in cur)
+                        broke = True
+                if not broke:
+                    if (len(cur) > 1 and cur[-1]['text']
+                            and cur[-1]['text'][-1] in NO_BREAK_AFTER):
+                        moved = cur.pop()
+                        lines.append(cur)
+                        cur = [moved]
+                        curlen = len(moved['text'])
+                    else:
+                        lines.append(cur)
+                        cur, curlen = [], 0
+                if cur and curlen + L > maxlen:
+                    # 回看断完仍然放不下 → 硬断，保证不超字数
                     lines.append(cur)
                     cur, curlen = [], 0
         cur.append(t)
@@ -353,6 +410,20 @@ def main():
                     continue
             compact.append(r)
         merged_rows = compact
+        # 2026-11-17：数字 / 量词 / 后缀开头的下一行并回上一行（不超上限时）。
+        # 用户 2026-11-06 口径「不要把短语拆成两行」，这条专治「销售额 / 120万」这类
+        # 名词与其数量被停顿切成两行的情况。
+        if len(merged_rows) > 1:
+            _rows2 = []
+            for r in merged_rows:
+                if _rows2 and r:
+                    _t2 = join_text([x['text'] for x in r])
+                    _p2 = join_text([x['text'] for x in _rows2[-1]])
+                    if _t2 and _t2[0] in CONT_HEAD and len(_p2) + len(_t2) <= A.max:
+                        _rows2[-1].extend(r)
+                        continue
+                _rows2.append(r)
+            merged_rows = _rows2
         # 仍剩的极短行（≤2 字）：优先并入相邻行，否则丢弃纯语气词行
         # 2026-09-23：这里原先是 `<= A.max + 2`（允许溢出 2 字），实测把 13 字预算
         # 顶到 14~15 字，直接踩 precheck 的竖屏「字幕每行 ≤13 字」硬门（0923 批 3 行）。
@@ -384,6 +455,76 @@ def main():
                 e0 = s0 + cap
             out.append({'s': max(0.0, s0 + A.shift),
                         'e': max(0.4, max(e0 + A.shift, s0 + A.shift + 0.4)), 't': text})
+    # 2026-11-17：跨语义块再并一次 —— 停顿把「销售额 / 120万」「问了 / 这个问题」
+    # 切成两句时，把「数字 / 量词 / 后缀」开头的下一行并回来（不超上限才并）。
+    _o2 = []
+    for x in out:
+        if (_o2 and x['t'] and x['t'][0] in CONT_HEAD
+                and len(_o2[-1]['t']) + len(x['t']) <= A.max):
+            _o2[-1]['t'] += x['t']
+            _o2[-1]['e'] = x['e']
+            continue
+        _o2.append(x)
+    out = _o2
+    # 2026-11-17：**行尾悬空**修一遍 —— 行末停在「是 / 也 / 就 / 又 / 给 / 从 / 因为 / 就是」
+    # 这类字上，说明这句话没说完，只是让停顿切在了半截。把行尾这一截挪到下一行开头
+    # （时间按字数比例挪），宁可早出现一点，也不让屏幕上出现半句话。
+    CLIFF_CHARS = set('是在与而但就也都又再还把被给对从向为以和')
+    CLIFF_WORDS = ('因为', '所以', '但是', '然后', '而且', '如果', '只是', '就是', '可以', '觉得',
+                   '他们', '我们', '这个', '那个')
+
+    def _cliff(t):
+        return bool(t) and (t[-1] in CLIFF_CHARS or t.endswith(CLIFF_WORDS))
+
+    for i in range(len(out) - 1):
+        guard = 0
+        while guard < 4 and _cliff(out[i]['t']) and len(out[i]['t']) > 6:
+            t_i = out[i]['t']
+            # 只在**词边界**挪（2026-11-17：纯字符回退会把「然后」拆成「然/后」、
+            # 「复购」拆成「复/购」，必须用 jieba 词边界锁住）
+            _b = set()
+            _acc = 0
+            for _w in jieba.cut(t_i):
+                _acc += len(_w)
+                _b.add(_acc)
+            k = None
+            for cand in range(len(t_i) - 1, 3, -1):
+                if cand not in _b:
+                    continue
+                if break_score(t_i, cand) is None:
+                    continue
+                if len(t_i[:cand]) < 4:
+                    break
+                k = cand
+                break
+            if k is None:
+                break
+            moved = t_i[k:]
+            if len(moved) + len(out[i + 1]['t']) > A.max:
+                break
+            dur = out[i]['e'] - out[i]['s']
+            cut = out[i]['s'] + dur * (k / max(1, len(t_i)))
+            out[i]['t'] = t_i[:k]
+            out[i]['e'] = max(out[i]['s'] + 0.3, cut)
+            out[i + 1]['t'] = moved + out[i + 1]['t']
+            out[i + 1]['s'] = min(out[i + 1]['s'], out[i]['e'])
+            guard += 1
+    # 2026-11-17：≤3 字的碎行（因为 / 所以 / 但是 / OK / 另外…）并进**下一行**，
+    # 它们本来就跟后一句是同一口气；并起来会略早出现，按用户 2026-11-06 口径
+    # 「宁可字幕与声音有轻微时间差，也不要碎行」可以接受。
+    _o3 = []
+    for x in out:
+        if (_o3 and len(_o3[-1]['t']) <= 3 and len(_o3[-1]['t']) + len(x['t']) <= A.max):
+            _o3[-1]['t'] += x['t']
+            _o3[-1]['e'] = x['e']
+            continue
+        _o3.append(x)
+    if (len(_o3) > 1 and len(_o3[-1]['t']) <= 3
+            and len(_o3[-2]['t']) + len(_o3[-1]['t']) <= A.max):
+        _o3[-2]['t'] += _o3[-1]['t']
+        _o3[-2]['e'] = _o3[-1]['e']
+        _o3.pop()
+    out = _o3
     for i in range(1, len(out)):
         if out[i]['s'] < out[i - 1]['e']:
             out[i]['s'] = out[i - 1]['e']

@@ -101,6 +101,13 @@ def sched_of(j, pk):
         # 否则四个账号的小红书会挤在同一分钟，既破「同平台同选题优先级」也容易被判异常。
         _acct_off = {'大号': 0, '小号1': 15, '小号2': 30, '企业号': 45}.get(j['acct'], 0)
         t += datetime.timedelta(minutes=_acct_off)
+        # 2026-11-17：还得按**选题**错开 —— 同一账号的多条小红书/视频号拿到同一个
+        # 「当前+8 分钟」，三条作品会挤在同一分钟发（config 明令同账号不同作品要分开时间）。
+        try:
+            _ti = int(j['topic'][1:]) - 1
+        except Exception:
+            _ti = 0
+        t += datetime.timedelta(minutes=15 * max(0, _ti))
         step = math.ceil(t.minute / 5)
         if step >= 12:
             t = (t + datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)

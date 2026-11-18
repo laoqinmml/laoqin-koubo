@@ -134,8 +134,8 @@ def main():
             if not internal:
                 m, mt, hb = local_min(b)
                 if hb - m > 6:          # 首段起点/末段终点：落到语音起止的静音边缘即可
-                    row[pos] = f"moved({mt:.2f})"
-                    row[0 if pos == 0 else 1] = mt
+                    row[2 + pos] = f"moved({mt:.2f})"
+                    row[pos] = mt
                 continue
             m, mt, hb = local_min(b)
             # 合格：边界处电平距附近最安静点 ≤3 dB（就是切在最安静的地方）
@@ -151,10 +151,10 @@ def main():
                 cand = [i for i in range(idx(b, n), i_hi + 1) if db[i] < thr]
             if cand:
                 best = min(cand, key=lambda i: db[i])
-                row[pos] = f"moved({best * WIN:.2f}, {db[best] - hb:+.1f}dB)"
-                row[0 if pos == 0 else 1] = best * WIN
+                row[2 + pos] = f"moved({best * WIN:.2f}, {db[best] - hb:+.1f}dB)"
+                row[pos] = best * WIN
             else:
-                row[pos] = "SPEECH"
+                row[2 + pos] = "SPEECH"
                 bad.append((k + 1, "start" if pos == 0 else "end", b, hb - m))
         new.append(row)
 
