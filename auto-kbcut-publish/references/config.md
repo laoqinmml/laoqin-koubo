@@ -1630,3 +1630,66 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 - 新增图型要同时加模板和 `make-diagram.cjs` 的 `kind` 分支。
 - `motion` stage 串行渲染；批量时建议像 render 一样拆 4 组并行。
 - 上一版的 `template-motion.html`（字幕动效）保留在预设里，但**不再作为动效版本入口**；字幕动画不做。
+
+## ★ 两个「看起来像故障、其实不是」的假象（2026-11-20，1120 批次沉淀）
+
+### 1. `hyperframes snapshot` 不内联字体 → 预览图字幕会回退成衬线体
+
+- `--stage preview` 的带字幕截图走的是 `hyperframes snapshot`，它直接打开 `file://` 下的
+  `package/index.html`，**不内联字体**；Chrome 在 file:// 下加载 `@font-face` 失败就回退成
+  系统衬线体（Noto Serif），看起来像「字幕字体坏了」。
+- 正式渲染走 `hyperframes render`，它会把字体**转成 woff2 base64 内联**进
+  `compiled/index.html`（6 段 `src: url("data:font/woff2;base64,…")`），**成片字体是对的**。
+- 自证方式（2026-11-20 做过）：把 `后现代体.otf` 分别以中文名、百分号编码、ASCII 名放到同目录
+  各建一个 `@font-face` 再 snapshot，三种全部回退 → 与文件名编码无关，是 snapshot 通道的问题。
+- **判断字幕字体只能看成片抽帧**（`ffmpeg -ss <n> -i 成片 -frames:v 1`），不要拿预览截图判断，
+  也不要因此去改模板或字体目录。
+
+### 2. `_precheck_publish.py` 的「判重未通过」可能是编码崩溃假失败
+
+- 脚本末尾 `print("结论：✅ 通过 …")` 在 GBK(936) 控制台抛
+  `UnicodeEncodeError: 'gbk' codec can't encode character '\u2705'` → 进程退出码 1，
+  `_0923_publish.py` 的门禁把它读成「判重未通过 → 终止发布」。
+- 症状：日志里「确定重复 / 可疑幽灵」都是空、「逐条检查：有异常」，隔几分钟重跑又能过
+  （1118 那次「门禁偶发失败」就是这个）。
+- 已修：入口处 `sys.stdout.reconfigure(encoding="utf-8", errors="replace")`，
+  技能目录 `scripts/_precheck_publish.py` 与仓库镜像两份同步。**以后不要再把它当网络抖动重跑。**
+
+## ★ 两个「看起来像故障、其实不是」的假象（2026-11-20，1120 批次沉淀）
+
+### 1. `hyperframes snapshot` 不内联字体 → 预览图字幕会回退成衬线体
+
+- `--stage preview` 的带字幕截图走的是 `hyperframes snapshot`，它直接打开 `file://` 下的
+  `package/index.html`，**不内联字体**；Chrome 在 file:// 下加载 `@font-face` 失败就回退成
+  系统衬线体（Noto Serif），看起来像「字幕字体坏了」。
+- 正式渲染走 `hyperframes render`，它会把字体**转成 woff2 base64 内联**进
+  `compiled/index.html`（6 段 `src: url("data:font/woff2;base64,…")`），**成片字体是对的**。
+- 自证方式（2026-11-20 做过）：把 `后现代体.otf` 分别以中文名、百分号编码、ASCII 名放到同目录
+  各建一个 `@font-face` 再 snapshot，三种全部回退 → 与文件名编码无关，是 snapshot 通道的问题。
+- **判断字幕字体只能看成片抽帧**（`ffmpeg -ss <n> -i 成片 -frames:v 1`），不要拿预览截图判断，
+  也不要因此去改模板或字体目录。
+
+### 2. `_precheck_publish.py` 的「判重未通过」可能是编码崩溃假失败
+
+- 脚本末尾 `print("结论：✅ 通过 …")` 在 GBK(936) 控制台抛
+  `UnicodeEncodeError: 'gbk' codec can't encode character '\u2705'` → 进程退出码 1，
+  `_0923_publish.py` 的门禁把它读成「判重未通过 → 终止发布」。
+- 症状：日志里「确定重复 / 可疑幽灵」都是空、「逐条检查：有异常」，隔几分钟重跑又能过
+  （1118 那次「门禁偶发失败」就是这个）。
+- 已修：入口处 `sys.stdout.reconfigure(encoding="utf-8", errors="replace")`，
+  技能目录 `scripts/_precheck_publish.py` 与仓库镜像两份同步。**以后不要再把它当网络抖动重跑。**
+
+## 排期节奏（2026-12-01 用户口径，已写进脚本）
+
+- 用户 2026-12-01 反馈「发布时间靠得太近」：1201 批次同一账号 6 条作品 75 分钟内连发（小号1 11:43→12:58、大号 12:43→14:02），抖音/快手/B站/YouTube 还都是提交即发，等于一起刷屏。
+- 规则（sched_of 的「立即发布」分支已强制）：**同一账号每天最多 6 条**，超出顺延到次日；**同账号相邻作品间隔 ≥60 分钟**；时点**非整点**（落在 :x3 / :x8，避开 :00 / :30）；窗口 **06:00–23:55**。
+- 可调环境变量：DSH_IMMEDIATE_GAP（默认 60 分钟）、DSH_DAILY_CAP（默认 6）、DSH_IMMEDIATE_SCHEDULE_ALL=1（抖音/快手/B站/YouTube 也给定时，不再提交即发）。
+- 实测（2026-12-01 14:13 跑，7 个选题）：同一账号 15:23 / 16:23 / 17:23 / 18:23 / 19:23 / 20:23（每条隔 60 分钟），第 7 条自动顺延到次日 15:23；同一作品跨平台：快手 15:23、小红书 15:26、视频号 15:31、抖音 16:33（抖音受 2 小时下限约束后置）。
+
+### 话题标签写法（2026-12-01 用户反馈）
+
+- 用户：「视频号的文案下面关键词没有 # 标签」。原因是 `html_tags()` 只把标签用空格拼成纯文本，平台不当话题。
+- 现在的写法：**视频号** `description` 末尾 `<p>#话题1 #话题2 …</p>`；**快手** `description` 末尾 `#话题1 #话题2 …`；
+  **小红书** 用 `<topic text="话题">#话题</topic>`（本来就有 #）；**抖音** 走 `tags` 字段；
+  **哔哩哔哩** 走 `tags` 字段，`description` 里不再重复拼纯文本。
+- 已发出的历史内容若要补 #，只能在平台端手动编辑（蚁小二不支持改已发内容）。

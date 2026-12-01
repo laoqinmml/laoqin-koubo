@@ -93,27 +93,42 @@ def sched_of(j, pk):
     # - 小红书 / 视频号：schema 强制要数字，只能取「最近未来时点」（当前 +8 分钟取整）。
     _imm = [x for x in (os.environ.get('DSH_IMMEDIATE') or '').split(',') if x]
     if _imm and j['key'] in _imm:
-        if pk in ('douyin', 'ks', 'bili', 'youtube'):
+        _all_sched = os.environ.get('DSH_IMMEDIATE_SCHEDULE_ALL') == '1'
+        if pk in ('douyin', 'ks', 'bili', 'youtube') and not _all_sched:
             return None
         import math
-        t = datetime.datetime.now() + datetime.timedelta(minutes=8)
-        # 按账号错开（大号 0 / 小号1 15 / 小号2 30 / 企业号 45），
-        # 否则四个账号的小红书会挤在同一分钟，既破「同平台同选题优先级」也容易被判异常。
+        # 2026-11-18：批量「立即发布」时 60 个任务要串行提交 1.5~2 小时，
+        # 排期按「当前+8 分钟」算的话，排在后面的条目还没提交、时点就已经过去了，
+        # 平台会直接拒。把提前量做成可调的（默认 8 保持老行为），批量时按预计
+        # 提交时长给足余量（1118 实测用 40 分钟）。
+        _lead = int(os.environ.get('DSH_IMMEDIATE_LEAD') or 8)
         _acct_off = {'大号': 0, '小号1': 15, '小号2': 30, '企业号': 45}.get(j['acct'], 0)
-        t += datetime.timedelta(minutes=_acct_off)
-        # 2026-11-17：还得按**选题**错开 —— 同一账号的多条小红书/视频号拿到同一个
-        # 「当前+8 分钟」，三条作品会挤在同一分钟发（config 明令同账号不同作品要分开时间）。
+        _plat_off = {'xhs': 3, 'sph': 8}.get(pk, 0)
         try:
-            _ti = int(j['topic'][1:]) - 1
+            _ti = max(0, int(j['topic'][1:]) - 1)
         except Exception:
             _ti = 0
-        t += datetime.timedelta(minutes=15 * max(0, _ti))
-        step = math.ceil(t.minute / 5)
-        if step >= 12:
-            t = (t + datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
-        else:
-            t = t.replace(minute=step * 5, second=0, microsecond=0)
-        t += datetime.timedelta(minutes={'xhs': 3, 'sph': 7}.get(pk, 0))
+        # 2026-12-01 用户口径：同一账号每天最多 6 条（超出顺延次日），
+        # 同账号相邻作品间隔 ≥60 分钟，时点非整点，窗口 06:00–23:55。
+        _gap = int(os.environ.get('DSH_IMMEDIATE_GAP') or 60)
+        _cap = max(1, int(os.environ.get('DSH_DAILY_CAP') or 6))
+        _day, _ord = divmod(_ti, _cap)
+        # 抖音定时必须 ≥2 小时（config「定时时长不短于2小时」），其余平台给 65 分钟余量
+        _min_ahead = 135 if pk == 'douyin' else 65
+        now = datetime.datetime.now()
+        eff = max(_lead + _acct_off, _min_ahead)
+        t = now + datetime.timedelta(minutes=eff)
+        # 基准点取非整点（秒清零，分钟落到 5 的倍数 +3，避开 :00 / :30）
+        t = t.replace(second=0, microsecond=0) + datetime.timedelta(minutes=3)
+        while t.minute % 5 != 3:
+            t += datetime.timedelta(minutes=1)
+        # 平台错开（小红书 +3 / 视频号 +8）放在基准点之后，避免被下限顶到同一分钟
+        t += datetime.timedelta(minutes=_plat_off)
+        # 再按序号累加，间距精确不被压缩
+        t += datetime.timedelta(minutes=_gap * _ord, days=_day)
+        # 窗口 06:00–23:55：太晚就顺延到次日 09:13
+        if t.hour >= 23 or t.hour < 6:
+            t = (t + datetime.timedelta(days=1)).replace(hour=9, minute=13)
         return t.strftime('%Y-%m-%d %H:%M')
     # 2026-10-10：**抖音「立即发布」**。抖音 schema 里 `scheduledTime` 不是必填
     # （`type: number, minimum: 0`，无 required），所以「立即发布」= 该字段整体不写。
@@ -155,6 +170,14 @@ def sched_of(j, pk):
         ti = 0
     idx = min(len(SLOTS) - 1, ai * per_acct + ti)
     t = datetime.datetime.strptime(SLOTS[idx], '%Y-%m-%d %H:%M')
+    # 2026-12-01：SLOTS 里写的是旧日期时，算出来的时点会落在过去，平台必然拒单。
+    # 这里兜底：过去时点 → 顺延到「今天 + 90 分钟」的非整点，并打印提示。
+    if t <= datetime.datetime.now():
+        t = datetime.datetime.now() + datetime.timedelta(minutes=90)
+        t = t.replace(second=0, microsecond=0) + datetime.timedelta(minutes=3)
+        while t.minute % 5 != 3:
+            t += datetime.timedelta(minutes=1)
+        print(f'   !! slot {SLOTS[idx]} 已是过去时点，自动改为 {t:%Y-%m-%d %H:%M}')
     t += datetime.timedelta(minutes=PLAT_OFFSET.get(pk, 0))
     return t.strftime('%Y-%m-%d %H:%M')
 
@@ -284,8 +307,11 @@ def lstrip_hash(t):
 
 
 def html_tags(cp):
+    # 2026-12-01：视频号的话题要写成 `#话题`，空格分隔；原来只拼纯文本，
+    # 平台不会识别成话题（用户反馈「关键词没有 # 标签」）。
+    tags = ' '.join('#' + lstrip_hash(t) for t in cp['tags'])
     return ''.join('<p>' + p.strip() + '</p>' for p in cp['body'].split('\n\n') if p.strip()) \
-        + '<p>' + ' '.join(cp['tags']) + '</p>'
+        + '<p>' + tags + '</p>'
 
 
 def html_topic(cp):
@@ -313,15 +339,17 @@ def build_form(pk, cp, ts):
                 'pubType': 1, 'scheduledTime': ts}
     if pk == 'bili':
         f = {'formType': 'task', 'title': cp['title'],
-             'description': cp['body'] + ' ' + ' '.join(cp['tags']),
+             'description': cp['body'],
              'createType': 1, 'pubType': 1, 'declaration': 6,
              'tags': [lstrip_hash(t) for t in cp['tags']],
              'category': [{'yixiaoerId': BILI_CATEGORY[0], 'yixiaoerName': BILI_CATEGORY[1],
                            'raw': {'id': int(BILI_CATEGORY[0]), 'name': BILI_CATEGORY[1]}}]}
         return f
     if pk == 'ks':
+        # 2026-12-01：快手话题同样要 `#话题` 形式
+        _ks_tags = ' '.join('#' + lstrip_hash(t) for t in cp['tags'])
         return {'formType': 'task', 'title': cp['title'],
-                'description': cp['body'] + ' ' + ' '.join(cp['tags']),
+                'description': cp['body'] + ' ' + _ks_tags,
                 'visibleType': 0, 'declaration': 3}
     if pk == 'youtube':
         return {'formType': 'task', 'title': cp['title'], 'description': yt_desc(cp),

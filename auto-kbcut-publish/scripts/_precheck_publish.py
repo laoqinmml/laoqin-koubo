@@ -32,6 +32,16 @@ import os
 import subprocess
 import sys
 
+# 2026-11-20：本机控制台是 GBK(936)，脚本末尾打印「✅ 通过」时会抛
+# UnicodeEncodeError（'gbk' codec can't encode '\u2705'）→ 退出码 1，
+# 被 `_0923_publish.py` 的门禁当成「判重未通过」而终止发布（1118 那次「偶发失败」也是这个）。
+# 在入口处把 stdout/stderr 固定成 UTF-8 就彻底消掉了这个假失败。
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:      # noqa: BLE001  —— 老 Python / 非 tty 环境忽略
+    pass
+
 YXER = os.environ.get("YXER_BIN") or r"C:\Users\NBAMA\AppData\Local\hermes\node\yxer.cmd"
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
