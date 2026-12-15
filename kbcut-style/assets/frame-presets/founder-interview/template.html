@@ -555,6 +555,11 @@
         const hideAt = Math.max(0, start - 0.12);
         const backAt = end + 0.05;
         tl.set("#topic-lockup", { autoAlpha: 0 }, hideAt);
+        // 2026-12-15：竖屏身份栏的「2s 出现」补间会盖掉窗口里的 hideAt，
+        // 窗口若覆盖 2-6s 且结束时身份栏不该回来，就在 2s 补间结束后再藏一次。
+        if (compositionIsPortrait && start <= 2 && end >= 2.4) {
+          tl.set("#speaker-credentials", { autoAlpha: 0 }, 2.5);
+        }
         tl.set("#topic-lockup", { autoAlpha: 1 }, backAt);
         tl.set("#speaker-credentials", { autoAlpha: 0 }, hideAt);
         // 竖屏身份栏本来只在 2-6 秒出现；窗口结束晚于 6 秒时不要把它重新叫回来。
