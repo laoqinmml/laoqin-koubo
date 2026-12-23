@@ -290,3 +290,24 @@
   （按 SRT 关键词定位、横屏黑底完整显示 / 竖屏整幅宽垂直居中、写完窗口重 package+render 受影响的那几条）。
 - **提醒**：先备份 `_raw` 再 overlay；改完 SRT 再插素材的话，要连同 package/render 一起重跑。
 
+### 35. 重新授权后账号 ID 会变；补发要清 steps、避开旧排期判重（2026-12-23 1222 实证）
+
+- **现象**：1222 批次 12-22 发布时视频号 18 条 / 抖音 17 条失败（登录失效 / 未登录 / status=2）。
+  用户重新授权后发了两次都仍失败，最后发现：
+  1. **重新登录后账号会换 ID**：大号抖音从 `6ac99eba…`（老秦讲外贸运营）变成
+     `6af165b8571802200c5d8c61`（老秦外贸运营手记 杭州线下），而且新号挂在**大号组** `68ab1882…` 下。
+     只看名字会懵 —— 用 `yxer accounts list 抖音 --json` 的 `groups` 字段按 ACCOUNTS 组 ID 对号，
+     改 jobs 的 `PLAT_OVERRIDE`，再 `build` 重建 payload。
+  2. **旧排期过了点**：补发时 `_precheck_publish` 会拿 `_steps.json` 里的旧 scheduledTime 算
+     「距提交不足 2.0h」→ 退出码 5；而且 mf 里混进已成功任务 → 退出码 4（REPUBLISH 逐条检查）。
+- **做法**：
+  1. `yxer accounts list <平台> --json` 核对 `status=1` + `groups` 对应账号组；变 ID 就改 jobs 再 `build`。
+  2. 改 `DSH_SLOT_TIMES` 重排（**必须 ≥ 现在 + 2h20m**，且同账号相邻 ≥60 分钟），`build`。
+  3. 把要补发的那几条在 `_pub_<批次>/_steps.json` 里的 key **删掉**（否则门禁读旧 scheduledTime 拦住），
+     已成功的绝不能删（删了会重发）。
+  4. **按 `--acct <账号> --plat <平台>` 单平台提交**（大号还差 1 条已成功的，就 `--topic Tn --acct 大号 --plat douyin` 逐条提）。
+     一次提整个批次会因已成功任务触发退出码 4。
+  5. `records` 回查：以 `publishId` 为准确认；B站 `notfound` 但有 publishId 属审核/索引延迟，不算失败。
+- **注意**：账号列表 status=1 不代表平台会话有效（1222 视频号列表 status=1 但提交仍「登录失效」）；
+  重登后先发 1 条试水，再批量补。
+
