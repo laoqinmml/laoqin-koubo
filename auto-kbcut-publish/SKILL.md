@@ -222,7 +222,7 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
   - 只送 **1920×1080 / 1080×1920、SDR 8-bit yuv420p、30fps、high 档**的包；**企业号 1280×720 不送云**（会被云上放大），HDR/HLG/PQ/Dolby Vision/10-bit 不送云。单条先跑 `_cloud_render.py --dry-run <package> <raw> --quality high` 看 `eligible`；云模式遇不合格条目要明说/按账号选后端，不静默回退本机或偷换画幅。
   - **隐私**：云上会收到整个 `工作文件/hyperframes/package/`（含完整口播 `footage.mp4`、HTML、字体、快照）；绝不上传 `.env`、转写、文案底稿、发布物料。未获授权的保密素材不得送云。
   - 并发：云模式 `--stage render --batch` 默认 `DSH_CLOUD_JOBS=4`（不占本地 `RENDER_SLOTS`）；上传带宽紧可调 2。`DSH_CLOUD_QUALITY` 默认 high，别拿 standard 交付。
-  - 费用量级：官方 2026-12-29 的 1080p30 高画质 187.5 积分/分钟；1229 成片 97.2 分钟全 high 粗估约 **1.82 万积分**。常规批量继续本机更经济，只在用户愿意用积分换吞吐时用。费率/口径以 [references/render-offload.md](references/render-offload.md) 为准。
+  - 费用量级：官方 2026-12-29 的 1080p30 高画质 187.5 积分/分钟；1229 **实际可送云的 24 条（72.7 分钟）high 粗估约 1.36 万积分**，8 条企业号 720p 留本机。常规批量继续本机更经济，只在用户愿意用积分换吞吐时用；详细算法与费率日期见 [references/render-offload.md](references/render-offload.md)。
   - 断点/幂等：状态在 `<raw>.cloud-render.json`。`submitted_unknown`/`wait_timeout` **重跑同一命令**续查同一 render_id，不重新提交；`download_failed` 只重下；云端明确 `failed` 默认不重提，只有用户确认再花钱且显式 `--retry-failed` 才开新任务。账本写 `_cloud_render_times.jsonl`，别混进本机 `_render_times.jsonl` 基准。
   - **尚未真实验收**：2026-12-29 只通过 6 个离线模拟测试；本机未登录 HeyGen、联网超时。第一次真实使用必须先做一条同包本机/云上画质与时长对照并把 render_id/回执写进记录；在此之前只准说“适配器已实现、离线测试通过”，不得说“云渲染已跑通”。
 - 字幕行 ≤16 字、一句一段、AI 语义断行，不做关键词黄色高亮（`caption_emphasis` 用 `["__none__"]` 关闭自动提取）。

@@ -280,8 +280,9 @@
   HDR/HLG/PQ/Dolby Vision/10-bit 也不送云。不要为了送云自行放大或转色。
   先 `--dry-run <package> <raw> --quality high` 看 `eligible` 和预估积分。
 - **费用**：官方 2026-12-29 帮助中心费率（1080p30，积分/分钟）为
-  draft 75 / standard 150 / high 187.5。1229 成片总时长 97.2 分钟，
-  全走 high 的粗估约 **1.82 万积分**（不是每条都合格；仅作量级）；
+  draft 75 / standard 150 / high 187.5。1229 实际可送云 24 条（大号/小号1/小号2，
+  成片合计 72.7 分钟）走 high 粗估约 **1.36 万积分**；8 条企业号 720p 不合格留本机。
+  若不看资格把全部 32 条 97.2 分钟都算 high 才是约 1.82 万，不能当实际费用；
   常规批次继续本机，除非用户明确愿意用积分换排队/吞吐。实际费率以账号回执为准。
 - **启用命令要自带环境变量**（每条命令同一进程，不能沿用上一条 shell）：
   `$env:DSH_RENDER_MODE='cloud'; $env:DSH_CLOUD_JOBS='4'; python ... --stage render --batch`.
