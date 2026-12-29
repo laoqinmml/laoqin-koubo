@@ -328,3 +328,24 @@
 - **预防**：封面标题 / 项目目录名里**不要出现** `% / \ : * ? " < > |`。
   写完 spec 立刻扫一眼 `cover_title`；渲染莫名失败先查项目名。% 出现在字幕/正文/口播里没事。
 
+### 37. 1229 当天其余几处坑（2026-12-29）
+
+1. **违禁词自检要连 tags 一起扫**：T1 的标题/正文都没写 `WhatsApp`，但 **tags 里写了 `WhatsApp`**，
+   `_1229_check_specs.py` 的 blob 只拼了 title/body/cover/title_xhs/options，漏了 tags → 自检 0 问题、
+   到 precheck 才报「标题/正文/标签无违禁原词 — WhatsApp」。→ 自检 blob 统一带上 `c['tags']`；
+   标签里品牌写 `WA` / `FB` / `谷^哥`。改完 tags 记得重跑 `--stage materials` 再 precheck。
+2. **改了项目目录名（修 `%` 等）还要同步 `input_choices.json` 的 `package_content.cover_title`**：
+   只改 specs 的 cover_title + 目录名 + 路径字符串还不够；precheck 的
+   「封面标题与 input_choices 一致」「项目目录已改名（含封面标题）」读的是 `package_content.cover_title`。
+   1229 T7|小号2 改名后就是漏了这个字段又 FAIL 2；把它改成新标题（`['音乐侵权邮件','九成九都是钓鱼']`）即过。
+3. **渲染并发参数**：`--stage render --batch` 只是「默认 2 路」；`RENDER_SLOTS` 环境变量管的是 broker 槽位上限，
+   不改批次并发数。要 4 路用 `--stage render --jobs 4`（1229：32 条 4 路约 1h45m，单条 4~7 分钟）。
+4. **换 JojoCode 密钥时 base 可能也变**：2026-12-29 的密钥文件 `E:\0\jojo生图密钥.txt` 第一行是
+   `https://maxcdn.jojocode.com`、第二行是新 key → `.env` 的 `JOJOCODE_BASE_URL` 和 `JOJOCODE_API_KEY`
+   要一起改（只换 key 不够）。欠费错误是 `HTTP 403 {"code":"INSUFFICIENT_BALANCE"}`。
+5. **交付快捷入口别用 `file://`**：聊天窗口/浏览器会拦 file 链接。1229 用了一个本地只读 HTTP 服务
+   `E:\DSH\自动剪辑DS\_1229_serve.py`（`http://127.0.0.1:8765/_输出清单.html`，支持 Range，可拖进度条）：
+   32 条的视频/封面/预览/物料一键打开。清单页由 `_1229_index.py` 生成（354 个链接逐个校验存在）。
+6. **偶发 502 不用慌**：1229 上传时一次 `T8|企业号|cover34` 502，重跑 upload（有缓存只补缺的）即好；
+   validate / dry-run 的 YouTube 也偶发 502/超时，重试即可，别当成内容问题。
+
