@@ -58,7 +58,6 @@ KBCUT = r'C:\Users\NBAMA\.agents\skills\kbcut\scripts'
 STYLE = r'C:\Users\NBAMA\.agents\skills\kbcut-style\assets\frame-presets'
 DS = r'E:\DSH\自动剪辑DS'
 BROKER = os.path.join(DS, '_render_broker.py')
-CLOUD_RENDER = os.path.join(DS, '_cloud_render.py')
 FFMPEG_HYBRID = os.path.join(DS, '_ffmpeg_hybrid.py')
 SEMANTIC = os.path.join(DS, '_0921_srt_semantic.py')
 QC = os.path.join(DS, '_0921_qc_srt.py')
@@ -121,25 +120,15 @@ def render_mode():
     2026-12-29 用户决定：**默认一律 FFmpeg 混合合成，不再自动回退 HyperFrames**。
     - 不设 / ffmpeg / hybrid：FFmpeg 混合直出；不适用或报错就停，不悄悄换旧引擎。
     - local（别名 hyperframes）：只用于用户明确要求时的手工应急回退。
-    - cloud：用户明确授权付费时走 HeyGen 官方云（旧路径，仍产出 raw 后本机收口）。
+    - 2026-12-29 用户要求移除 HyperFrames 云端渲染选项，不再接受 cloud。
     """
     raw = (os.environ.get('DSH_RENDER_MODE') or 'ffmpeg').strip().lower()
     if raw in {'ffmpeg', 'hybrid', 'auto', ''}:
         return 'ffmpeg'
     if raw in {'local', 'hyperframes'}:
         return 'local'
-    if raw == 'cloud':
-        return 'cloud'
     raise SystemExit(
-        f"DSH_RENDER_MODE={raw!r} 无效：ffmpeg（默认）/ local（显式退旧）/ cloud（授权付费）")
-
-
-def cloud_render_jobs():
-    """云渲染不走本机 RENDER_SLOTS，默认 4 条并发；上传带宽紧张可 DSH_CLOUD_JOBS 调低。"""
-    try:
-        return max(1, int(os.environ.get('DSH_CLOUD_JOBS') or 4))
-    except ValueError:
-        raise SystemExit('DSH_CLOUD_JOBS 必须是正整数')
+        f"DSH_RENDER_MODE={raw!r} 无效：ffmpeg（默认）/ local（显式退旧）；云端选项已移除")
 
 
 # ─────────────────────────── 基础 ───────────────────────────
@@ -1249,32 +1238,7 @@ def stage_render(j):
     os.makedirs(D, exist_ok=True)
     backend = render_mode()
     hybrid_done = False
-    if backend == 'cloud':
-        # 只把 HyperFrames 整片渲染交给 HeyGen 官方云：上传包 → 云端出 raw → 回传。
-        # 下面的响度归一、4Mbps NVENC、自检与本地渲染走完全相同的本机收口。
-        aspect = '16:9' if w > h else '9:16'
-        quality = (os.environ.get('DSH_CLOUD_QUALITY') or 'high').strip().lower()
-        print(f"  ☁ 云渲染 {j['key']}（{aspect} / {quality} / 1080p30）…", flush=True)
-        r = run([PY, CLOUD_RENDER, pkg, raw, '--aspect-ratio', aspect,
-                 '--quality', quality], timeout=7200)
-        ledger = None
-        try:
-            ledger = json.load(io.open(raw + '.cloud-render.json', encoding='utf-8'))
-        except (OSError, ValueError):
-            pass
-        if r.returncode != 0 or not os.path.exists(raw):
-            detail = ''
-            if ledger:
-                detail = (f"render_id={ledger.get('render_id')} status={ledger.get('status')} "
-                          f"error={ledger.get('last_error') or ledger.get('failure_message') or ''}")
-            print('  ' + ((r.stdout or '') + (r.stderr or ''))[-1200:])
-            raise SystemExit(
-                f"{j['key']} 云渲染未完成（exit={r.returncode}，没有回传到 raw）。"
-                f"{detail or '请重跑 --stage render --keys ' + j['key'] + ' 续查/续传'}")
-        print(f"  ✓ {j['key']} 云渲染回传 render_id="
-              f"{(ledger or {}).get('render_id', '?')} "
-              f"（预估 {(ledger or {}).get('estimated_credits', '?')} 积分）", flush=True)
-    elif backend == 'ffmpeg':
+    if backend == 'ffmpeg':
         # 2026-12-29 用户定：默认一律 FFmpeg 混合合成直出最终版；不做自动回退。
         # 仅用户显式 DSH_RENDER_MODE=local 时才走下面的旧 HyperFrames 分支。
         print(f"  ⚡ FFmpeg 混合合成 {j['key']}（{w}×{h}，一次出交付版）…", flush=True)
@@ -1655,19 +1619,18 @@ def main():
     # ── 阶段并发（2026-10-10 新增）──────────────────────────────────────────
     # 渲染一条要 9~13 分钟，而 broker 现在允许 2 路并发；一次只喂一条会把
     # 「写文案 → 渲染 → 核对」串成队尾等待。默认仍是 1（保持老行为），
-    # 渲染阶段显式开：FFmpeg混合/旧本机 `--stage render --batch` 取 2；云模式
-    # 取 DSH_CLOUD_JOBS（默认4）。`--jobs N` / DSH_STAGE_JOBS 可压过默认。
+    # 渲染阶段显式开：FFmpeg混合/旧本机 `--stage render --batch` 取 2。
+    # `--jobs N` / DSH_STAGE_JOBS 可压过默认。
     jobs_n = a.jobs if a.jobs is not None else int(os.environ.get('DSH_STAGE_JOBS') or 0)
     if not jobs_n and a.batch:
-        jobs_n = cloud_render_jobs() if (a.stage == 'render' and render_mode() == 'cloud') else 2
+        jobs_n = 2
     jobs_n = max(1, jobs_n)
 
     render_note = ""
     if a.stage == 'render':
         _m = render_mode()
-        render_note = (" / 后端 云" if _m == 'cloud' else
-                       (" / 后端 旧HyperFrames(显式local)" if _m == 'local' else
-                        " / 后端 FFmpeg混合(默认)"))
+        render_note = (" / 后端 旧HyperFrames(显式local)" if _m == 'local' else
+                       " / 后端 FFmpeg混合(默认)")
     print(f"===== {BATCH} / {a.stage} / {len(js)} 条"
           + render_note
           + (f" / 并发 {jobs_n}" if jobs_n > 1 else ""), flush=True)

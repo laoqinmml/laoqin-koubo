@@ -39,7 +39,7 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
 - 示意图在**包装前**合成进底图，包装只负责让话题锁/身份栏在窗口内让位；字幕始终由包装层最后叠加，保持不动。图型、时长、写文案规则见 [motion/README.md](motion/README.md)。
 
 开始前先读 [references/config.md](references/config.md) 获取路径、映射、默认参数、排期与密钥来源，并读取编排目录 `.env` 中的 `JOJOCODE_*`（只读入环境，不回显、不打印密钥）。
-**整片渲染默认走 FFmpeg 原生/混合合成**，细则见 [references/ffmpeg-hybrid.md](references/ffmpeg-hybrid.md)。只有用户明确授权付费云渲染时，才读 [references/render-offload.md](references/render-offload.md) 并设 `DSH_RENDER_MODE=cloud`。
+**整片渲染默认走 FFmpeg 原生/混合合成**，细则见 [references/ffmpeg-hybrid.md](references/ffmpeg-hybrid.md)。**HyperFrames 云端渲染选项已移除，不要使用或恢复。**
 
 ## 执行流程
 
@@ -222,15 +222,6 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
   - 2026-12-29 生产化回归（同机、同真实1229 T3包、单任务）：横屏旧436.6s → 新 **47.8s（9.1×）**；竖屏旧422.6s → 新 **34.3s（12.3×）**；对旧成片 SSIM 横0.991118、竖0.989895。竖屏身份栏2–6s缓动、横屏0.34s入场已对齐；libass阴影仍为近似，末帧/个别高运动帧有差异。
   - 适用：founder-interview 静态包，1920×1080横/1080×1920竖已验证；模板/字体哈希不符现在只记 warning 并继续，不回退。**style/motion/diagram_windows/emphasis 当前只基础合成或明确失败（结构不可运行），不回退HF**；遇到要如实告诉用户哪些特效未复刻，不能谎称全保真。`DSH_RENDER_MODE=local` 只是用户明确要求时的应急旧路；`ffmpeg`/`hybrid` 是默认同义值。
   - 并发默认仍2（`DSH_STAGE_JOBS`/`--jobs` 可覆盖，未标定前别盲目拉高）。`--batch` 继续后台跑，不要串在文案队尾。
-- **显式 cloud 分支（付费、可选，非默认）**：只有用户当次明确说要用云渲染/愿意付积分才设 `DSH_RENDER_MODE=cloud`；只是问“能不能上云”不是授权。默认现在是FFmpeg混合，没有授权不得改用云，也不替用户花钱。以下条款仅对 cloud 分支：
-  - cloud 的 `--stage render` 仍走旧 HyperFrames 云适配器（`_cloud_render.py` → 回传 raw → 本机收口）；默认 ffmpeg 路线不会自动改 cloud。只有用户当次明确授权才用，首次启用前把预计条数、积分量级与会上传的内容报给用户并等明确确认。
-  - 云通道是 **HeyGen 官方 HyperFrames Cloud**，只替换 HyperFrames 整片 render：`_cloud_render.py` 提交/续查/下载 raw → 本机照旧 `measure → loudnorm −23 LUFS → 4 Mbps NVENC → postcheck`。不要绕过本地码率/响度/画质验收，也不要改成本地默认 CPU 编码。
-  - 只送 **1920×1080 / 1080×1920、SDR 8-bit yuv420p、30fps、high 档**的包；**企业号 1280×720 不送云**（会被云上放大），HDR/HLG/PQ/Dolby Vision/10-bit 不送云。单条先跑 `_cloud_render.py --dry-run <package> <raw> --quality high` 看 `eligible`；云模式遇不合格条目要明说，不擅自改用其他后端或偷换画幅。
-  - **隐私**：云上会收到整个 `工作文件/hyperframes/package/`（含完整口播 `footage.mp4`、HTML、字体、快照）；绝不上传 `.env`、转写、文案底稿、发布物料。未获授权的保密素材不得送云。
-  - 并发：云模式 `--stage render --batch` 默认 `DSH_CLOUD_JOBS=4`（不占本地 `RENDER_SLOTS`）；上传带宽紧可调 2。`DSH_CLOUD_QUALITY` 默认 high，别拿 standard 交付。
-  - 费用量级：官方 2026-12-29 的 1080p30 高画质 187.5 积分/分钟；1229 **实际可送云的 24 条（72.7 分钟）high 粗估约 1.36 万积分**，8 条企业号 720p 留本机。常规批量继续本机更经济，只在用户愿意用积分换吞吐时用；详细算法与费率日期见 [references/render-offload.md](references/render-offload.md)。
-  - 断点/幂等：状态在 `<raw>.cloud-render.json`。`submitted_unknown`/`wait_timeout` **重跑同一命令**续查同一 render_id，不重新提交；`download_failed` 只重下；云端明确 `failed` 默认不重提，只有用户确认再花钱且显式 `--retry-failed` 才开新任务。账本写 `_cloud_render_times.jsonl`，别混进本机 `_render_times.jsonl` 基准。
-  - **尚未真实验收**：2026-12-29 只通过 6 个离线模拟测试；本机未登录 HeyGen、联网超时。第一次真实使用必须先做一条同包本机/云上画质与时长对照并把 render_id/回执写进记录；在此之前只准说“适配器已实现、离线测试通过”，不得说“云渲染已跑通”。
 - **★ 拉丁/数字 token 绝不能被字幕换行或换段切开（2026-12-29 用户指出 `做f` + `B也真的哈` 把 FB 拆成两段）**：`check_subtitle_text.py` 新增硬 FAIL，同一条字幕块内换行、相邻 SRT 字幕段边界都查；`_ffmpeg_hybrid.py` 在读取 `captionSegments` 时也直接拦，**字形/时间对齐再好也不能烧**。如 `做f`+`B也` 要合成一条并写成 `FB`；`W`+`a` 写 `WA`；`Wayback`+`Machine` 保留原词（必要时补空格）。本次教训：重建测试包只验渲染、直接用了未过文字门的字幕导出，属于漏检；以后 benchmark 样片也必须先跑真实 `subs_gate` 并逐句通读，不能再 monkeypatch 绕过。
 - 字幕行 ≤16 字、一句一段、AI 语义断行，不做关键词黄色高亮（`caption_emphasis` 用 `["__none__"]` 关闭自动提取）。
 - **★ 字幕必须通读校音译/同音错（2026-11-04 用户规则）**：转写只是初稿，**不能直接进包装**。

@@ -36,8 +36,6 @@ python E:\DSH\自动剪辑DS\laoqin-koubo\engine\sync.py --check
 | `_0923_batch.py` | 批次引擎主入口：init / recut / srt / package / covers / render / bgm / postcheck / materials / precheck 等阶段 |
 | `_0923_publish.py` | 发布模块：upload / build / validate / dry / publish / records（含 preflight 并行校验） |
 | `_render_broker.py` | 渲染闸门：限制本机同时跑几条 `hyperframes render`（默认 2 路），并落盘阶段耗时 |
-| `_cloud_render.py` | 2026-12-29：可选的 HeyGen 官方云渲染适配器（默认不走）。`DSH_RENDER_MODE=cloud` 才启用；预检/提交/幂等/续查/下载/落账，回传后仍走本机响度与 4 Mbps 收口 |
-| `_test_cloud_render.py` | 云适配器的离线模拟测试（假 CLI，不登录、不花积分）：`python _test_cloud_render.py`，6 个用例 |
 | `_ffmpeg_hybrid.py` | **2026-12-29 起默认整片渲染**：FFmpeg 静态层 + libass 字幕 + 预计算短透明动效一次出交付版；不逐帧 Chrome、不先 raw 再编码；失败不回退 HF |
 | `_ffmpeg_hybrid_capture.cjs` | 混合渲染的静态层采集：一次 Chrome 会话截 RGBA 图文层；visibility 隐藏避免流式排版位移 |
 | `_test_ffmpeg_hybrid.py` | 混合渲染纯逻辑单测：帧数/时间轴/多行字幕同一 Dialogue（不启动 Chrome/FFmpeg） |

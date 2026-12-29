@@ -38,9 +38,6 @@ FILES = [
     '_0923_batch.py',
     '_0923_publish.py',
     '_render_broker.py',
-    # 2026-12-29：整片渲染可选 HeyGen 官方云适配器 + 离线模拟测试（默认仍本机）。
-    '_cloud_render.py',
-    '_test_cloud_render.py',
     # 2026-12-29：默认整片渲染改为 FFmpeg 原生/混合合成直出（用户决定，不回退）。
     '_ffmpeg_hybrid.py',
     '_ffmpeg_hybrid_capture.cjs',

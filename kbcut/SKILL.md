@@ -19,7 +19,7 @@ description: 使用 FFmpeg、火山引擎语音识别、HyperFrames 完成 KB Cu
 - 中文动态字幕和封面内容优先使用所选 `frame.md` 定义的字体角色；若风格未声明字体角色，再回退到 `字由简宋`，本地缺失时回退到 `Songti SC Bold` / `Songti SC Black`，主要字重为 700-900，禁止使用宋体 Light 或细 Regular 作为动态字幕。
 - 画幅不能静默默认：用户未明确选择时，必须在启动前展示画幅列表并等待确认。
 - 画幅确认后，按选定比例确定输出尺寸、裁切方式、人物构图和字幕安全区；不能先按 9:16 做完再事后改比例。
-- 所有转写、工作文件、预览快照和最终交付必须保存在用户本地项目目录内；转写音频会发送到火山引擎接口（用户已授权）。默认不上传其他云端；**仅当用户当次明确同意付费云渲染时**，才可把整片 HyperFrames render 的 package（含口播素材、HTML、字体）送到指定的第三方渲染服务，云上只出 raw，下载后仍在本机做最终响度/压缩/验收，不传 `.env`、转写和发布物料到渲染端。自动剪辑编排里的 HeyGen 适配器、资格门和费用口径见 `auto-kbcut-publish/references/render-offload.md`。
+- 所有转写、工作文件、预览快照和最终交付必须保存在用户本地项目目录内；转写音频会发送到火山引擎接口（用户已授权），AI 封面底图会用 JojoCode。**HyperFrames 云端渲染选项已移除**，不存在把整片渲染包上传到第三方渲染服务的分支；素材、成片不上传其他云端。
 - 工作文件与最终交付文件分目录保存。
 - 保持人物原始色彩。下层视频只能缩放或裁切，禁止添加滤镜、调色、曝光变化、LUT 或色调映射。例外：苹果 iPhone MOV 等 HLG 源（`color_transfer=arib-std-b67`、`color_primaries=bt2020`）必须按 5.3 先做标准 HDR→SDR 色彩转换再进包装渲染——这是交付格式必需的空间转换，不是创意调色，禁止直接拿 HLG 画面进 HyperFrames。
 
@@ -679,7 +679,7 @@ node $KBCUT/scripts/make-cover.cjs \
 
 **编码默认走 GPU。** 渲染时给 HyperFrames 加 `--gpu`（走 NVENC，比 `libx264`/`libx265` medium 省约 90% CPU、快约 10 倍），成片压缩按第 1 节的 `h264_nvenc` 参数。GPU 编码只替换编码器，不改变画面内容与色彩，肤色基准仍按第 5.3 步的 SDR 转码版判断。显卡不可用、或加了 `--gpu` 后渲染失败时，回退 CPU 编码（去掉 `--gpu`、压缩改回 `libx264 -crf 20 -preset medium`）并在汇报里说明；不要为了绕开 GPU 去改调色或降画质参数。
 
-**自动剪辑编排的整片渲染默认已改为 FFmpeg 原生/混合合成（2026-12-29 用户决定），不再默认 HyperFrames、不自动回退。** 该生产编排走 `_ffmpeg_hybrid.py`：Chrome 只截静态 RGBA 图层，libass 烧字幕，GSAP 入场/退场只在小裁切图层预生成短透明 MOV，FFmpeg overlay+loudnorm+NVENC 一条过滤图直出最终交付版；详见 `auto-kbcut-publish/references/ffmpeg-hybrid.md`。`DSH_RENDER_MODE=local` 仅用户明确要求的手工应急旧路。HeyGen 官方云是另一条显式付费分支，只有用户当次明确授权才设 `cloud`（见 `auto-kbcut-publish/references/render-offload.md`）；默认 FFmpeg 混合既不是云，也不能因报错或“未验证”自动改走云或旧引擎。standalone 直接用 kbcut 脚本时 HyperFrames 原始命令仍是上面这些；自动编排走新渲染器并不取消前述字幕文字门、预算/抽检和验收。
+**自动剪辑编排的整片渲染默认已改为 FFmpeg 原生/混合合成（2026-12-29 用户决定），不再默认 HyperFrames、不自动回退。** 该生产编排走 `_ffmpeg_hybrid.py`：Chrome 只截静态 RGBA 图层，libass 烧字幕，GSAP 入场/退场只在小裁切图层预生成短透明 MOV，FFmpeg overlay+loudnorm+NVENC 一条过滤图直出最终交付版；详见 `auto-kbcut-publish/references/ffmpeg-hybrid.md`。`DSH_RENDER_MODE=local` 仅用户明确要求的手工应急旧路；HeyGen 等云端渲染选项已按用户要求移除，不得使用或恢复。standalone 直接用 kbcut 脚本时 HyperFrames 原始命令仍是上面这些；自动编排走新渲染器并不取消前述字幕文字门、预算/抽检和验收。
 
 如果人物肤色变白、变亮、饱和度降低或明显偏离口播优化版，必须判定导出失败。追查色彩链路并重新渲染，禁止用主观调色抵消技术错误。
 

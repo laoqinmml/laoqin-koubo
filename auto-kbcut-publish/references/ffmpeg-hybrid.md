@@ -58,8 +58,8 @@ python E:\DSH\自动剪辑DS\_0923_batch.py --stage render --keys "T1|小号1"
 - `DSH_RENDER_MODE` 不设 / `ffmpeg` / `hybrid`：FFmpeg 混合（默认）。
 - `DSH_RENDER_MODE=local` 或 `hyperframes`：**只在用户明确要求时**强制旧 HyperFrames；
   不自动使用，不因新渲染器报错而使用。
-- `DSH_RENDER_MODE=cloud`：用户明确授权付费时走 HeyGen 云，规则见
-  [render-offload.md](render-offload.md)（和默认新路线二选一）。
+- **HeyGen/ HyperFrames 云端渲染选项已按用户要求移除**：`DSH_RENDER_MODE=cloud` 不再接受，
+  相关适配器/账本/文档入口均已删除，不要使用或恢复。
 - `--batch` 并发默认仍2；`--jobs N` / `DSH_STAGE_JOBS` 可覆盖（新路线未做高并发标定，
   不要自行拍脑袋加到很大）。
 - 渲染后照旧清 `_bgm.json` 与无BGM备份，必须重跑 `--stage bgm`。后续 postcheck /
