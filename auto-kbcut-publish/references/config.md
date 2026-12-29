@@ -258,6 +258,49 @@
   `ERR_ABORTED` / `Parallel capture timed out`，说明这次并发撞上了 Chrome 饥饿 →
   该条用 `RENDER_SLOTS=1` 串行重跑，并在 config 里留档当时的并发度。
 
+## 渲染分流到第三方算力（2026-12-29）
+
+**默认仍是本机。** 完整方案、费用、隐私与验收步骤见
+[render-offload.md](render-offload.md)。这里只留执行时的硬口径：
+
+- 2026-12-29 的 1229 批次实测：31 次成功渲染单条中位 **584.1s**，其中
+  `capture_disk` 中位 **350.9s**、`compile` 118.6s、`encode` 只有 **36.3s**。
+  要搬就搬**整个 HyperFrames 渲染**，只搬末尾 GPU 编码收益很小。
+  转录（火山 Seed ASR）和 AI 封面（JojoCode）已经是第三方，不用再动。
+- 已实现可选的 HeyGen 官方云适配器：
+  `python E:\DSH\自动剪辑DS\_cloud_render.py`；
+  `_0923_batch.py --stage render` 由 `DSH_RENDER_MODE` 分流，
+  不设或 `local` 时原样走 `_render_broker.py`，云模式不会占本地 `RENDER_SLOTS`。
+- **付费/上传素材的授权门**：仅当用户当次明确同意用云渲染（最好明确到批次和预算）
+  才设 `DSH_RENDER_MODE=cloud`。只是问「能不能上云」不算授权；
+  没授权一律 local，不得为了提速悄悄花钱。云上会收到整个 package
+  （含完整口播 `footage.mp4`、HTML、字体），不得上传 .env/转写/发布物料。
+- **资格门**：适配器只送 1920×1080 / 1080×1920、SDR 8-bit yuv420p、
+  30fps 的 high 档。1229 的企业号是 1280×720，**不送云**（会被放大）；
+  HDR/HLG/PQ/Dolby Vision/10-bit 也不送云。不要为了送云自行放大或转色。
+  先 `--dry-run <package> <raw> --quality high` 看 `eligible` 和预估积分。
+- **费用**：官方 2026-12-29 帮助中心费率（1080p30，积分/分钟）为
+  draft 75 / standard 150 / high 187.5。1229 成片总时长 97.2 分钟，
+  全走 high 的粗估约 **1.82 万积分**（不是每条都合格；仅作量级）；
+  常规批次继续本机，除非用户明确愿意用积分换排队/吞吐。实际费率以账号回执为准。
+- **启用命令要自带环境变量**（每条命令同一进程，不能沿用上一条 shell）：
+  `$env:DSH_RENDER_MODE='cloud'; $env:DSH_CLOUD_JOBS='4'; python ... --stage render --batch`.
+  云上自动取 4 路并发；上传带宽小可设 `DSH_CLOUD_JOBS=2`；`DSH_CLOUD_QUALITY` 默认 high，
+  不要用 standard 的结果直接交付。
+- **可恢复且不重复扣费**：提交用包内容指纹幂等键，状态在
+  `<raw>.cloud-render.json`。`submitted_unknown`/`wait_timeout` 重跑同一命令续查；
+  `download_failed` 只重下不重渲；云端明确 `failed` 默认不重提，只有显式
+  `--retry-failed` 才开新任务。云渲染耗时/预估积分单独写
+  `_cloud_render_times.jsonl`，不要混入 `_render_times.jsonl` 算本机基准。
+- **回传后仍走同一套本机收口**：raw 回传后还是 `stage_render` 的
+  `measure → loudnorm −23 LUFS → h264_nvenc 4M → precheck`，云上不直接出最终交付。
+  关闭云通道就是不设 `DSH_RENDER_MODE` 或设 `local`，不需要改脚本。
+- **真实验收状态**：2026-12-29 只通过 `_test_cloud_render.py` 6 个离线模拟测试；
+  本机未登录 HeyGen、连接 HeyGen 超时，**真实付费云渲染和画质 parity 尚未验证**。
+  第一次真实使用必须先做单条本机/云上同包对照并把回执写进记录；
+  在此之前不得向用户说「云渲染已跑通」。详见
+  [render-offload.md](render-offload.md) 第 2.7 节。
+
 ## KB Cut 默认参数
 
 - 风格：founder-interview。
@@ -1753,4 +1796,3 @@ curl.exe -sS -X POST "$base/v1/images/edits" `
 
 `E:\DSH\自动剪辑DS\_1222_insert_shots.py`：三张图 → 三个选题 × 四机位 = 12 条，按 SRT 自动定位窗口，
 横/竖屏两种排版；另要注意先删 `*_raw` 再重做 overlay（见踩坑清单第 30 条）。
-

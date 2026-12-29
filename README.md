@@ -11,6 +11,8 @@
 
 四个技能默认走 GPU 编码（NVENC）：口播优化版用 `hevc_nvenc`/`h264_nvenc -rc vbr -cq 26 -b:v 0`，成片压缩用 `h264_nvenc -cq 19 -b:v 4M`（**2026-10-10 用户看样片后定档，原 8M**；4.17 Mbps 实测 SSIM 0.9952，发布端数据量减半），HyperFrames 渲染加 `--gpu` 并允许 **2 路并发**（`_render_broker.py` 默认 `RENDER_SLOTS=2`，实测吞吐 1.9×）；无显卡或编码失败时自动回退 CPU。实测 60 秒 1080p 素材：`libx264` 压缩耗 CPU 105.6s，`h264_nvenc` 约 2s。渲染耗时基准与并发度、码率定档依据见 `auto-kbcut-publish/references/config.md` 对应章节。
 
+**2026-12-29 新增：整片渲染可选第三方算力（默认仍本机）。** 实测本地最重的是 HyperFrames 的逐帧抓取（1229 中位 351s），不是 36s 的 NVENC 编码。`_cloud_render.py` 可把整个 HyperFrames 渲染交给 HeyGen 官方 HyperFrames Cloud，回传 raw 后仍在本机做响度/4 Mbps/验收；只有用户当次明确授权付费才设 `DSH_RENDER_MODE=cloud`。仅接 1080p SDR 30fps high；1229 的 720p 企业号与 HDR/10-bit 不送云。真实 HeyGen 端到端尚未在本机验证（当前未登录且连接超时），离线 6 个模拟测试已过。决策、费用量级、隐私边界和断点规则见 `auto-kbcut-publish/references/render-offload.md`。
+
 另外本仓库保存一份 `yixiaoer/SKILL.md`：蚁小二 skill 本体由 `yxer update` 安装与更新，但 `SKILL.md` 开头那段「用户既定偏好（本机覆盖）」是本机定制，**执行过 `yxer update` 之后要把本仓库这份覆盖回 `C:\Users\NBAMA\.agents\skills\yixiaoer\SKILL.md`**，否则「发布一律走本机通道」等长期默认值会丢失。
 
 账号映射、字幕规则与默认参数见 `auto-kbcut-publish/references/config.md`。

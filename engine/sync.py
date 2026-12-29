@@ -38,6 +38,9 @@ FILES = [
     '_0923_batch.py',
     '_0923_publish.py',
     '_render_broker.py',
+    # 2026-12-29：整片渲染可选 HeyGen 官方云适配器 + 离线模拟测试（默认仍本机）。
+    '_cloud_render.py',
+    '_test_cloud_render.py',
     '_0921_srt_semantic.py',
     '_0921_qc_srt.py',
     '_0923_jobs.py',

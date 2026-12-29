@@ -58,6 +58,7 @@ KBCUT = r'C:\Users\NBAMA\.agents\skills\kbcut\scripts'
 STYLE = r'C:\Users\NBAMA\.agents\skills\kbcut-style\assets\frame-presets'
 DS = r'E:\DSH\自动剪辑DS'
 BROKER = os.path.join(DS, '_render_broker.py')
+CLOUD_RENDER = os.path.join(DS, '_cloud_render.py')
 SEMANTIC = os.path.join(DS, '_0921_srt_semantic.py')
 QC = os.path.join(DS, '_0921_qc_srt.py')
 PRECHECK = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\scripts\precheck.cjs')
@@ -111,6 +112,23 @@ def bgm_for(acct):
         if f.startswith(acct):
             return os.path.join(BGM_DIR, f)
     return None
+
+
+def render_mode():
+    """整片渲染后端：默认 local；只有本批显式 DSH_RENDER_MODE=cloud 才送云。"""
+    mode = (os.environ.get('DSH_RENDER_MODE') or 'local').strip().lower()
+    if mode not in {'local', 'cloud'}:
+        raise SystemExit(
+            f"DSH_RENDER_MODE={mode!r} 无效：只能是 local（默认）或 cloud")
+    return mode
+
+
+def cloud_render_jobs():
+    """云渲染不走本机 RENDER_SLOTS，默认 4 条并发；上传带宽紧张可 DSH_CLOUD_JOBS 调低。"""
+    try:
+        return max(1, int(os.environ.get('DSH_CLOUD_JOBS') or 4))
+    except ValueError:
+        raise SystemExit('DSH_CLOUD_JOBS 必须是正整数')
 
 
 # ─────────────────────────── 基础 ───────────────────────────
@@ -1218,10 +1236,37 @@ def stage_render(j):
     w, h, _ = display_size(j['src'])
     final = os.path.join(D, f"{j['stem']}_{'16-9' if w > h else '9-16'}_包装版.mp4")
     os.makedirs(D, exist_ok=True)
-    r = run([PY, BROKER, pkg, raw, '--gpu', '-q', 'high'])
-    if not os.path.exists(raw):
-        print('  ' + ((r.stdout or '') + (r.stderr or ''))[-400:])
-        raise SystemExit(f"{j['key']} 渲染失败")
+    backend = render_mode()
+    if backend == 'cloud':
+        # 只把 HyperFrames 整片渲染交给 HeyGen 官方云：上传包 → 云端出 raw → 回传。
+        # 下面的响度归一、4Mbps NVENC、自检与本地渲染走完全相同的本机收口。
+        aspect = '16:9' if w > h else '9:16'
+        quality = (os.environ.get('DSH_CLOUD_QUALITY') or 'high').strip().lower()
+        print(f"  ☁ 云渲染 {j['key']}（{aspect} / {quality} / 1080p30）…", flush=True)
+        r = run([PY, CLOUD_RENDER, pkg, raw, '--aspect-ratio', aspect,
+                 '--quality', quality], timeout=7200)
+        ledger = None
+        try:
+            ledger = json.load(io.open(raw + '.cloud-render.json', encoding='utf-8'))
+        except (OSError, ValueError):
+            pass
+        if r.returncode != 0 or not os.path.exists(raw):
+            detail = ''
+            if ledger:
+                detail = (f"render_id={ledger.get('render_id')} status={ledger.get('status')} "
+                          f"error={ledger.get('last_error') or ledger.get('failure_message') or ''}")
+            print('  ' + ((r.stdout or '') + (r.stderr or ''))[-1200:])
+            raise SystemExit(
+                f"{j['key']} 云渲染未完成（exit={r.returncode}，没有回传到 raw）。"
+                f"{detail or '请重跑 --stage render --keys ' + j['key'] + ' 续查/续传'}")
+        print(f"  ✓ {j['key']} 云渲染回传 render_id="
+              f"{(ledger or {}).get('render_id', '?')} "
+              f"（预估 {(ledger or {}).get('estimated_credits', '?')} 积分）", flush=True)
+    else:
+        r = run([PY, BROKER, pkg, raw, '--gpu', '-q', 'high'])
+        if not os.path.exists(raw):
+            print('  ' + ((r.stdout or '') + (r.stderr or ''))[-400:])
+            raise SystemExit(f"{j['key']} 渲染失败")
     m = measure(raw)
     ln = raw + '.ln.mp4'
     run([FF, '-hide_banner', '-loglevel', 'error', '-y', '-i', raw, '-af',
@@ -1577,13 +1622,18 @@ def main():
     # ── 阶段并发（2026-10-10 新增）──────────────────────────────────────────
     # 渲染一条要 9~13 分钟，而 broker 现在允许 2 路并发；一次只喂一条会把
     # 「写文案 → 渲染 → 核对」串成队尾等待。默认仍是 1（保持老行为），
-    # 渲染阶段显式开：`--stage render --batch`（自动取 2）或 `--jobs 2`。
+    # 渲染阶段显式开：本机 `--stage render --batch` 自动取 2；云模式自动取
+    # DSH_CLOUD_JOBS（默认 4）。`--jobs N` / DSH_STAGE_JOBS 可显式压过默认。
     jobs_n = a.jobs if a.jobs is not None else int(os.environ.get('DSH_STAGE_JOBS') or 0)
     if not jobs_n and a.batch:
-        jobs_n = 2
+        jobs_n = cloud_render_jobs() if (a.stage == 'render' and render_mode() == 'cloud') else 2
     jobs_n = max(1, jobs_n)
 
+    render_note = ""
+    if a.stage == 'render':
+        render_note = " / 后端 云" if render_mode() == 'cloud' else " / 后端 本机"
     print(f"===== {BATCH} / {a.stage} / {len(js)} 条"
+          + render_note
           + (f" / 并发 {jobs_n}" if jobs_n > 1 else ""), flush=True)
 
     def one(j):

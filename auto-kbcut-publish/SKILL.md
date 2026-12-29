@@ -39,6 +39,7 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
 - 示意图在**包装前**合成进底图，包装只负责让话题锁/身份栏在窗口内让位；字幕始终由包装层最后叠加，保持不动。图型、时长、写文案规则见 [motion/README.md](motion/README.md)。
 
 开始前先读 [references/config.md](references/config.md) 获取路径、映射、默认参数、排期与密钥来源，并读取编排目录 `.env` 中的 `JOJOCODE_*`（只读入环境，不回显、不打印密钥）。
+整片渲染要改走第三方算力时，另读 [references/render-offload.md](references/render-offload.md)（默认本机，云通道需要用户当次明确授权）。
 
 ## 执行流程
 
@@ -213,7 +214,17 @@ description: 当用户说“开始剪辑”时自动编排批量剪辑发布：�
     出现 `chrome_abort` 才需要回退 `RENDER_SLOTS=1` 重跑。基准数据见
     [references/config.md](references/config.md) 的「渲染耗时基准与并发度」。
 - 渲染与压缩走 GPU：整片 `hyperframes render` 必须带 `--gpu`（**掉了 `--gpu` 编码慢 7 倍**，
-  实测 60 秒片 9.5s → 70.9s；broker 会自动补上）；成片压缩用 `h264_nvenc -preset p5 -tune hq -rc vbr -cq 19 -b:v 4M -maxrate 4M -bufsize 12M`（**4 Mbps 是 2026-10-10 用户看样片后的定档**，原为 8M；依据：4.17 Mbps 实测 SSIM 0.9952 / PSNR 47.7dB，远超肉眼无损线，而文件从 215.7MB 降到 109.7MB，发布端 25 任务数据量减半、约 41 分钟 → 22 分钟；`precheck.cjs` 有「成片码率 ≈ 4 Mbps」门防止退回 8M），无 NVENC 时回退 `libx264 -crf 20 -preset medium`。中间文件（口播优化版）用 `h264_nvenc`/`hevc_nvenc -rc vbr -cq 26 -b:v 0`——实测该档与旧默认 `libx264 crf20` 码率持平（2.46 vs 2.41 Mbps）且 SSIM 略优（0.9829 vs 0.9818）；NVENC 的 cq 比 x264 的 crf 松，不要照搬 crf 数值。实测 60 秒 1080p 素材：`libx264` 压缩耗 CPU 105.6s，`h264_nvenc` 仅 2s；3 并发时差距更大。GPU 不可用时自动回退 CPU，画质参数不变。
+   实测 60 秒片 9.5s → 70.9s；broker 会自动补上）；成片压缩用 `h264_nvenc -preset p5 -tune hq -rc vbr -cq 19 -b:v 4M -maxrate 4M -bufsize 12M`（**4 Mbps 是 2026-10-10 用户看样片后的定档**，原为 8M；依据：4.17 Mbps 实测 SSIM 0.9952 / PSNR 47.7dB，远超肉眼无损线，而文件从 215.7MB 降到 109.7MB，发布端 25 任务数据量减半、约 41 分钟 → 22 分钟；`precheck.cjs` 有「成片码率 ≈ 4 Mbps」门防止退回 8M），无 NVENC 时回退 `libx264 -crf 20 -preset medium`。中间文件（口播优化版）用 `h264_nvenc`/`hevc_nvenc -rc vbr -cq 26 -b:v 0`——实测该档与旧默认 `libx264 crf20` 码率持平（2.46 vs 2.41 Mbps）且 SSIM 略优（0.9829 vs 0.9818）；NVENC 的 cq 比 x264 的 crf 松，不要照搬 crf 数值。实测 60 秒 1080p 素材：`libx264` 压缩耗 CPU 105.6s，`h264_nvenc` 仅 2s；3 并发时差距更大。GPU 不可用时自动回退 CPU，画质参数不变。
+- **整片渲染可选第三方算力，但默认关闭且收费，未经当次明确授权不准开**（2026-12-29 新增）：
+  - 常驻默认不变：不设 `DSH_RENDER_MODE`（或设为 `local`）→ `--stage render` 仍走本机 `_render_broker.py`，`--gpu -q high`、本地 2 路并发；原命令不用改。
+  - 只有用户当次明确说要用云渲染/愿意付这笔积分（最好明确到批次和预算），才在**运行 python 的同一条命令**设 `DSH_RENDER_MODE=cloud`。只是问“能不能上云”不是授权；没有授权一律本机，不替用户花钱。首次启用前把预计条数、积分量级与会上传的内容报给用户并等明确确认。
+  - 云通道是 **HeyGen 官方 HyperFrames Cloud**，只替换 HyperFrames 整片 render：`_cloud_render.py` 提交/续查/下载 raw → 本机照旧 `measure → loudnorm −23 LUFS → 4 Mbps NVENC → postcheck`。不要绕过本地码率/响度/画质验收，也不要改成本地默认 CPU 编码。
+  - 只送 **1920×1080 / 1080×1920、SDR 8-bit yuv420p、30fps、high 档**的包；**企业号 1280×720 不送云**（会被云上放大），HDR/HLG/PQ/Dolby Vision/10-bit 不送云。单条先跑 `_cloud_render.py --dry-run <package> <raw> --quality high` 看 `eligible`；云模式遇不合格条目要明说/按账号选后端，不静默回退本机或偷换画幅。
+  - **隐私**：云上会收到整个 `工作文件/hyperframes/package/`（含完整口播 `footage.mp4`、HTML、字体、快照）；绝不上传 `.env`、转写、文案底稿、发布物料。未获授权的保密素材不得送云。
+  - 并发：云模式 `--stage render --batch` 默认 `DSH_CLOUD_JOBS=4`（不占本地 `RENDER_SLOTS`）；上传带宽紧可调 2。`DSH_CLOUD_QUALITY` 默认 high，别拿 standard 交付。
+  - 费用量级：官方 2026-12-29 的 1080p30 高画质 187.5 积分/分钟；1229 成片 97.2 分钟全 high 粗估约 **1.82 万积分**。常规批量继续本机更经济，只在用户愿意用积分换吞吐时用。费率/口径以 [references/render-offload.md](references/render-offload.md) 为准。
+  - 断点/幂等：状态在 `<raw>.cloud-render.json`。`submitted_unknown`/`wait_timeout` **重跑同一命令**续查同一 render_id，不重新提交；`download_failed` 只重下；云端明确 `failed` 默认不重提，只有用户确认再花钱且显式 `--retry-failed` 才开新任务。账本写 `_cloud_render_times.jsonl`，别混进本机 `_render_times.jsonl` 基准。
+  - **尚未真实验收**：2026-12-29 只通过 6 个离线模拟测试；本机未登录 HeyGen、联网超时。第一次真实使用必须先做一条同包本机/云上画质与时长对照并把 render_id/回执写进记录；在此之前只准说“适配器已实现、离线测试通过”，不得说“云渲染已跑通”。
 - 字幕行 ≤16 字、一句一段、AI 语义断行，不做关键词黄色高亮（`caption_emphasis` 用 `["__none__"]` 关闭自动提取）。
 - **★ 字幕必须通读校音译/同音错（2026-11-04 用户规则）**：转写只是初稿，**不能直接进包装**。
   断行前把整篇口播稿从头到尾读一遍、理解意思，逐条判断哪些词是「按读音音译错的」：

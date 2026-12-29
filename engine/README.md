@@ -36,6 +36,8 @@ python E:\DSH\自动剪辑DS\laoqin-koubo\engine\sync.py --check
 | `_0923_batch.py` | 批次引擎主入口：init / recut / srt / package / covers / render / bgm / postcheck / materials / precheck 等阶段 |
 | `_0923_publish.py` | 发布模块：upload / build / validate / dry / publish / records（含 preflight 并行校验） |
 | `_render_broker.py` | 渲染闸门：限制本机同时跑几条 `hyperframes render`（默认 2 路），并落盘阶段耗时 |
+| `_cloud_render.py` | 2026-12-29：可选的 HeyGen 官方云渲染适配器（默认不走）。`DSH_RENDER_MODE=cloud` 才启用；预检/提交/幂等/续查/下载/落账，回传后仍走本机响度与 4 Mbps 收口 |
+| `_test_cloud_render.py` | 云适配器的离线模拟测试（假 CLI，不登录、不花积分）：`python _test_cloud_render.py`，6 个用例 |
 | `_0921_srt_semantic.py` | 字幕 AI 语义断行（含金句接缝强制换行 `--break-at`） |
 | `_0921_qc_srt.py` | 字幕 QC（切词 / 超长 / 时间重叠 / 起点偏置） |
 | `_0923_jobs.py`、`_0924_jobs.py`、`_0930_jobs.py`、`_1009_jobs.py` | 各批次的素材↔账号↔平台映射与 spec 路径（引擎按 `DSH_BATCH=<批次>` 动态加载） |
