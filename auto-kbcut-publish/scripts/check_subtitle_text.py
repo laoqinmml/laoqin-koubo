@@ -30,7 +30,8 @@ ASR 只给「读音」，给不了「这个词到底该是哪个」。2026-11-18
 
 判定分级
 --------
-FAIL（阻塞烧录）：品牌全称、内置误听表命中、行宽超上限、时间重叠 / 块结构损坏。
+FAIL（阻塞烧录）：品牌全称、内置误听表命中、行宽超上限、时间重叠 / 块结构损坏、
+                  英文/数字 token 被换行或相邻字幕段切断（如 做f + B也＝把 FB 拆开）。
 WARN（提示但放行）：≥3 连叠字口吃、英文术语小写、"谷歌"这类待确认写法。
 """
 import argparse
@@ -73,6 +74,7 @@ KNOWN_WRONG = [
 # 品牌全称（文案红线里就有，字幕同样不该出现全称）
 BRAND_FULL = [('Facebook', 'FB'), ('Instagram', 'IG'), ('WhatsApp', 'WA')]
 BRAND_WARN = [('Youtube', '油^管'), ('YouTube', '油^管'), ('谷歌', '谷^哥'), ('Google', '谷^哥')]
+BRAND_SHORT = {'fb': 'FB', 'ig': 'IG', 'wa': 'WA', 'b2b': 'B2B'}
 
 # 英文术语：出现小写即提示（大小写不规范）
 TERMS = ['Codex', 'Skill', 'Agent', 'Cloudflare', 'ChatGPT', 'Notion', 'Figma']
@@ -105,6 +107,57 @@ def parse_srt(path):
 
 def nchars(s):
     return len([c for c in s if not c.isspace()])
+
+
+def _ascii_cut(prev, nxt):
+    """上一条的最后一个字符、下一条第一个字符同属 ASCII 字母数字 → token 被切断。"""
+    if not prev or not nxt:
+        return None
+    if prev[-1].isspace() or nxt[0].isspace():
+        return None
+    if not (prev[-1].isascii() and prev[-1].isalnum()
+            and nxt[0].isascii() and nxt[0].isalnum()):
+        return None
+    left = re.search(r'[A-Za-z0-9]+$', prev).group(0)
+    right = re.match(r'[A-Za-z0-9]+', nxt).group(0)
+    return left, right
+
+
+def _boundary_failures(blocks):
+    """2026-12-29：FB 被拆成「做f」「B也真的哈」两段/两行的硬门。
+
+    只在单个 token 内部断才 FAIL；中文↔英文、标点↔英文、有空格都不误伤。
+    提示里给出合并写法（如 FB）；若 ASR 把字母听成别的，请回听原音再改。
+    """
+    fails = []
+    prev_tail = None
+    prev_idx = 0
+
+    def one(where, prev, nxt):
+        cut = _ascii_cut(prev, nxt)
+        if not cut:
+            return
+        left, right = cut
+        joined = left + right
+        hint = BRAND_SHORT.get(joined.lower())
+        msg = (f'{where} 把英文/数字 token 切开了：「{left}」+「{right}」；'
+               '应保持在同一行、同一字幕段，不能在这两个字符间断开')
+        if hint:
+            msg += f'；合并后按品牌缩写写 {hint}'
+        fails.append(msg)
+
+    for i, b in enumerate(blocks, 1):
+        if b.get('bad'):
+            prev_tail = None
+            continue
+        lines = b['lines']
+        for li in range(len(lines) - 1):
+            one(f'#{i} 行{li + 1}→行{li + 2}', lines[li], lines[li + 1])
+        if prev_tail is not None and lines:
+            one(f'#{prev_idx}→#{i} 字幕段边界', prev_tail, lines[0])
+        prev_tail = lines[-1] if lines else None
+        prev_idx = i
+    return fails
 
 
 def proj_name(p):
@@ -141,6 +194,10 @@ def check_one(path, cap, extra_words):
                 fails.append(f'#{i} 超 {cap} 字（{nchars(ln)} 字）：{ln}')
             text_all += ln
 
+    # 0. 拉丁/数字 token 不可被换行或字幕段切开（2026-12-29 1229 大号 T3 实测：
+    #    做f / B也真的哈，烧进成片才发现；这种 FB 必须同一条里）。
+    fails.extend(_boundary_failures(blocks))
+
     # 1. 内置误听表
     for bad, good, why in KNOWN_WRONG + list(extra_words):
         if bad in text_all:
@@ -167,6 +224,13 @@ def check_one(path, cap, extra_words):
             # 只提示，且排除「Terminal」这类包含关系
             if re.search(r'(?<![A-Za-z])' + re.escape(t.lower()) + r'(?![A-Za-z])', text_all):
                 warns.append(f'术语「{t}」写成小写')
+
+    # 4.1 常见字母缩写的大小写（FB/IG/WA/B2B）；只 WARN，避免误伤普通英文词。
+    for low_key, canon in BRAND_SHORT.items():
+        for m in re.finditer(r'(?<![A-Za-z0-9])' + re.escape(low_key) + r'(?![A-Za-z0-9])',
+                             text_all, re.I):
+            if m.group(0) != canon:
+                warns.append(f'品牌缩写大小写「{m.group(0)}」建议写作 {canon}')
 
     return fails, warns, len(blocks)
 

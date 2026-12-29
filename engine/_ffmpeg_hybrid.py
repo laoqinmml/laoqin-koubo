@@ -132,6 +132,53 @@ def _parse_caption_data(html):
     return segs, dw
 
 
+def caption_token_boundary_issues(segments):
+    """字幕烧录前的硬文字门：FB 之类拉丁/数字 token 不得被换行或换段拆开。
+
+    返回人可读的失败列表。如 1229 大号 T3 的「做f」+「B也真的哈」＝把 FB 切开
+    （2026-12-29 用户指出）；旧 check_subtitle_text 也只按单块查，漏了跨段边界。
+    这里同时守 `captionSegments.lines` 内部换行和相邻 caption 段边界。
+    """
+    problems = []
+    prev_tail = None
+    prev_label = ""
+    fixes = {"fb": "FB", "ig": "IG", "wa": "WA", "b2b": "B2B"}
+
+    def check(where, left, right):
+        if not left or not right or left[-1].isspace() or right[0].isspace():
+            return
+        if not (left[-1].isascii() and left[-1].isalnum()
+                and right[0].isascii() and right[0].isalnum()):
+            return
+        lm = re.search(r"[A-Za-z0-9]+$", left)
+        rm = re.match(r"[A-Za-z0-9]+", right)
+        if not lm or not rm:
+            return
+        a, b = lm.group(0), rm.group(0)
+        hint = fixes.get((a + b).lower())
+        msg = (f"字幕文字门 FAIL：{where} 把英文/数字 token 「{a}」+「{b}」切开；"
+               "必须在同一行同一字幕段")
+        if hint:
+            msg += f"，并写作品牌缩写 {hint}"
+        problems.append(msg)
+
+    for si, seg in enumerate(segments):
+        raw_lines = []
+        for line in seg.get("lines", []):
+            text = "".join(str(ch.get("text", "")) for ch in line)
+            if text:
+                raw_lines.append(text)
+        for li in range(len(raw_lines) - 1):
+            check(f"段#{si + 1}({seg.get('start')}s) 行{li + 1}→{li + 2}",
+                  raw_lines[li], raw_lines[li + 1])
+        if prev_tail is not None and raw_lines:
+            check(f"{prev_label}→段#{si + 1}({seg.get('start')}s)", prev_tail, raw_lines[0])
+        if raw_lines:
+            prev_tail = raw_lines[-1]
+            prev_label = f"段#{si + 1}({seg.get('start')}s)"
+    return problems
+
+
 def check_eligibility(work_dir, package_dir, expected_width=None, expected_height=None):
     """返回 {ok, reasons, warnings, orientation, ...}；只读检查。
 
@@ -194,6 +241,10 @@ def check_eligibility(work_dir, package_dir, expected_width=None, expected_heigh
             if any(bool(ch.get("emphasis")) for seg in segs for line in seg.get("lines", [])
                    for ch in line):
                 warnings.append("字幕含 emphasis 高亮；libass 不复制该着色效果，仍不回退")
+            token_issues = caption_token_boundary_issues(segs)
+            if token_issues:
+                reasons.extend(token_issues)
+                info["token_boundary_issues"] = token_issues
             info["caption_segments"] = len(segs)
         except Exception as exc:
             reasons.append("字幕结构不可解析：%s" % exc)

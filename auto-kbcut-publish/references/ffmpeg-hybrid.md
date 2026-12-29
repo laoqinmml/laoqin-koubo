@@ -67,6 +67,16 @@ python E:\DSH\自动剪辑DS\_0923_batch.py --stage render --keys "T1|小号1"
 
 ## 失败、诊断、没有回退
 
+- **字幕文字门新增：拉丁/数字 token 不得被换行或字幕段切开**（2026-12-29 用户指出
+  `会比较高一点但是做f` / `B也真的哈` 把 `FB` 拆开）。`check_subtitle_text.py`
+  现在对块内行边界、相邻 SRT 块边界都 FAIL；`_ffmpeg_hybrid.py` 读
+  `captionSegments.lines` 时也单查，不合格直接停，不走镜头对齐/编码。合并后按
+  `FB / IG / WA / B2B` 的规范大小写写（至少 `FB` 不能是 `fB`）。同类历史导出还扫到
+  `Wayback`+`Machine`、`B`+`to B` 等跨段切断，全按这一门处理。
+- **测试/样片也必须过真实文字门并通读**：2026-12-29 竖屏基准样片直接取了归档
+  字幕导出重建包，漏过 `subs_gate`（集成测试还临时 monkeypatch 了它），结果样片
+  烧出了上述 FB 拆分。性能/几何数据仍可用，但那张样片不当作可发布成片；
+  以后 benchmark 不能用假门绕过，必须先改好 SRT → 重跑 package → render。
 - 失败会抛 `SystemExit`，日志里明确写“FFmpeg 混合渲染失败（默认不回退 HyperFrames）”。
   不要自动改 `DSH_RENDER_MODE`；把错误和证据报给用户，等明确指示。
 - 单条证据在 `工作文件/_ffmpeg_hybrid/render.json`（资格、层坐标、filter_complex、

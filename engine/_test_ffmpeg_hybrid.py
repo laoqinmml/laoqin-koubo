@@ -20,6 +20,23 @@ class HybridLogicTests(unittest.TestCase):
         self.assertEqual(h._target_frames(178.82), 5365)
         self.assertEqual(h._target_frames(182.39), 5472)
 
+    def test_fb_split_across_caption_events_is_hard_text_gate(self):
+        segs = [
+            {"start": 18.14, "end": 20.137, "lines": [[{"text": "会比较高一点但是做f"}]]},
+            {"start": 20.137, "end": 21.5, "lines": [[{"text": "B也真的哈"}]]},
+        ]
+        issues = h.caption_token_boundary_issues(segs)
+        self.assertEqual(len(issues), 1)
+        self.assertIn("「f」+「B」", issues[0])
+        self.assertIn("FB", issues[0])
+        # 不误伤：中文→英文、英文→中文、标点边界、正常空格。
+        ok = [
+            {"start": 0, "end": 1, "lines": [[{"text": "做"}, {"text": "FB"}]]},
+            {"start": 1, "end": 2, "lines": [[{"text": "又做FB真的哈"}]]},
+            {"start": 2, "end": 3, "lines": [[{"text": "用 FB 做"}, {"text": "投放"}]]},
+        ]
+        self.assertEqual(h.caption_token_boundary_issues(ok), [])
+
     def test_ass_time(self):
         self.assertEqual(h._ass_time(0.08), "0:00:00.08")
         self.assertEqual(h._ass_time(182.39), "0:03:02.39")
