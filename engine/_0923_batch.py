@@ -59,6 +59,7 @@ STYLE = r'C:\Users\NBAMA\.agents\skills\kbcut-style\assets\frame-presets'
 DS = r'E:\DSH\自动剪辑DS'
 BROKER = os.path.join(DS, '_render_broker.py')
 CLOUD_RENDER = os.path.join(DS, '_cloud_render.py')
+FFMPEG_HYBRID = os.path.join(DS, '_ffmpeg_hybrid.py')
 SEMANTIC = os.path.join(DS, '_0921_srt_semantic.py')
 QC = os.path.join(DS, '_0921_qc_srt.py')
 PRECHECK = (r'C:\Users\NBAMA\.agents\skills\auto-kbcut-publish\scripts\precheck.cjs')
@@ -115,12 +116,22 @@ def bgm_for(acct):
 
 
 def render_mode():
-    """整片渲染后端：默认 local；只有本批显式 DSH_RENDER_MODE=cloud 才送云。"""
-    mode = (os.environ.get('DSH_RENDER_MODE') or 'local').strip().lower()
-    if mode not in {'local', 'cloud'}:
-        raise SystemExit(
-            f"DSH_RENDER_MODE={mode!r} 无效：只能是 local（默认）或 cloud")
-    return mode
+    """整片渲染后端。
+
+    2026-12-29 用户决定：**默认一律 FFmpeg 混合合成，不再自动回退 HyperFrames**。
+    - 不设 / ffmpeg / hybrid：FFmpeg 混合直出；不适用或报错就停，不悄悄换旧引擎。
+    - local（别名 hyperframes）：只用于用户明确要求时的手工应急回退。
+    - cloud：用户明确授权付费时走 HeyGen 官方云（旧路径，仍产出 raw 后本机收口）。
+    """
+    raw = (os.environ.get('DSH_RENDER_MODE') or 'ffmpeg').strip().lower()
+    if raw in {'ffmpeg', 'hybrid', 'auto', ''}:
+        return 'ffmpeg'
+    if raw in {'local', 'hyperframes'}:
+        return 'local'
+    if raw == 'cloud':
+        return 'cloud'
+    raise SystemExit(
+        f"DSH_RENDER_MODE={raw!r} 无效：ffmpeg（默认）/ local（显式退旧）/ cloud（授权付费）")
 
 
 def cloud_render_jobs():
@@ -1237,6 +1248,7 @@ def stage_render(j):
     final = os.path.join(D, f"{j['stem']}_{'16-9' if w > h else '9-16'}_包装版.mp4")
     os.makedirs(D, exist_ok=True)
     backend = render_mode()
+    hybrid_done = False
     if backend == 'cloud':
         # 只把 HyperFrames 整片渲染交给 HeyGen 官方云：上传包 → 云端出 raw → 回传。
         # 下面的响度归一、4Mbps NVENC、自检与本地渲染走完全相同的本机收口。
@@ -1262,36 +1274,57 @@ def stage_render(j):
         print(f"  ✓ {j['key']} 云渲染回传 render_id="
               f"{(ledger or {}).get('render_id', '?')} "
               f"（预估 {(ledger or {}).get('estimated_credits', '?')} 积分）", flush=True)
+    elif backend == 'ffmpeg':
+        # 2026-12-29 用户定：默认一律 FFmpeg 混合合成直出最终版；不做自动回退。
+        # 仅用户显式 DSH_RENDER_MODE=local 时才走下面的旧 HyperFrames 分支。
+        print(f"  ⚡ FFmpeg 混合合成 {j['key']}（{w}×{h}，一次出交付版）…", flush=True)
+        r = run([PY, FFMPEG_HYBRID, '--work-dir', W, '--package', pkg,
+                 '--output', final, '--expected-width', str(w),
+                 '--expected-height', str(h)], timeout=7200)
+        if r.returncode != 0 or not os.path.exists(final):
+            print('  ' + ((r.stdout or '') + (r.stderr or ''))[-1800:])
+            raise SystemExit(
+                f"{j['key']} FFmpeg 混合渲染失败（默认不回退 HyperFrames；"
+                "如确需旧引擎，用户明确同意后手工设 DSH_RENDER_MODE=local 重跑）")
+        hybrid_done = True
+        try:
+            rr = json.load(io.open(os.path.join(W, '_ffmpeg_hybrid', 'render.json'),
+                                   encoding='utf-8'))
+            print(f"  ⚡ FFmpeg 混合完成 {rr.get('wall_seconds')}s / frames={rr.get('target_frames')} "
+                  f"/ 子阶段={rr.get('timings_seconds')}", flush=True)
+        except (OSError, ValueError):
+            pass
     else:
         r = run([PY, BROKER, pkg, raw, '--gpu', '-q', 'high'])
         if not os.path.exists(raw):
             print('  ' + ((r.stdout or '') + (r.stderr or ''))[-400:])
             raise SystemExit(f"{j['key']} 渲染失败")
-    m = measure(raw)
     ln = raw + '.ln.mp4'
-    run([FF, '-hide_banner', '-loglevel', 'error', '-y', '-i', raw, '-af',
-         (f"loudnorm=I=-23:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}"
-          f":measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}"),
-         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ln])
-    src = ln if os.path.exists(ln) else raw
-    # 交付编码档：**4 Mbps**（2026-10-10 用户看样片后定档，原来是 8M）。
-    # 依据：同一条 220s/1080p 口播成片，4.17 Mbps 的 SSIM 0.9952 / PSNR 47.7dB，
-    # 远高于「肉眼无损」的 0.98 线；文件 215.7MB → 109.7MB，发布端数据量减半。
-    # 参考值见 E:\DSH\自动剪辑DS\_bitrate_sample\（含 8M/4M/2.5M 三版样片与 SSIM 实测）。
-    # 改档位时三处一起改：这里、precheck.cjs 的「成片码率」门、config.md 的码率章节。
-    run([FF, '-hide_banner', '-loglevel', 'error', '-y', '-i', src,
-         '-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr',
-         '-cq', '19', '-b:v', '4M', '-maxrate', '4M', '-bufsize', '12M',
-         '-g', '30', '-pix_fmt', 'yuv420p', '-c:a', 'copy',
-         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
-         '-movflags', '+faststart', final])
+    if not hybrid_done:
+        m = measure(raw)
+        run([FF, '-hide_banner', '-loglevel', 'error', '-y', '-i', raw, '-af',
+             (f"loudnorm=I=-23:TP=-1.5:LRA=11:linear=true:measured_I={m['input_i']}"
+              f":measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+              f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}"),
+             '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ln])
+        src = ln if os.path.exists(ln) else raw
+        # 交付编码档：**4 Mbps**（2026-10-10 用户看样片后定档，原来是 8M）。
+        # 依据：同一条 220s/1080p 口播成片，4.17 Mbps 的 SSIM 0.9952 / PSNR 47.7dB，
+        # 远高于「肉眼无损」的 0.98 线；文件 215.7MB → 109.7MB，发布端数据量减半。
+        # 参考值见 E:\DSH\自动剪辑DS\_bitrate_sample\（含 8M/4M/2.5M 三版样片与 SSIM 实测）。
+        # 改档位时三处一起改：这里、precheck.cjs 的「成片码率」门、config.md 的码率章节。
+        run([FF, '-hide_banner', '-loglevel', 'error', '-y', '-i', src,
+             '-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr',
+             '-cq', '19', '-b:v', '4M', '-maxrate', '4M', '-bufsize', '12M',
+             '-g', '30', '-pix_fmt', 'yuv420p', '-c:a', 'copy',
+             '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+             '-movflags', '+faststart', final])
     m2 = measure(final)
     streams = run([FFPROBE, '-v', 'error', '-show_entries', 'stream=codec_type',
                    '-of', 'csv=p=0', final]).stdout.replace('\n', '+').strip('+')
     print(f"  ✓ {j['key']} 成片 {dur(final):.2f}s {display_size(final)[0]}×{display_size(final)[1]} "
           f"响度={m2.get('input_i')} 流={streams} {os.path.getsize(final) // 1048576}MB")
-    for f in (ln, raw):
+    for f in ((ln, raw) if not hybrid_done else ()):
         if os.path.exists(f):
             os.remove(f)
     # 重新渲染会把已加的 BGM 冲掉 → 一并清掉 BGM 标记与「无BGM备份」，
@@ -1622,8 +1655,8 @@ def main():
     # ── 阶段并发（2026-10-10 新增）──────────────────────────────────────────
     # 渲染一条要 9~13 分钟，而 broker 现在允许 2 路并发；一次只喂一条会把
     # 「写文案 → 渲染 → 核对」串成队尾等待。默认仍是 1（保持老行为），
-    # 渲染阶段显式开：本机 `--stage render --batch` 自动取 2；云模式自动取
-    # DSH_CLOUD_JOBS（默认 4）。`--jobs N` / DSH_STAGE_JOBS 可显式压过默认。
+    # 渲染阶段显式开：FFmpeg混合/旧本机 `--stage render --batch` 取 2；云模式
+    # 取 DSH_CLOUD_JOBS（默认4）。`--jobs N` / DSH_STAGE_JOBS 可压过默认。
     jobs_n = a.jobs if a.jobs is not None else int(os.environ.get('DSH_STAGE_JOBS') or 0)
     if not jobs_n and a.batch:
         jobs_n = cloud_render_jobs() if (a.stage == 'render' and render_mode() == 'cloud') else 2
@@ -1631,7 +1664,10 @@ def main():
 
     render_note = ""
     if a.stage == 'render':
-        render_note = " / 后端 云" if render_mode() == 'cloud' else " / 后端 本机"
+        _m = render_mode()
+        render_note = (" / 后端 云" if _m == 'cloud' else
+                       (" / 后端 旧HyperFrames(显式local)" if _m == 'local' else
+                        " / 后端 FFmpeg混合(默认)"))
     print(f"===== {BATCH} / {a.stage} / {len(js)} 条"
           + render_note
           + (f" / 并发 {jobs_n}" if jobs_n > 1 else ""), flush=True)

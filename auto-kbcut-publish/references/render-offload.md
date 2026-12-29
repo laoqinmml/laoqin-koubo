@@ -1,9 +1,10 @@
-# 整片渲染分流：本机默认，云端可选（2026-12-29）
+# 云渲染分支：显式付费可选（2026-12-29；默认已是 FFmpeg 混合，见 ffmpeg-hybrid.md）
 
-这份文档回答「自动剪辑能不能把吃性能的活交给第三方服务或算力」。
-结论不是把整条流水线搬走，而是**只把最重、最适合独立执行的
-HyperFrames 整片渲染变成可选云通道；本机仍是默认，最终验收与交付编码仍在本地**。
-本通道默认关闭、会产生费用，**未获用户当次明确授权不得启用**。
+> **2026-12-29 后续决定**：默认改成 `_ffmpeg_hybrid.py`（FFmpeg 原生/混合合成直出，
+> 约 9–12× 快），并明确“默认不回退 HyperFrames”。下面这份是**只在显式
+> `DSH_RENDER_MODE=cloud` 时才走**的旧 HeyGen 云分支说明；文中“默认本机/默认关闭”
+> 等历史措辞均以 [ffmpeg-hybrid.md](ffmpeg-hybrid.md) 和 config 最新口径为准。
+> 云分支会产生费用，未获用户当次明确授权不得启用。
 
 ## 1. 先看实测：哪里真的重
 
@@ -40,7 +41,7 @@ Chrome/FFmpeg 渲染集群。适配器已经落到真源并入库：
 | 文件 | 作用 |
 |---|---|
 | `_cloud_render.py`（真源在 `E:\DSH\自动剪辑DS\`） | 整片云渲染适配器：预检、提交、续查、下载、幂等、账本 |
-| `_0923_batch.py` 的 `stage_render` | 按 `DSH_RENDER_MODE` 在 **本机 broker（默认）** 与云适配器之间二选一；后面的本机收口不变 |
+| `_0923_batch.py` 的 `stage_render` | 默认 FFmpeg 混合；显式 `DSH_RENDER_MODE=cloud` 才走本云适配器（旧 HyperFrames raw + 本机收口） |
 | `_test_cloud_render.py` | 离线假 CLI 集成测试，不花积分、不碰真实项目 |
 
 官方依据（价格和命令会变，使用前复查）：
@@ -49,10 +50,11 @@ Chrome/FFmpeg 渲染集群。适配器已经落到真源并入库：
 - <https://hyperframes.heygen.com/faq>
 - <https://help.heygen.com/en/articles/19016846-hyperframes-plans-pricing-and-credits>
 
-### 2.1 默认行为不变
+### 2.1 默认行为（历史段已更新）
 
-不设 `DSH_RENDER_MODE` 或设为 `local`：`stage_render` 仍调用原
-`_render_broker.py`，`--gpu -q high`、本机 2 路并发，原命令零改动：
+不设 `DSH_RENDER_MODE`：`stage_render` 调 `_ffmpeg_hybrid.py` 混合合成。
+只有显式 `DSH_RENDER_MODE=cloud` 才用本文的云；旧本机 HyperFrames 只在用户明确
+要求时 `DSH_RENDER_MODE=local`。云与旧路的原命令：
 
 ```powershell
 python E:\DSH\自动剪辑DS\_0923_batch.py --stage render --batch
@@ -61,8 +63,8 @@ python E:\DSH\自动剪辑DS\_0923_batch.py --stage render --batch
 ### 2.2 云通道的启用门（费用 + 隐私）
 
 **只有用户当次明确说要用云渲染/愿意付这项费用，才可设 `cloud`。**
-用户问「能不能上云」「有什么方案」不是授权。全自动模式也一样：没有明确授权就走 local，
-不要为了省事替用户花钱。
+用户问「能不能上云」「有什么方案」不是授权。全自动模式也一样：没有明确授权就走
+默认 FFmpeg 混合，不要为了省事替用户花钱，也不要自动切旧本机 HyperFrames。
 
 第一次给某批启用前，先把候选条数、合计预计积分和会上传的内容说清楚，拿到明确确认。
 建议口径：

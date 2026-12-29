@@ -679,7 +679,7 @@ node $KBCUT/scripts/make-cover.cjs \
 
 **编码默认走 GPU。** 渲染时给 HyperFrames 加 `--gpu`（走 NVENC，比 `libx264`/`libx265` medium 省约 90% CPU、快约 10 倍），成片压缩按第 1 节的 `h264_nvenc` 参数。GPU 编码只替换编码器，不改变画面内容与色彩，肤色基准仍按第 5.3 步的 SDR 转码版判断。显卡不可用、或加了 `--gpu` 后渲染失败时，回退 CPU 编码（去掉 `--gpu`、压缩改回 `libx264 -crf 20 -preset medium`）并在汇报里说明；不要为了绕开 GPU 去改调色或降画质参数。
 
-**可选第三方算力不改变默认值。** 默认仍用本机 `hyperframes render`，不因用户问“能不能上云”就擅自改用云。只有用户当次明确授权并接受积分费用时，自动剪辑编排才可设 `DSH_RENDER_MODE=cloud`，由 `_cloud_render.py` 调用 HeyGen 官方 `hyperframes cloud render`（当前仅 1080p SDR、1920×1080/1080×1920 的 30fps high 档；720p 企业号与 HDR/10-bit 不送云）；云上只出中间 raw，下载后本机照旧响度归一、4 Mbps NVENC、`precheck`。自动编排的授权/隐私/费用/断点规则在 `auto-kbcut-publish/references/render-offload.md`；不要在 kbcut 里自行复制一套云密钥或把它设为默认。
+**自动剪辑编排的整片渲染默认已改为 FFmpeg 原生/混合合成（2026-12-29 用户决定），不再默认 HyperFrames、不自动回退。** 该生产编排走 `_ffmpeg_hybrid.py`：Chrome 只截静态 RGBA 图层，libass 烧字幕，GSAP 入场/退场只在小裁切图层预生成短透明 MOV，FFmpeg overlay+loudnorm+NVENC 一条过滤图直出最终交付版；详见 `auto-kbcut-publish/references/ffmpeg-hybrid.md`。`DSH_RENDER_MODE=local` 仅用户明确要求的手工应急旧路。HeyGen 官方云是另一条显式付费分支，只有用户当次明确授权才设 `cloud`（见 `auto-kbcut-publish/references/render-offload.md`）；默认 FFmpeg 混合既不是云，也不能因报错或“未验证”自动改走云或旧引擎。standalone 直接用 kbcut 脚本时 HyperFrames 原始命令仍是上面这些；自动编排走新渲染器并不取消前述字幕文字门、预算/抽检和验收。
 
 如果人物肤色变白、变亮、饱和度降低或明显偏离口播优化版，必须判定导出失败。追查色彩链路并重新渲染，禁止用主观调色抵消技术错误。
 

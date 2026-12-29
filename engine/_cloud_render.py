@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """KB Cut 整片渲染的可选云通道：HeyGen 官方 HyperFrames Cloud。
 
-默认不走这里：`_0923_batch.py` 只有在本批明确设置 `DSH_RENDER_MODE=cloud`
-时才调用本脚本；没设这个变量时仍走原来的本机 `_render_broker.py`。
+默认不走这里：2026-12-29 起 `_0923_batch.py` 不设变量时走默认的 FFmpeg 混合
+合成 `_ffmpeg_hybrid.py`；只有用户明确授权付费、设为 `DSH_RENDER_MODE=cloud`
+时才调用本脚本。显式 `local` 才回旧 HyperFrames。
 
 为什么只搬整片渲染
 ------------------

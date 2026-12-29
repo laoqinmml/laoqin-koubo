@@ -258,22 +258,48 @@
   `ERR_ABORTED` / `Parallel capture timed out`，说明这次并发撞上了 Chrome 饥饿 →
   该条用 `RENDER_SLOTS=1` 串行重跑，并在 config 里留档当时的并发度。
 
-## 渲染分流到第三方算力（2026-12-29）
+## 整片渲染默认：FFmpeg 原生/混合合成（2026-12-29 用户决定）
 
-**默认仍是本机。** 完整方案、费用、隐私与验收步骤见
-[render-offload.md](render-offload.md)。这里只留执行时的硬口径：
+**不再默认 HyperFrames，也不自动回退。** 用户原话：「以后就采用这个渲染方案，推送到 Github 的 skill」
+「不管是不是已经验证的，默认就用混合渲染，不回退 HyperFrames」。
+完整实现、公式、失败处理、维护指纹见 [ffmpeg-hybrid.md](ffmpeg-hybrid.md)。硬口径：
+
+- `--stage render` 不设 `DSH_RENDER_MODE` → 默认 `_ffmpeg_hybrid.py`，**直接出最终交付版**：
+  Chrome 一次截静态 RGBA 层 + libass 字幕 + 裁切小图层预生成 GSAP 入场/退场短 MOV +
+  FFmpeg filter_complex（overlay、loudnorm、NVENC）→ 原子写 final。不再逐帧 Chrome 截图，
+  不再先写 raw 再二次编码。`_ffmpeg_hybrid_times.jsonl` 单记账。
+- **不回退**：新渲染器失败/结构不可运行就停下报错；不得自动切 `local`/`_render_broker.py`。
+  `DSH_RENDER_MODE=local` 或 `hyperframes` 只留给**用户明确要求**的手工应急旧路；
+  `ffmpeg` / `hybrid` / `auto` 都等同默认新路。`cloud` 仍是显式付费分支。
+- 模板/字体哈希不符、style/packaging_mode/motion/diagram_windows/emphasis 现在只记
+  `warnings` 并继续尝试，不再按“未验证”自动回退；但 motion/示意图让位/emphasis 着色
+  当前没有一等复刻，汇报时必须如实说明。结构上不可运行（缺 DOM/字幕不可解析/
+  非支持画幅等）会报错，也不会回退。
+- 生产化已回归（同机同真实1229 T3包，单任务）：横屏旧436.6s → 新47.8s（9.1×），
+  5365帧/3.614Mbps/SSIM0.991118；竖屏旧422.6s → 新34.3s（12.3×），
+  5472帧/4.160Mbps/SSIM0.989895；两者响度−23.01LUFS、yuv420p/tv/bt709。
+  生产版本已修：横屏分开截层用 visibility hidden（防 flow 位移压字）、alpha 不重复乘、
+  竖屏两处多行字幕用同一 Dialogue `\N`、full→tv 色域范围转换、tpad补齐帧数。
+- NVENC 直出档：`h264_nvenc -preset p5 -tune hq -rc vbr -cq 14 -b:v 4M -maxrate 4M
+  -bufsize 12M -g30`（CQ14 是两条真实样片对齐标定；旧 HyperFrames raw 的 cq19 收口不变）。
+  默认批次并发仍2；不要因提速跳过 preview/postcheck/precheck/发布回查。
+- **云（显式付费分支）**：下面内容全部只适用于 `DSH_RENDER_MODE=cloud`。默认是 FFmpeg 混合，
+  不能因为用户只是问“能不能上云”就设 cloud；需当次明确授权并接受积分。
+  [render-offload.md](render-offload.md) 保留云方案细节；以下旧“默认本机”表述均已被本节取代。
+
+以下为保留的旧基线与云分支口径：
 
 - 2026-12-29 的 1229 批次实测：31 次成功渲染单条中位 **584.1s**，其中
   `capture_disk` 中位 **350.9s**、`compile` 118.6s、`encode` 只有 **36.3s**。
   要搬就搬**整个 HyperFrames 渲染**，只搬末尾 GPU 编码收益很小。
   转录（火山 Seed ASR）和 AI 封面（JojoCode）已经是第三方，不用再动。
-- 已实现可选的 HeyGen 官方云适配器：
+- 已实现可选的 HeyGen 官方云适配器（只在显式 `cloud` 时）：
   `python E:\DSH\自动剪辑DS\_cloud_render.py`；
-  `_0923_batch.py --stage render` 由 `DSH_RENDER_MODE` 分流，
-  不设或 `local` 时原样走 `_render_broker.py`，云模式不会占本地 `RENDER_SLOTS`。
+  `_0923_batch.py --stage render` 在 `DSH_RENDER_MODE=cloud` 时走云，
+  不会占本地 `RENDER_SLOTS`。
 - **付费/上传素材的授权门**：仅当用户当次明确同意用云渲染（最好明确到批次和预算）
   才设 `DSH_RENDER_MODE=cloud`。只是问「能不能上云」不算授权；
-  没授权一律 local，不得为了提速悄悄花钱。云上会收到整个 package
+  未授权不得改用云，不得为了提速悄悄花钱。云上会收到整个 package
   （含完整口播 `footage.mp4`、HTML、字体），不得上传 .env/转写/发布物料。
 - **资格门**：适配器只送 1920×1080 / 1080×1920、SDR 8-bit yuv420p、
   30fps 的 high 档。1229 的企业号是 1280×720，**不送云**（会被放大）；
@@ -283,7 +309,7 @@
   draft 75 / standard 150 / high 187.5。1229 实际可送云 24 条（大号/小号1/小号2，
   成片合计 72.7 分钟）走 high 粗估约 **1.36 万积分**；8 条企业号 720p 不合格留本机。
   若不看资格把全部 32 条 97.2 分钟都算 high 才是约 1.82 万，不能当实际费用；
-  常规批次继续本机，除非用户明确愿意用积分换排队/吞吐。实际费率以账号回执为准。
+  常规批次继续默认 FFmpeg 混合，除非用户明确愿意用积分换排队/吞吐。实际费率以账号回执为准。
 - **启用命令要自带环境变量**（每条命令同一进程，不能沿用上一条 shell）：
   `$env:DSH_RENDER_MODE='cloud'; $env:DSH_CLOUD_JOBS='4'; python ... --stage render --batch`.
   云上自动取 4 路并发；上传带宽小可设 `DSH_CLOUD_JOBS=2`；`DSH_CLOUD_QUALITY` 默认 high，
@@ -295,7 +321,7 @@
   `_cloud_render_times.jsonl`，不要混入 `_render_times.jsonl` 算本机基准。
 - **回传后仍走同一套本机收口**：raw 回传后还是 `stage_render` 的
   `measure → loudnorm −23 LUFS → h264_nvenc 4M → precheck`，云上不直接出最终交付。
-  关闭云通道就是不设 `DSH_RENDER_MODE` 或设 `local`，不需要改脚本。
+  关闭云通道就是不设 `DSH_RENDER_MODE`（回到默认 FFmpeg 混合），不需要改脚本。
 - **真实验收状态**：2026-12-29 只通过 `_test_cloud_render.py` 6 个离线模拟测试；
   本机未登录 HeyGen、连接 HeyGen 超时，**真实付费云渲染和画质 parity 尚未验证**。
   第一次真实使用必须先做单条本机/云上同包对照并把回执写进记录；
